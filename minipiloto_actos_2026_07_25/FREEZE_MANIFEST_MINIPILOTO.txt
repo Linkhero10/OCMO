@@ -1,0 +1,34 @@
+# FREEZE_MANIFEST_MINIPILOTO — sellado del instrumento
+# Fecha: 2026-07-25T00:00:00Z
+#
+# Hashes SHA-256 calculados sobre el BLOB DE GIT (finales de linea LF),
+# NO sobre la copia de trabajo. Para verificar:
+#     git show <commit>:<ruta> | sha256sum
+# En Windows, sha256sum sobre el archivo en disco da un valor distinto por CRLF
+# y eso NO indica alteracion. Ver seccion 5.1 del README del repositorio.
+#
+# Commit de sellado: 37b68be
+#
+09765ef3381c0af8b0a4a9c84c15c24b986568b06fb4e0ebc92327a9332c6b3c  .gitignore
+6dd83a32901cf37c511fd7f1105316ac81ebab05a4fab79d65860798753f0edd  CODEBOOK_ACTOS_V1.md
+2654d692a5cd7e491f190c6b462d69bb7e2c511ace49f491b6108c51ee517e32  CRITERIOS_GO_NO_GO.md
+0807cc5ac2b7749f3a60364ee23c3bc16c297fea38c76f8f3eabcb4e09d4c696  ESQUEMA_RESULTADOS.md
+f92794a4a3de017f024af63c14c885968f605783a56327daff1152b6338ecf54  INSTRUCCIONES_ANOTADORES.md
+a1957962246e541b6d2d6ccbea502a6132eea70b1e4d059530f671adfe5cc739  MUESTRA_MINIPILOTO.csv
+210cbae68397e40f36154e49541f67db4a371330fb8cfb603730f3622da41f01  PLANTILLA_LOG_OBJETOS.csv
+770cabd796848357cc889d6cb8a0dafa97a1934dbc22644f235b025ce936b331  PLAN_ANALISIS_FIABILIDAD.md
+5177da0bf83cfee07a31e5a06c2f0ca17658cccf0058559fdcf2d891f868937d  PREPARACION_ETAPA_2.md
+ef87402ec829cdd914fb11ea18db03fa40f91549f6ce5a74e1b0402802fd8c5d  README.md
+1303e1cb22c35ee5b9a6afb3fd1efe2e2e923ae69df3c9cfb999da03cf7590d0  paquetes/PAQUETE_ANOTADOR_A_SIN_TEXTO.csv
+f6a15051b2749335f7a76ddcb5a9b4cda43636000f6174ab4a1e6f7bb61b48be  paquetes/PAQUETE_ANOTADOR_B_SIN_TEXTO.csv
+3ef8523790e679a510a64e51b303c7888f9bb42ff5a0309cc0788cdb3e8a5169  paquetes/RESPUESTAS_ANOTADOR_A_PLANTILLA.csv
+3ef8523790e679a510a64e51b303c7888f9bb42ff5a0309cc0788cdb3e8a5169  paquetes/RESPUESTAS_ANOTADOR_B_PLANTILLA.csv
+a9fc7c5521e95a2ba2dfaf37fab151f3dfb236c6e6e903acab204d2a211d3d5f  scripts/generar_paquetes.py
+#
+# --- Artefactos locales NO versionados (hash del archivo en disco) ---
+# Se declaran para trazabilidad; no estan en git por contener texto de prensa
+# de terceros o material de cegamiento.
+# 6df6c07797d633a3d79515f56851c9256534912dd99be5f95e5d301f2b435dc8  _local_no_versionar/PAQUETE_ANOTADOR_A.csv
+# 3310258bed825d11de48ddec3ff8b03c05bc3435d9fbb05703e72c77d7f595fd  _local_no_versionar/PAQUETE_ANOTADOR_B.csv
+# 7b9e0b79a70719c2fabdba90b17592feb27b93366c1ea3cb2edc7be7312118a4  _local_no_versionar/sal_cegamiento.json
+# 8c1d10a183c6559f45407150255428df39a89eb4090466c67912c81912755a40  _local_no_versionar/MAPA_CEGAMIENTO_PRIVADO.csv
