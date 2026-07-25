@@ -1,34 +1,43 @@
-# FREEZE_MANIFEST_MINIPILOTO — sellado del instrumento
-# Fecha: 2026-07-25T00:00:00Z
+# FREEZE_MANIFEST_MINIPILOTO — sellado DEFINITIVO previo a la anotación
+# Fecha: 2026-07-25
+# Codebook: v1.1  |  Commit de sellado: 0c21342
+# Sello anterior (PROVISIONAL, superado): 37b68be
 #
-# Hashes SHA-256 calculados sobre el BLOB DE GIT (finales de linea LF),
-# NO sobre la copia de trabajo. Para verificar:
-#     git show <commit>:<ruta> | sha256sum
-# En Windows, sha256sum sobre el archivo en disco da un valor distinto por CRLF
-# y eso NO indica alteracion. Ver seccion 5.1 del README del repositorio.
+# Hashes SHA-256 sobre el BLOB DE GIT (finales de linea LF), NO sobre la copia
+# de trabajo. Verificar con:   git show 0c21342:<ruta> | sha256sum
+# En Windows el checkout convierte a CRLF y sha256sum del archivo en disco da
+# otro valor; eso NO indica alteracion. Ver seccion 5.1 del README del repositorio.
 #
-# Commit de sellado: 37b68be
+# Auditoria previa: scripts/auditoria_final.py -> 46 comprobaciones, 0 fallos.
+# Estado: NO ejecutado. Las hojas de respuestas tienen cero filas.
 #
 09765ef3381c0af8b0a4a9c84c15c24b986568b06fb4e0ebc92327a9332c6b3c  .gitignore
-6dd83a32901cf37c511fd7f1105316ac81ebab05a4fab79d65860798753f0edd  CODEBOOK_ACTOS_V1.md
-2654d692a5cd7e491f190c6b462d69bb7e2c511ace49f491b6108c51ee517e32  CRITERIOS_GO_NO_GO.md
-0807cc5ac2b7749f3a60364ee23c3bc16c297fea38c76f8f3eabcb4e09d4c696  ESQUEMA_RESULTADOS.md
-f92794a4a3de017f024af63c14c885968f605783a56327daff1152b6338ecf54  INSTRUCCIONES_ANOTADORES.md
+932a14028924a515469095156e2941d17cc3d89ce78078a34612fd66aea866f2  AUDITORIA_FINAL.txt
+538f78f8d0fabd0b5d55ad3bf831b8e20afc7cadd1264ee1af773dc672be8f5a  CODEBOOK_ACTOS_V1.md
+8efabce40a107989671294595ce4bbbeaeec6da72eb131f905ca9235c551b181  CRITERIOS_GO_NO_GO.md
+3d64a5d46748727ee9f08a1f2e1ac6e03f4983d6a3d3cb7ac0c1a6ee57ba6ae4  DECISIONES_CONGELADAS.md
+978268b70dd15f14ce26303ee5281d46a667bfa32e45c9337d39bc93478f5c5b  DIFF_CODEBOOK_v1_a_v1.1.diff
+114603010cca5b258f62e2c397564ece6f851acee6b638fce6b5847a9ba630ec  ESQUEMA_RESULTADOS.md
+0e4c4cef5d999dfb3e1864367ae7e7bcd9e3d56960a67a1ae30194478ce50adc  INSTRUCCIONES_ANOTADORES.md
+6e5dcd83767d6b276d35c5c77b89b6b299d41c173afb99310767e4954b1c1179  MATERIALES_POR_DESTINO.md
 a1957962246e541b6d2d6ccbea502a6132eea70b1e4d059530f671adfe5cc739  MUESTRA_MINIPILOTO.csv
 210cbae68397e40f36154e49541f67db4a371330fb8cfb603730f3622da41f01  PLANTILLA_LOG_OBJETOS.csv
-770cabd796848357cc889d6cb8a0dafa97a1934dbc22644f235b025ce936b331  PLAN_ANALISIS_FIABILIDAD.md
-5177da0bf83cfee07a31e5a06c2f0ca17658cccf0058559fdcf2d891f868937d  PREPARACION_ETAPA_2.md
+398a76f4516d87f01e0acabd24df2a84cda2394d85833ba9d3a65ec132fc4099  PLAN_ANALISIS_FIABILIDAD.md
+4af72103db54f83660f95534d8eeba974f75ce5c605676b3561f3ececf03de9f  PREPARACION_ETAPA_2.md
 ef87402ec829cdd914fb11ea18db03fa40f91549f6ce5a74e1b0402802fd8c5d  README.md
 1303e1cb22c35ee5b9a6afb3fd1efe2e2e923ae69df3c9cfb999da03cf7590d0  paquetes/PAQUETE_ANOTADOR_A_SIN_TEXTO.csv
 f6a15051b2749335f7a76ddcb5a9b4cda43636000f6174ab4a1e6f7bb61b48be  paquetes/PAQUETE_ANOTADOR_B_SIN_TEXTO.csv
-3ef8523790e679a510a64e51b303c7888f9bb42ff5a0309cc0788cdb3e8a5169  paquetes/RESPUESTAS_ANOTADOR_A_PLANTILLA.csv
-3ef8523790e679a510a64e51b303c7888f9bb42ff5a0309cc0788cdb3e8a5169  paquetes/RESPUESTAS_ANOTADOR_B_PLANTILLA.csv
-a9fc7c5521e95a2ba2dfaf37fab151f3dfb236c6e6e903acab204d2a211d3d5f  scripts/generar_paquetes.py
+c29f931346e134828f8717f7264df40a367f17e3a04bc7ff08fde539ad0140df  paquetes/REGISTRO_TIEMPOS_A_PLANTILLA.csv
+c29f931346e134828f8717f7264df40a367f17e3a04bc7ff08fde539ad0140df  paquetes/REGISTRO_TIEMPOS_B_PLANTILLA.csv
+2892c4564e39594df1d048a0ef848e4f2d8eb06257f19d386256a0952a977861  paquetes/RESPUESTAS_ANOTADOR_A_PLANTILLA.csv
+2892c4564e39594df1d048a0ef848e4f2d8eb06257f19d386256a0952a977861  paquetes/RESPUESTAS_ANOTADOR_B_PLANTILLA.csv
+a6b32ec69a807c3f069aa3dc0f774989df580be8d3e4476e78aa6e5e9f0748fc  scripts/auditoria_final.py
+7884452dedb789c2b910f3c38f2d248a58fdbe371bb2bf79ecfc0964781a3d08  scripts/generar_paquetes.py
 #
 # --- Artefactos locales NO versionados (hash del archivo en disco) ---
-# Se declaran para trazabilidad; no estan en git por contener texto de prensa
-# de terceros o material de cegamiento.
 # 6df6c07797d633a3d79515f56851c9256534912dd99be5f95e5d301f2b435dc8  _local_no_versionar/PAQUETE_ANOTADOR_A.csv
 # 3310258bed825d11de48ddec3ff8b03c05bc3435d9fbb05703e72c77d7f595fd  _local_no_versionar/PAQUETE_ANOTADOR_B.csv
+# 30c021a2d31f1145a6f1fee32aac5bab6e31ab2e33f2d48317c26440112bd855  _local_no_versionar/REGISTRO_TIEMPOS_A.csv
+# f6117f05cfea16e38dab13175f9a145aa5ec665d01d7cbaf0e4d61e7f2a7a0b3  _local_no_versionar/REGISTRO_TIEMPOS_B.csv
 # 7b9e0b79a70719c2fabdba90b17592feb27b93366c1ea3cb2edc7be7312118a4  _local_no_versionar/sal_cegamiento.json
 # 8c1d10a183c6559f45407150255428df39a89eb4090466c67912c81912755a40  _local_no_versionar/MAPA_CEGAMIENTO_PRIVADO.csv
