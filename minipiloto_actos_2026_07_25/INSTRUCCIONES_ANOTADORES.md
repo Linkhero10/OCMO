@@ -1,0 +1,126 @@
+# Instrucciones para anotadores — mini-piloto de actos
+
+Lea esto **completo** antes de abrir su paquete. Después lea el `CODEBOOK_ACTOS_V1.md`, también
+completo. Solo entonces empiece.
+
+---
+
+## 1. Qué se le pide y qué NO
+
+Se le pide leer 30 noticias e identificar, en cada una, **las menciones de actos contenciosos**
+que contenga, con sus atributos. Puede haber ninguna, una o varias por noticia.
+
+**No** se le pide resumir la noticia, ni decidir de qué conflicto trata, ni juzgar quién tiene
+razón, ni evaluar ningún sistema informático.
+
+**Lo que se está midiendo es si dos personas coinciden**, no si usted acierta. No hay respuesta
+correcta publicada contra la cual se le compare. Anote lo que el codebook indica y, cuando el
+codebook no alcance, use `confianza = baja` y escriba por qué en `nota`. **Esas notas son el
+resultado más valioso del piloto.**
+
+---
+
+## 2. Reglas de aislamiento — no negociables
+
+1. **No hable con el otro anotador** sobre los documentos, el codebook ni los criterios, hasta
+   que ambos hayan entregado. Ni siquiera «me costó el número 7».
+2. **No comparta archivos.** Su paquete y su hoja de respuestas viven solo en su carpeta.
+3. **No use ningún LLM** para producir, sugerir o revisar sus anotaciones. Puede usarlo para
+   buscar qué significa una sigla jurídica, no para decidir una anotación.
+4. **No busque el documento original en internet.** Anote solo lo que el texto entregado dice.
+   Si el texto está incompleto, esa es información sobre el corpus y debe registrarla en `nota`.
+5. **No modifique el codebook.** Si encuentra un problema, anótelo en su bitácora y siga con la
+   regla tal como está escrita. El codebook está congelado por hash.
+
+---
+
+## 3. Qué recibe
+
+| Archivo | Qué es |
+|---|---|
+| `PAQUETE_ANOTADOR_X.csv` | Los 30 documentos: `uid_documento`, `orden`, `titulo`, `fecha_publicacion`, `medio`, `texto_completo` |
+| `RESPUESTAS_ANOTADOR_X.csv` | Su hoja de respuestas, **vacía**. Una fila por **mención**, no por documento |
+| `CODEBOOK_ACTOS_V1.md` | Las reglas |
+| `BITACORA_ANOTADOR_X.md` | Texto libre: dudas, problemas, casos que el codebook no cubre |
+
+Los identificadores de documento de A y de B **son distintos y el orden también**. Es
+deliberado, pero conviene ser preciso sobre qué protege y qué no: **ambos anotadores leen los
+mismos 30 documentos** —esa es la definición de doble anotación— y los dos paquetes comparten
+fecha de publicación y medio, de modo que dos personas que quisieran alinear sus paquetes
+podrían hacerlo. Lo que los identificadores distintos impiden es la comparación **por
+posición** y el intercambio descuidado de referencias («el número 7»). **El aislamiento real
+depende de la regla 1 de §2, no del identificador.**
+
+---
+
+## 4. Procedimiento, en orden
+
+### Pasada 1 — lectura sin anotar
+Lea el documento completo una vez, sin escribir nada. Es para saber de qué trata antes de
+segmentar.
+
+### Pasada 2 — identificar menciones
+Vuelva sobre el texto y marque cada tramo que refiera a un acto contencioso (§1 del codebook).
+Para cada uno cree una fila con:
+
+- `uid_documento`: tal como aparece en su paquete.
+- `mencion_id`: `<uid_documento>-M01`, `-M02`, … en orden de aparición en el texto.
+- `span_textual`: **cita literal, copiada y pegada**, del tramo mínimo que identifica el acto.
+  No parafrasee. Si el acto se enuncia en dos partes distantes, use la más explícita y anote la
+  otra en `evidencia_textual`.
+
+**Si un documento no contiene ninguna mención, cree una fila con `mencion_id = <uid>-M00`,
+`span_textual` vacío y `clase_de_acto = SIN_ACTO`.** No lo deje fuera: necesitamos saber que lo
+leyó y decidió que no había nada.
+
+### Pasada 3 — atributos
+Complete, para cada mención: `estatus_realizativo`, `clase_de_acto`, `actor_ejecutor`,
+`actor_destinatario`, `objeto_institucional`, `objeto_territorial`, `fecha_acto`,
+`precision_temporal`, `evidencia_textual`, `confianza`.
+
+Recuerde las tres reglas que más se olvidan:
+- La **fecha del acto no es la de publicación** (§5 del codebook).
+- **`anunciado` nunca se convierte en realizado** por inferencia (§2a).
+- Los actores se anotan **tal como los nombra el texto**, sin normalizar ni expandir siglas (§4).
+
+### Pasada 4 — correferencia (no la salte)
+Al terminar los 30 documentos, haga una **pasada dedicada** sobre su propia hoja buscando
+menciones que refieran al mismo acto, **incluso entre documentos distintos**. Complete
+`correferencia_con` con los `mencion_id` correspondientes, separados por `;`, y hágalo en
+**ambas** filas.
+
+Esta pasada es la parte del experimento que más fácilmente se omite y es una de las que se está
+midiendo. Dedíquele tiempo explícito.
+
+---
+
+## 5. Bitácora
+
+Vaya escribiendo en `BITACORA_ANOTADOR_X.md`, a medida que anota:
+
+- Casos donde el codebook no le dio una respuesta clara.
+- Reglas que le parecieron mal planteadas.
+- Documentos donde el texto estaba truncado, era boilerplate o no permitía decidir.
+- Cuánto tiempo le tomó cada bloque de 10 documentos.
+
+No hace falta que sea prolijo. Hace falta que sea honesto.
+
+---
+
+## 6. Esfuerzo esperado
+
+30 documentos, con longitudes muy dispares: la mediana es de unos 4.600 caracteres, pero hay
+uno de más de 31.000. Estime **entre 8 y 12 horas** en total. **No lo haga de una sentada**:
+la fatiga produce falsos negativos en la detección de menciones, que es justo lo que se mide.
+Sugerencia: tres sesiones de 10 documentos.
+
+---
+
+## 7. Entrega
+
+Guarde su hoja de respuestas y su bitácora **en su propia carpeta** y avise a quien coordina.
+No las mueva a una ruta compartida. La reconciliación se hace después, en reunión, y recién
+ahí verá las respuestas del otro anotador.
+
+**Una vez entregado no modifique sus respuestas.** Si detecta un error después, anótelo en la
+bitácora; se registrará como corrección posterior, no como anotación original.

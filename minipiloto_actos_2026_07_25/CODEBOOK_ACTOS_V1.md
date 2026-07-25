@@ -1,0 +1,243 @@
+# CODEBOOK DE ACTOS CONTENCIOSOS — v1
+
+**Estado:** candidato a congelamiento. **No anotar hasta que este archivo esté sellado en
+`FREEZE_MANIFEST_MINIPILOTO.txt`.**
+
+**Qué se está midiendo.** Si dos personas, leyendo las mismas noticias con estas reglas,
+identifican los mismos actos, les asignan el mismo estatus temporal, los mismos actores y
+objetos, y agrupan igual las menciones que hablan del mismo acto. **No** se está midiendo un
+sistema automático, ni evaluando ninguna arquitectura.
+
+---
+
+## 0. Los tres niveles, y por qué no deben confundirse
+
+| Nivel | Qué es | Quién lo produce |
+|---|---|---|
+| **Documento** | Una noticia. Es la **unidad de observación** | Dado |
+| **Mención de acto** | Un tramo de texto de un documento que refiere a **un** acto | **Lo anota usted** |
+| **Acto** | Clase de menciones que refieren al mismo acto del mundo | Se construye **después**, agrupando menciones |
+
+**Regla fundacional.** Un documento puede contener **cero, una o muchas** menciones de acto.
+No suponga que cada noticia trae un acto, ni que trae solo uno. En este corpus, más de un
+tercio de los documentos registra más de una acción en su metadato, así que esperar varias
+menciones por documento es lo normal, no la excepción.
+
+**Regla de evidencia.** Toda mención exige un **span textual literal** que la sostenga. Sin
+cita no hay mención. Si usted "sabe" que ocurrió algo pero el texto no lo dice, no se anota.
+
+---
+
+## 1. Qué cuenta como acto contencioso
+
+**Definición.** Una intervención singular, atribuible a un agente identificable, situada en el
+tiempo, dirigida a otro y orientada a alterar —o a impedir que se altere— el estado de una
+disputa socioambiental.
+
+### Incluye
+- Actos con agente nombrable, aunque sea colectivo o institucional («la comunidad», «el SEA»).
+- Actos que fracasan o son rechazados: un recurso desestimado **es** un acto.
+- Actos de cualquiera de las partes: empresa, comunidad, Estado, tribunal, sindicato, ONG.
+
+### Excluye
+- Hechos sin agente: un derrame accidental, una marea roja, una sequía. Son **eventos del
+  mundo**, no actos contenciosos. (Sí es acto la *denuncia* del derrame.)
+- Descripciones de estado: «la planta sigue cerrada», «la bahía está contaminada».
+- Análisis, opinión, contexto, pronóstico.
+- Actos ajenos a la disputa socioambiental: un cambio de gerencia sin relación con el conflicto.
+
+### Casos fronterizos, resueltos
+| Caso | Decisión | Por qué |
+|---|---|---|
+| «La empresa informó que redujo sus emisiones un 30 %» | **No es acto** salvo que la reducción sea una obligación en disputa | Es un dato, no una intervención en la disputa |
+| «El seremi visitó la planta» | **Acto** si la visita es fiscalización; **no** si es protocolar | La prueba es si altera el estado de la disputa |
+| Un derrame + la denuncia del derrame | **Una** mención (la denuncia). El derrame se anota como `estado_o_consecuencia` si el texto lo trata como resultado | El derrame no tiene agente contencioso |
+| «Vecinos llevan 20 años reclamando» | **No es mención de acto**: no individúa un acto | Es una caracterización agregada, no un acto datable |
+
+**Regla de abstención.** Si no puede decidir si un tramo es acto, márquelo como mención con
+`clase_de_acto = INDECIDIBLE` y `confianza = baja`, y escriba por qué en `nota`. **Abstenerse
+es una respuesta válida y esperada.** No fuerce una clasificación.
+
+---
+
+## 2. `estatus_realizativo` — el eje temporal
+
+**Es el eje que más desacuerdo puede producir. Léalo entero.**
+
+| Valor | Definición | Prueba operacional |
+|---|---|---|
+| `realizado` | El acto ocurrió y el texto lo reporta como ocurrido, dentro del ciclo noticioso de la publicación | Verbo en pasado o presente perfectivo **y** el acto es la noticia |
+| `anunciado` | Se declara la intención de ejecutarlo. Aún no ocurre | «anunció que presentará», «advirtió que recurrirá» |
+| `retrospectivo` | Ocurrió y el texto lo menciona como **antecedente**, no como novedad | El acto es anterior en **más de 60 días** a la publicación, o el texto lo presenta como historia |
+| `proyectado_por_tercero` | Alguien distinto del ejecutante afirma que ocurrirá o debería ocurrir | «el alcalde pidió que se fiscalice», «expertos esperan que el tribunal falle» |
+| `estado_o_consecuencia` | No es un acto sino un estado resultante | «la planta permanece cerrada», «el proyecto sigue paralizado» |
+| `discurso_sin_acto` | Opinión, análisis o valoración sin acción imputable | Columna, editorial, «a juicio del académico…» |
+
+### Las seis distinciones difíciles
+
+**(a) `realizado` frente a `anunciado`.**
+La prueba es **si el acto ya produjo efectos**, no el tiempo verbal.
+- «La comunidad **presentó** un recurso» → `realizado`.
+- «La comunidad **anunció** que presentará un recurso» → `anunciado`. Son **dos actos posibles**
+  y solo uno ocurrió: el anuncio. Anote **una** mención `anunciado` cuyo contenido es el recurso.
+- «La comunidad anunció ayer un recurso que **ingresó** esta mañana» → **dos menciones**: el
+  anuncio (`realizado`, clase `accion_discursiva_formal`) y el ingreso (`realizado`, clase
+  `accion_judicial`).
+- **Regla dura:** `anunciado` **nunca** se convierte en acto realizado por inferencia. Si el
+  texto no dice que ocurrió, no ocurrió.
+
+**(b) Acto frente a consecuencia.**
+- «El tribunal **anuló** la RCA» → acto `realizado`.
+- «Tras el fallo, **el proyecto quedó sin permiso**» → `estado_o_consecuencia`.
+- Ambos pueden estar en la misma oración y son **dos menciones distintas**.
+
+**(c) Acto frente a declaración.**
+Una declaración **es** un acto si es un acto de habla formal dirigido a la disputa
+(`accion_discursiva_formal`): declaración pública de una organización, carta abierta,
+pronunciamiento del municipio.
+**No** es acto si es una opinión personal citada por el medio: «"esto es inaceptable", dijo el
+vecino» → `discurso_sin_acto`.
+**La prueba:** ¿la emite una parte, en su calidad de parte, con destinatario? Entonces es acto.
+
+**(d) Decisión institucional frente a trámite.**
+- `decision_institucional`: resuelve algo. Aprobación, rechazo, fallo, sanción, decreto.
+- `procedimiento_administrativo`: hace avanzar un expediente sin resolverlo. Ingreso a
+  evaluación, adenda, prórroga, requerimiento de información, admisibilidad.
+- **Caso fronterizo:** declarar admisible un recurso **es trámite**; acogerlo **es decisión**.
+- **Caso fronterizo:** una medida cautelar **es decisión**, aunque sea provisional: cambia el
+  estado jurídico.
+
+**(e) Acción colectiva frente a cobertura de una acción pasada.**
+- «Cientos marcharon **ayer**» → `realizado`.
+- «La marcha **de 2019** fue el punto de quiebre» → `retrospectivo`.
+- «El movimiento **ha realizado** decenas de marchas» → **no es mención**: no individúa un acto.
+
+**(f) Fecha del acto frente a fecha de publicación.**
+Son cosas distintas y **debe anotar la del acto**. Si el texto no la da, use la regla de §5.
+El error más frecuente y más grave de esta anotación es copiar la fecha de publicación.
+
+**Regla de umbral para `retrospectivo`:** más de **60 días** entre el acto y la publicación.
+Si no puede fechar el acto pero el texto lo presenta claramente como antecedente histórico,
+marque `retrospectivo` y `precision_temporal = desconocida`.
+
+---
+
+## 3. `clase_de_acto` — lista cerrada de nueve valores
+
+| Valor | Incluye | Contraejemplo |
+|---|---|---|
+| `decision_institucional` | RCA aprobada/rechazada, fallo, sentencia, sanción, multa, decreto, ley promulgada, revocación | Un informe técnico sin efecto resolutivo |
+| `procedimiento_administrativo` | Ingreso a evaluación, adenda, prórroga, requerimiento, fiscalización, formulación de cargos, admisibilidad | El fallo que cierra ese procedimiento (es decisión) |
+| `accion_judicial` | Recurso de protección, demanda, reclamación judicial, querella, medida cautelar solicitada | La resolución del tribunal (es decisión) |
+| `accion_colectiva` | Protesta, marcha, toma, corte de ruta, huelga, bloqueo, funa | Una declaración firmada (es discursiva) |
+| `accion_discursiva_formal` | Declaración pública de una organización, carta abierta, denuncia formal ante autoridad, pronunciamiento municipal | Una cita de opinión personal |
+| `acto_de_mercado_o_corporativo` | Venta de activos, cambio de titular, retiro del proyecto, anuncio de inversión, cierre voluntario | Un resultado financiero |
+| `instancia_participativa` | Consulta indígena, PAC, mesa de diálogo, cabildo | Una reunión privada sin marco formal |
+| `INDECIDIBLE` | Solo cuando la abstención de §1 aplica: hay un tramo que **podría** ser acto pero usted no puede decidirlo | Un tramo que claramente no es acto — ese no se anota |
+| `SIN_ACTO` | **Valor reservado para la fila `-M00` de un documento sin ninguna mención de acto.** Nunca se usa en una fila con `span_textual` | Un documento con al menos una mención: entonces no hay fila `-M00` |
+
+**Ejemplos trabajados de las clases que más se confunden:**
+
+| Frase | Clase | Por qué |
+|---|---|---|
+| «El Tercer Tribunal Ambiental **acogió** la reclamación y anuló la RCA» | `decision_institucional` | Resuelve: cambia el estado jurídico |
+| «El tribunal **declaró admisible** la reclamación» | `procedimiento_administrativo` | Hace avanzar el expediente sin resolverlo |
+| «La comunidad **presentó** una reclamación ante el tribunal» | `accion_judicial` | Es la parte quien acciona |
+| «Vecinos **cortaron** la ruta durante seis horas» | `accion_colectiva` | Acción de calle |
+| «La junta de vecinos **emitió una declaración** exigiendo el cierre» | `accion_discursiva_formal` | Acto de habla de una parte, con destinatario |
+| «"Es una vergüenza", **dijo** un pescador» | no se anota → `discurso_sin_acto` en `estatus` | Opinión personal citada por el medio |
+| «Enel **anunció el retiro** del proyecto» | `acto_de_mercado_o_corporativo`, estatus `realizado` | El anuncio corporativo de retiro **es** el acto |
+| «El SEA **abrió** el proceso de consulta indígena» | `instancia_participativa` | Apertura de la instancia |
+
+**Si `INDECIDIBLE` supera el 10 % de sus menciones, deténgase y avísele a quien coordina.** Es
+señal de que la tipología falla, no de que usted anota mal.
+
+---
+
+## 4. Actores y objetos
+
+| Campo | Qué anotar | Regla |
+|---|---|---|
+| `actor_ejecutor` | Quien ejecuta el acto, **tal como lo nombra el texto** | No normalice, no expanda siglas, no infiera |
+| `actor_destinatario` | Contra quién o ante quién se dirige | Vacío si el texto no lo dice |
+| `objeto_institucional` | Expediente, RCA, causa, contrato, permiso o instrumento **nombrado en el texto** | Vacío si no hay uno nombrado. **No lo deduzca del proyecto** |
+| `objeto_territorial` | El sitio en disputa, al nivel más fino que el texto nombre | «bahía de Quintero» es más fino que «región de Valparaíso» |
+
+**Regla del Estado.** Si el ejecutor es un órgano estatal, anote el **órgano específico** (SEA,
+SMA, Comité de Ministros, Tercer Tribunal Ambiental), **nunca** «el Estado» o «el Gobierno»,
+salvo que el texto solo diga eso. En el corpus, un actor demandado de tipo estatal aparece en
+el 31,7 % de los documentos, y colapsarlos en «Estado» destruye la información.
+
+**Regla de ambigüedad institucional.** Si el texto dice «la autoridad ambiental» sin precisar,
+anote literalmente «la autoridad ambiental» y marque `confianza = media`. No adivine cuál es.
+
+---
+
+## 5. Fecha del acto y precisión
+
+| `precision_temporal` | Cuándo | Qué anotar en `fecha_acto` |
+|---|---|---|
+| `dia` | El texto da día exacto, o dice «ayer» / «este martes» y la fecha de publicación permite derivarlo | AAAA-MM-DD |
+| `mes` | Solo mes y año | AAAA-MM |
+| `anio` | Solo año | AAAA |
+| `desconocida` | No hay información temporal del acto | vacío |
+
+**No use la fecha de publicación como fecha del acto.** Si el acto es la noticia del día y el
+texto dice «hoy», entonces coinciden y eso es correcto — pero debe ser una decisión, no un
+automatismo.
+
+---
+
+## 6. Correferencia de menciones
+
+Al terminar cada documento, revise si alguna de sus menciones refiere **al mismo acto** que
+otra, del mismo o de **otro** documento del paquete.
+
+**Criterio de identidad de acto:** mismo tipo de acción + mismo ejecutor + mismo destinatario u
+objeto + fecha compatible.
+
+- Registre en `correferencia_con` los `mencion_id` que usted considera el mismo acto,
+  separados por `;`.
+- **Es simétrico:** si A refiere a B, anótelo en ambas.
+- **No** correfiera el anuncio de un acto con el acto mismo: son actos distintos (§2a).
+- Ante la duda, **no** correfiera y marque `confianza = baja`.
+
+**Ejemplo positivo:** dos noticias de medios distintos, del 18 y 19 de junio de 2022, sobre el
+anuncio de cierre de la Fundición Ventanas → misma mención de acto.
+**Contraejemplo:** el cierre de la unidad I y el cierre de la unidad II de Bocamina → actos
+distintos aunque se parezcan.
+
+---
+
+## 7. Confianza
+
+| Valor | Cuándo |
+|---|---|
+| `alta` | El texto es explícito en acto, agente y tiempo |
+| `media` | Falta un elemento pero la mención es clara |
+| `baja` | Anotó bajo duda razonable; otro anotador competente podría discrepar |
+
+Usar `baja` no es un defecto: permite separar el desacuerdo genuino del error.
+
+---
+
+## 8. Lo que este codebook NO resuelve, y se sabe
+
+1. **La frontera entre `accion_discursiva_formal` y `discurso_sin_acto`** cuando una autoridad
+   opina en calidad de autoridad. Es el punto donde espero más desacuerdo.
+2. **El umbral de 60 días para `retrospectivo`** es una convención, no un hallazgo. Si genera
+   desacuerdo sistemático, se cambia en la v2 y se rehace la muestra.
+3. **La granularidad de la acción colectiva**: una jornada de protesta con marcha, corte de ruta
+   y funa, ¿es un acto o tres? Regla provisional: **uno por día y por organización convocante**,
+   salvo que el texto los presente como episodios separados.
+4. **Correferencia entre documentos**: es la parte más costosa y la más propensa a que un
+   anotador simplemente no la busque. Las instrucciones exigen una pasada final dedicada.
+
+---
+
+## 9. Versionado
+
+Este archivo es `v1`. Cualquier modificación posterior al congelamiento obliga a crear `v2` y a
+**seleccionar una muestra nueva**: no se re-anota la misma muestra con reglas cambiadas. El
+hash de esta versión está en `FREEZE_MANIFEST_MINIPILOTO.txt` y debe validarse **sobre el blob
+de Git**, no sobre la copia de trabajo (ver §5.1 del README del repositorio).

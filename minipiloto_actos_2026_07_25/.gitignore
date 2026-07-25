@@ -1,0 +1,11 @@
+# Nada de esta carpeta se versiona: contiene texto de prensa de terceros,
+# la sal de cegamiento y las respuestas de los anotadores.
+_local_no_versionar/
+# Refuerzo por patron
+*sal_cegamiento*
+*MAPA_CEGAMIENTO*
+PAQUETE_ANOTADOR_A.csv
+PAQUETE_ANOTADOR_B.csv
+RESPUESTAS_ANOTADOR_A.csv
+RESPUESTAS_ANOTADOR_B.csv
+BITACORA_ANOTADOR_*.md

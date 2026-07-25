@@ -1,0 +1,5 @@
+acto_id,fecha_acto,precision_temporal,clase_de_acto,estatus_realizativo,tipo_objeto,objeto_id,objeto_etiqueta,rol,evidencia,decision_ad_hoc,nota
+EJEMPLO-A001,2022-06-17,dia,decision_institucional,realizado,instalacion,INST-001,Fundicion Ventanas,objeto_en_disputa,MPA-XXXXXXXX-M01,no,"FILA DE EJEMPLO - BORRAR ANTES DE USAR"
+EJEMPLO-A001,2022-06-17,dia,decision_institucional,realizado,actor,ACT-001,Codelco,ejecutor,MPA-XXXXXXXX-M01,no,"FILA DE EJEMPLO - BORRAR ANTES DE USAR"
+EJEMPLO-A001,2022-06-17,dia,decision_institucional,realizado,territorio,TER-001,bahia de Quintero-Puchuncavi,sede,MPA-XXXXXXXX-M01,no,"FILA DE EJEMPLO - BORRAR ANTES DE USAR"
+EJEMPLO-A001,2022-06-17,dia,decision_institucional,realizado,proceso_contencioso_candidato,PC-001,cierre del Complejo Ventanas,objeto_en_disputa,MPA-XXXXXXXX-M01,si,"FILA DE EJEMPLO - vinculo que exigio criterio propio: el texto no nombra el proceso"
