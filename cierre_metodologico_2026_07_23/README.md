@@ -18,7 +18,9 @@ El análisis abarca los dos sistemas, pero se aloja aquí porque:
 |---|---|
 | `INFORME_CIERRE_METODOLOGICO_2026_07_23.md` | Informe completo, 10 secciones. **Empezar aquí.** |
 | `ftd_segunda_adjudicacion/FTD_BLIND_SHEET_STRIPPED_60.csv` | Hoja ciega de FTD despojada de `source_id`/`target_id` (cierra un vector de fuga real). sha256 `4bce6ce2…` |
-| `ftd_segunda_adjudicacion/FTD_SEGUNDA_ADJUDICACION_CLAUDE_2026_07_23.json` | **Segunda adjudicación ciega e independiente de los 60 pares de FTD**, sellada. sha256 `eac01445b239417386bce8f52d486bd31ff1609b1e1ecc966a3a073a8647a73f` |
+| `ftd_segunda_adjudicacion/FTD_SEGUNDA_ADJUDICACION_CLAUDE_2026_07_23.json` | **Segunda adjudicación ciega de los 60 pares de FTD, emitida por un subagente aislado de Claude**, sellada con hash antes del desciegue. sha256 `eac01445b239417386bce8f52d486bd31ff1609b1e1ecc966a3a073a8647a73f`. Es acuerdo IA–IA, no validación humana |
+| `ftd_segunda_adjudicacion/ARBITRAJE_15_DESACUERDOS_ANONIMO.csv` | Los 15 desacuerdos con las etiquetas anonimizadas (X/Y) y el orden aleatorizado por fila |
+| `ftd_segunda_adjudicacion/FTD_ARBITRAJE_TERCERO_2026_07_24.json` | Tercer juicio IA sobre esos 15 desacuerdos. **Cegamiento incompleto** (§3.4.3 del informe): tuvo exposición accidental a una salida previa |
 | `ftd_segunda_adjudicacion/FTD_INTEGRACION_DOS_ADJUDICACIONES.csv` | Cruce de ambas adjudicaciones con la clave sellada |
 | `ftd_segunda_adjudicacion/FTD_DESACUERDOS_CLASIFICADOS.csv` | Los 15 desacuerdos con su clasificación de causa |
 | `ftd_segunda_adjudicacion/FTD_INTEGRACION_RESUMEN.json` | Métricas de integración |
@@ -33,10 +35,10 @@ El análisis abarca los dos sistemas, pero se aloja aquí porque:
 **FTD — segunda adjudicación (nueva):**
 - Acuerdo inter-adjudicador κ = **0,477**, acuerdo bruto 75 % (45/60).
 - Acuerdo por estrato: `internal` 90 %, `abstention` 85 %, **`boundary` 50 %**.
-- **Sobreabstención replicada y peor**: 75 % (adjudicador 1) → **90 %** (adjudicador 2).
-- **13 de 15 desacuerdos son de escala** (macroproceso vs. proceso específico), ninguno error de adjudicador.
+- **Señal consistente de posible sobreabstención**: dos adjudicadores IA consideraron `mismo_proceso` 15/20 y 18/20 pares del estrato de abstención. La magnitud **no es una medición cerrada**: la abstención debe evaluarse por documento y el material estaba truncado a 1.000 caracteres.
+- Un tercer juicio IA sobre los 15 desacuerdos clasificó **11 de escala, 3 por material insuficiente, 1 ambigüedad genuina**, y **no identificó errores de lectura**. Ese ejercicio tuvo **cegamiento incompleto**.
 - 6 de 15 desacuerdos se concentran en una sola frontera: T0002 ↔ T0115.
-- `PAIR-0004` tiene **ambos textos vacíos** y aun así recibió veredicto en la primera adjudicación.
+- `PAIR-0004` tiene **ambos cuerpos de texto vacíos**, pero **sus titulares son sustantivos** y permitían adjudicarlo. El fallo real es que el instrumento **no distingue** entre adjudicación con texto completo, solo con titular, y con boilerplate.
 
 **HEBRA — reconstrucción del Nivel B:**
 - La etiqueta `fragmentacion_falsa` **nunca se emitió** en 104 respuestas; la reconstrucción determinista indica 24/24 (Claude) y 18/24 (GPT).
@@ -45,7 +47,7 @@ El análisis abarca los dos sistemas, pero se aloja aquí porque:
 - La abstención requiere juzgar **4 documentos**, no re-adjudicar 52 pares.
 
 **Comparación estructural:**
-- HEBRA y FTD particionan los mismos documentos de forma casi independiente: ARI 0,024 (Dominga), 0,141 (Ventanas), 0,000 (Bocamina).
+- HEBRA y FTD muestran **muy bajo acuerdo plano** al particionar los mismos documentos: ARI 0,024 (Dominga), 0,141 (Ventanas), 0,000 (Bocamina) — en parte por diferencias extremas de granularidad. No debe leerse como "particiones independientes".
 - En Bocamina fallan en direcciones **opuestas**; en Dominga, en la **misma** dirección.
 - La complementariedad **no está demostrada**.
 
