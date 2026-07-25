@@ -1,0 +1,126 @@
+{
+  "reviewer_role": "tercer adjudicador, arbitraje ciego de desacuerdos",
+  "n_casos": 15,
+  "cases": [
+    {
+      "pair_id": "PAIR-0001",
+      "veredicto_arbitro": "mismo_proceso",
+      "causa_del_desacuerdo": "desacuerdo_de_escala",
+      "evidencia_decisiva": "alegando que fueron marginados en un acuerdo firmado recientemente entre la minera y la cuprifera estatal Codelco",
+      "confianza": "media",
+      "justificacion": "Macroproceso nombrable: la controversia por el acuerdo Codelco-SQM sobre el litio del Salar de Atacama, invocado explicitamente en los dos textos. Los procesos especificos que los separan son el bloqueo de faenas por la comunidad de Toconao (2024) y la votacion parlamentaria de anulacion del acuerdo (2025); ningun veredicto contradice hechos del texto."
+    },
+    {
+      "pair_id": "PAIR-0004",
+      "veredicto_arbitro": "mismo_proceso",
+      "causa_del_desacuerdo": "material_insuficiente",
+      "evidencia_decisiva": "Comunidades mapuche anuncian acciones judiciales tras aprobacion del Parque Eolico Ovejera Sur en La Union",
+      "confianza": "media",
+      "justificacion": "Ambos cuerpos estan vacios y el titular A no nombra el proyecto, de modo que el veredicto indeterminado es un artefacto del material y no una lectura distinta de los hechos. Con solo titulares, la secuencia recomendacion del SEA a aprobacion, mismas comunidades, misma comuna, mismo medio y diez dias de diferencia sostiene mismo_proceso."
+    },
+    {
+      "pair_id": "PAIR-0005",
+      "veredicto_arbitro": "mismo_proceso",
+      "causa_del_desacuerdo": "desacuerdo_de_escala",
+      "evidencia_decisiva": "Los habitantes del polo industrial con masivas intoxicaciones exigen saber que contaminantes estan enfermando a la poblacion",
+      "confianza": "media",
+      "justificacion": "Macroproceso: el conflicto por las intoxicaciones y la contaminacion de la bahia Quintero-Puchuncavi en 2023, con actores y demandas comunes a un mes de distancia. El proceso especifico que los separa es el episodio de intoxicaciones de mayo 2023 frente al balance del cierre de la Fundicion Ventanas."
+    },
+    {
+      "pair_id": "PAIR-0009",
+      "veredicto_arbitro": "mismo_proceso",
+      "causa_del_desacuerdo": "ambiguedad_textual_genuina",
+      "evidencia_decisiva": "negociacion que se realizo sin consulta a las comunidades indigenas, tal como lo ordena el Convenio 169 de la OIT",
+      "confianza": "baja",
+      "justificacion": "Los dos documentos estan al mismo nivel de especificidad (una accion judicial cada uno) sobre CORFO-SQM y la consulta indigena en el Salar, asi que el desacuerdo no puede ser de escala. Lo que los textos no permiten fijar es si el fallo de 2022 sobre la asignacion de los recursos de SQM resuelve el mismo recurso de proteccion del Consejo de Pueblos Atacamenos contra los contratos que triplicaron las cuotas: es vaguedad referencial, no diferencia de criterio."
+    },
+    {
+      "pair_id": "PAIR-0017",
+      "veredicto_arbitro": "relacionado",
+      "causa_del_desacuerdo": "desacuerdo_de_escala",
+      "evidencia_decisiva": "La otra cara de la moneda del desarrollo economico y sus promesas brillantes son las zonas de sacrificio",
+      "confianza": "media",
+      "justificacion": "Macroproceso compartido: el campo de las zonas de sacrificio y la contaminacion del Complejo Industrial Ventanas en Puchuncavi. El proceso especifico que los separa es la campana concreta por el cierre de la fundicion Codelco Ventanas y las termoelectricas, con estudio Fondecyt de respaldo, ausente en B, que es un reportaje de campo sobre el modelo de desarrollo."
+    },
+    {
+      "pair_id": "PAIR-0019",
+      "veredicto_arbitro": "indeterminado",
+      "causa_del_desacuerdo": "material_insuficiente",
+      "evidencia_decisiva": "Home Comunas Alto Bio Bio Antuco Cabrero Laja Los Angeles Mulchen Nacimiento Negrete Quilaco Quilleco",
+      "confianza": "alta",
+      "justificacion": "Los dos cuerpos son integramente el menu de navegacion de latribuna.cl, sin una sola frase de la noticia. Los titulares describen incidentes distintos (caida de aspa en enero 2024, explosion e incendio en junio 2025) en parques eolicos que A no identifica: el desacuerdo es artefacto del scraping."
+    },
+    {
+      "pair_id": "PAIR-0026",
+      "veredicto_arbitro": "mismo_proceso",
+      "causa_del_desacuerdo": "desacuerdo_de_escala",
+      "evidencia_decisiva": "Semanas de terror vuelven a vivir ninos, adultos mayores, trabajadores y la comunidad completa de Quintero-Puchuncavi",
+      "confianza": "media",
+      "justificacion": "Macroproceso: la crisis recurrente de intoxicaciones masivas de la bahia Quintero-Puchuncavi, que B presenta expresamente como continuacion del episodio que narra A. Los separa el episodio especifico: junio 2022 (SO2, alerta sanitaria) frente a mayo 2023 (hidrocarburos, benceno)."
+    },
+    {
+      "pair_id": "PAIR-0029",
+      "veredicto_arbitro": "relacionado",
+      "causa_del_desacuerdo": "desacuerdo_de_escala",
+      "evidencia_decisiva": "acogio un recurso de proteccion interpuesto por el Instituto Nacional de Derechos Humanos y 317 personas afectadas",
+      "confianza": "media",
+      "justificacion": "Macroproceso: la controversia por la contaminacion de Concon-Quintero-Puchuncavi. Los procesos especificos estan nombrados y son distintos: el recurso del INDH y la modificacion del PPDA por la Corte Suprema frente al cierre definitivo de la Fundicion Ventanas dos dias despues; expedientes separados dentro de la misma controversia."
+    },
+    {
+      "pair_id": "PAIR-0032",
+      "veredicto_arbitro": "relacionado",
+      "causa_del_desacuerdo": "desacuerdo_de_escala",
+      "evidencia_decisiva": "medidas provisionales contra siete empresas de la bahia de Concon, Quintero y Puchuncavi tras episodio de contaminacion",
+      "confianza": "media",
+      "justificacion": "Macroproceso: la fiscalizacion de la SMA sobre las emisiones del complejo industrial de la bahia, con el mismo instrumento administrativo. Los separan dos resoluciones distintas: junio 2022 por SO2 contra Codelco y AES Andes, frente a mayo 2023 por COVs contra siete empresas."
+    },
+    {
+      "pair_id": "PAIR-0035",
+      "veredicto_arbitro": "relacionado",
+      "causa_del_desacuerdo": "desacuerdo_de_escala",
+      "evidencia_decisiva": "el texto de la comision que fiscalizo los actos del Gobierno respecto al monitoreo y control de las emisiones",
+      "confianza": "media",
+      "justificacion": "Macroproceso: la respuesta estatal a la emergencia ambiental de Concon-Quintero-Puchuncavi de junio 2022. Los procesos especificos pertenecen a arenas institucionales distintas: el cierre operativo de la Fundicion Ventanas por Codelco y el informe de la comision investigadora de la Camara de Diputados."
+    },
+    {
+      "pair_id": "PAIR-0037",
+      "veredicto_arbitro": "mismo_proceso",
+      "causa_del_desacuerdo": "desacuerdo_de_escala",
+      "evidencia_decisiva": "dentro del proyecto definido con Codelco, la idea es llegar a cero agua continental en la faena del Salar de Atacama",
+      "confianza": "media",
+      "justificacion": "Macroproceso nombrado en ambos textos: el acuerdo Codelco-SQM que extiende la explotacion del Salar de Atacama hasta 2060 y eleva la produccion. Los separa el momento especifico: la critica de las 18 comunidades del Consejo de Pueblos Atacamenos frente al compromiso hidrico de SQM ante la comision del Senado."
+    },
+    {
+      "pair_id": "PAIR-0043",
+      "veredicto_arbitro": "relacionado",
+      "causa_del_desacuerdo": "desacuerdo_de_escala",
+      "evidencia_decisiva": "inicio dos procesos sancionatorios contra ENAP y AES Andes, por no reducir su emisiones contaminantes",
+      "confianza": "media",
+      "justificacion": "Macroproceso: la contaminacion de Concon-Quintero-Puchuncavi y su regulacion via PPDA. Los procesos especificos son distintos: el episodio de intoxicacion masiva y la alerta sanitaria de junio 2022, frente a los procedimientos sancionatorios de la SMA contra ENAP y AES Andes por incumplir sus Planes Operacionales."
+    },
+    {
+      "pair_id": "PAIR-0050",
+      "veredicto_arbitro": "relacionado",
+      "causa_del_desacuerdo": "desacuerdo_de_escala",
+      "evidencia_decisiva": "en ningun momento se menciono la grave crisis medioambiental que afecta a Quintero como uno de los motivos de su posible cierre",
+      "confianza": "media",
+      "justificacion": "Macroproceso: la crisis socioambiental de Quintero-Puchuncavi abierta en 2018, que B invoca al criticar el silencio de Codelco sobre ella. Los procesos especificos difieren en actor y expediente: la imputacion de responsabilidad a ENAP por los episodios de 2018 y el anuncio de cierre de la Fundicion Ventanas por razones economicas en 2019."
+    },
+    {
+      "pair_id": "PAIR-0051",
+      "veredicto_arbitro": "relacionado",
+      "causa_del_desacuerdo": "material_insuficiente",
+      "evidencia_decisiva": "Markdown Content: [Argentina](https://www.laizquierdadiario.com/spip.php?page=sommaire) [Mexico](https://www.laizquierdadiario.mx/)",
+      "confianza": "baja",
+      "justificacion": "Los dos cuerpos son cabecera y menu internacional de LaIzquierdaDiario, sin texto noticioso. Los titulares situan ambos hechos en el conflicto de Quintero, pero nada en el material disponible vincula la resistencia de los pescadores artesanales (2021) con las manifestaciones de junio 2023: la identidad procesual no es verificable."
+    },
+    {
+      "pair_id": "PAIR-0058",
+      "veredicto_arbitro": "mismo_proceso",
+      "causa_del_desacuerdo": "desacuerdo_de_escala",
+      "evidencia_decisiva": "la Estrategia Nacional del Litio que en 2023 anuncio el presidente Gabriel Boric",
+      "confianza": "media",
+      "justificacion": "Macroproceso: la Estrategia Nacional del Litio, que B nombra explicitamente como el objeto que evalua. El proceso especifico que los separa es el anuncio presidencial de abril 2023 frente al balance preelectoral del acuerdo Codelco-SQM en 2025; el codebook alimenta el desacuerdo al listar 'misma politica' bajo relacionado y 'misma controversia' bajo mismo_proceso."
+    }
+  ]
+}
