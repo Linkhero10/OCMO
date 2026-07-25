@@ -1,0 +1,16 @@
+# Datos: nunca se versionan en este repositorio
+*.csv
+*.xlsx
+*.xls
+*.parquet
+*.pkl
+*.npy
+*.zip
+# Claves y material sellado de validaciones previas
+*KEY*
+*PRIVADO*
+*answer_key*
+# Entorno
+__pycache__/
+.venv/
+.ipynb_checkpoints/
