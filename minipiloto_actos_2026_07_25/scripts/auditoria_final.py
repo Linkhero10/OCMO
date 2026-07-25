@@ -219,6 +219,35 @@ vac = [e for e in EJES if m[e].sum() == 0]
 check(not vac, 'Los 10 ejes de dificultad tienen al menos un documento', str(vac))
 
 out.append('')
+out.append('')
+out.append('=== F. PRUEBA DE INTEGRACION DE EXTREMO A EXTREMO ===')
+import subprocess
+_test = AQUI / 'tests' / 'test_integracion_minipiloto.py'
+check(_test.exists(), 'Existe tests/test_integracion_minipiloto.py')
+if _test.exists():
+    _r = subprocess.run([sys.executable, str(_test)], capture_output=True, text=True,
+                        encoding='utf-8', errors='replace', cwd=str(AQUI))
+    check(_r.returncode == 0, 'La prueba de integracion termina con codigo 0',
+          f'returncode={_r.returncode}')
+    _res = AQUI / 'RESULTADO_PRUEBA_INTEGRACION.txt'
+    check(_res.exists(), 'Se escribio RESULTADO_PRUEBA_INTEGRACION.txt')
+    if _res.exists():
+        _txt = _res.read_text(encoding='utf-8')
+        check('INTEGRACION OK' in _txt, 'El resultado declara INTEGRACION OK')
+        check('Fallos: 0' in _txt, 'La prueba de integracion no reporta fallos')
+        import re as _re
+        _m = _re.search(r'Comprobaciones: (\d+)', _txt)
+        check(_m is not None and int(_m.group(1)) >= 50,
+              'La prueba ejecuta al menos 50 comprobaciones',
+              _m.group(1) if _m else 'no encontrado')
+        for _c in ['VALIDADOR', 'HUNGARA', 'F1 DE DETECCION', 'METRICA NOMINAL',
+                   'CIERRE DE CADENAS', 'METRICAS DE CORREFERENCIA', 'IDA Y VUELTA DE CSV']:
+            check(_c in _txt, f'La prueba cubre el componente: {_c}')
+        check('LEA implementada: si' in _txt,
+              'Se declara el estado de LEA (ningun componente pendiente)')
+# los fixtures tecnicos no deben quedar en el arbol versionado
+check(not list((AQUI / 'tests').glob('*.csv')), 'No hay fixtures CSV en tests/ (arbol versionado)')
+
 out.append('=== RESULTADO ===')
 out.append(f'Comprobaciones: {len([l for l in out if l.startswith("[")])} | Fallos: {fallos}')
 out.append('APTO PARA CONGELAR' if fallos == 0 else 'NO APTO — corregir antes de congelar')

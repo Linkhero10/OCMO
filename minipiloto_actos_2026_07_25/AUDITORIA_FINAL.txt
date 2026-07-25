@@ -141,6 +141,23 @@
 [OK  ] 10 documentos por caso — {'DOMINGA': 10, 'BOCAMINA': 10, 'QUINTERO': 10}
 [OK  ] Los 10 ejes de dificultad tienen al menos un documento — []
 
+
+=== F. PRUEBA DE INTEGRACION DE EXTREMO A EXTREMO ===
+[OK  ] Existe tests/test_integracion_minipiloto.py
+[OK  ] La prueba de integracion termina con codigo 0 — returncode=0
+[OK  ] Se escribio RESULTADO_PRUEBA_INTEGRACION.txt
+[OK  ] El resultado declara INTEGRACION OK
+[OK  ] La prueba de integracion no reporta fallos
+[OK  ] La prueba ejecuta al menos 50 comprobaciones — 62
+[OK  ] La prueba cubre el componente: VALIDADOR
+[OK  ] La prueba cubre el componente: HUNGARA
+[OK  ] La prueba cubre el componente: F1 DE DETECCION
+[OK  ] La prueba cubre el componente: METRICA NOMINAL
+[OK  ] La prueba cubre el componente: CIERRE DE CADENAS
+[OK  ] La prueba cubre el componente: METRICAS DE CORREFERENCIA
+[OK  ] La prueba cubre el componente: IDA Y VUELTA DE CSV
+[OK  ] Se declara el estado de LEA (ningun componente pendiente)
+[OK  ] No hay fixtures CSV en tests/ (arbol versionado)
 === RESULTADO ===
-Comprobaciones: 119 | Fallos: 0
+Comprobaciones: 134 | Fallos: 0
 APTO PARA CONGELAR

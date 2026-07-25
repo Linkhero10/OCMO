@@ -9,3 +9,6 @@ PAQUETE_ANOTADOR_B.csv
 RESPUESTAS_ANOTADOR_A.csv
 RESPUESTAS_ANOTADOR_B.csv
 BITACORA_ANOTADOR_*.md
+
+# Fixtures tecnicos de la prueba de integracion
+_fixtures_tecnicos/
