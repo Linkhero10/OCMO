@@ -1,3 +1,9 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Material que no debe versionarse (protección preventiva, 2026-07-25)
+# Ver cierre_metodologico_2026_07_23/ftd_segunda_adjudicacion/NOTA_RETIRADA_MAPPING.md
+*PRIVADO*
+*answer_key*
+*KEY*
