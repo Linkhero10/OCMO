@@ -1,17 +1,25 @@
-# FREEZE_MANIFEST_MINIPILOTO — sellado v1.2
-# Fecha: 2026-07-25  |  Codebook: v1.2  |  Commit de sellado: 9ffbc5a
-# Sellos superados: 37b68be (v1), 0c21342 (v1.1)
+# FREEZE_MANIFEST_MINIPILOTO — sellado v1.2 (con prueba de integracion)
+# Fecha: 2026-07-25  |  Codebook: v1.2
 #
-# Hashes SHA-256 sobre el BLOB DE GIT (LF), NO sobre la copia de trabajo.
-#     git show 9ffbc5a:<ruta> | sha256sum
+# Commit que contiene los blobs sellados: 08a4654a36ef449275aa9c30d96e549e06c4a1bb
+# Historial de sellos:
+#   37b68be...  v1    (provisional, superado)
+#   0c21342...  v1.1  (superado)
+#   9ffbc5ac320ad790ffd7d1ae2ccf58d67552c72c  contenido v1.2
+#   40115a9187291a12e7a8cb0cb13c344f154cfca6  manifiesto de v1.2
+#   08a4654a36ef449275aa9c30d96e549e06c4a1bb  prueba de integracion (este sello)
+#
+# Hashes SHA-256 sobre el BLOB DE GIT (LF), NO sobre la copia de trabajo:
+#     git show 08a4654:<ruta> | sha256sum
 # En Windows el checkout convierte a CRLF; un hash distinto sobre el archivo en
 # disco NO indica alteracion. Ver seccion 5.1 del README del repositorio.
 #
-# Auditoria: scripts/auditoria_final.py -> 119 comprobaciones, 0 fallos.
-# Estado: NO ejecutado. Hojas de respuestas y de entrenamiento con cero filas.
+# Auditoria:  scripts/auditoria_final.py            -> 134 comprobaciones, 0 fallos
+# Integracion: tests/test_integracion_minipiloto.py -> 59 comprobaciones, 0 fallos
+# Estado: NO ejecutado. Los siete archivos de respuestas tienen CERO filas.
 #
-09765ef3381c0af8b0a4a9c84c15c24b986568b06fb4e0ebc92327a9332c6b3c  .gitignore
-1bf35ae04c5c155441d6ec10069f3595a5f7dff6f23e5c5eab81b51581db9bda  AUDITORIA_FINAL.txt
+6d6b1fc2812029efe73211c43bf8a356534eb2fb9ae5e3525ecdb82e37d23a4d  .gitignore
+a20924f6d96a1fdf43e0fd5401350ee15e5935817294969a33bb68ed70166913  AUDITORIA_FINAL.txt
 5d55eaf729f81a87ea31ae5f726754c3dc4f5fd86525dc52842171f3994efd9c  CODEBOOK_ACTOS_V1.md
 feefd3cd0b7d39d1a8d160cbbd37211bbcb531f8d51a4e41e57ed064aa3fe255  CRITERIOS_GO_NO_GO.md
 b994ee5ce130b5b440500d77c591b1927266a6a2e1b70eba6e326d35d525b60a  DECISIONES_CONGELADAS.md
@@ -27,6 +35,7 @@ a1957962246e541b6d2d6ccbea502a6132eea70b1e4d059530f671adfe5cc739  MUESTRA_MINIPI
 daea0afdbf52cdcec49de8292a732a6a063810e56fdabb54503d9ee98f7406d3  PLAN_ANALISIS_FIABILIDAD.md
 4af72103db54f83660f95534d8eeba974f75ce5c605676b3561f3ececf03de9f  PREPARACION_ETAPA_2.md
 a0a74b6eaed8eceea8e77a381b235f182ac874faf4e0dd6f08bd1eccc5e2971a  README.md
+7156e063776e33dbe99927ccf3afbd02577bd43943f96a8183b44c96f805d9be  RESULTADO_PRUEBA_INTEGRACION.txt
 1303e1cb22c35ee5b9a6afb3fd1efe2e2e923ae69df3c9cfb999da03cf7590d0  paquetes/PAQUETE_ANOTADOR_A_SIN_TEXTO.csv
 f6a15051b2749335f7a76ddcb5a9b4cda43636000f6174ab4a1e6f7bb61b48be  paquetes/PAQUETE_ANOTADOR_B_SIN_TEXTO.csv
 7024e536f00e5ffd4a943e2d9fddf21cd662000c1ab86108893ea12791fd1540  paquetes/PAQUETE_ENTRENAMIENTO_SIN_TEXTO.csv
@@ -35,8 +44,10 @@ c29f931346e134828f8717f7264df40a367f17e3a04bc7ff08fde539ad0140df  paquetes/REGIS
 e48753e1a4ea8566d881cd1431672c0212c76ba6ff0ed76d6b399a8abfbb8ac3  paquetes/RESPUESTAS_ANOTADOR_A_PLANTILLA.csv
 e48753e1a4ea8566d881cd1431672c0212c76ba6ff0ed76d6b399a8abfbb8ac3  paquetes/RESPUESTAS_ANOTADOR_B_PLANTILLA.csv
 e48753e1a4ea8566d881cd1431672c0212c76ba6ff0ed76d6b399a8abfbb8ac3  paquetes/RESPUESTAS_ENTRENAMIENTO_PLANTILLA.csv
-6eacc3a9a2aaac27e30f2f129d3c1cb7495838fdf7336394c70039cc4d5d9065  scripts/auditoria_final.py
+942e8633fb5173b839cf1deb171e028bdb09c69f4fe1398d8f324f0007d28183  scripts/analisis_minipiloto.py
+d2b3d0330a4bfe50ca5080a888f60d9b06d7afd6c7afbee700eb576f952b174c  scripts/auditoria_final.py
 b554e4ab206f988a7250c2203bdcf4c4142eee15578cd3ad5028e6adb4a3427f  scripts/generar_paquetes.py
+40c2292a86884fbd3f097f9e3f5552ff4de958231d6e85808d0849d00d7821e4  tests/test_integracion_minipiloto.py
 #
 # --- Artefactos locales NO versionados (hash del archivo en disco) ---
 # 6df6c07797d633a3d79515f56851c9256534912dd99be5f95e5d301f2b435dc8  _local_no_versionar/PAQUETE_ANOTADOR_A.csv
