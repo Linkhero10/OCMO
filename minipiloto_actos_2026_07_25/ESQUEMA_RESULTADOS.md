@@ -14,6 +14,8 @@ igualmente con `mencion_id` terminado en `-M00`.
 |---|---|---|---|
 | `uid_documento` | texto | sí | tal como aparece en el paquete del anotador |
 | `mencion_id` | texto | sí | `<uid_documento>-M##`, correlativo por orden de aparición |
+| `span_inicio` | entero | sí salvo `-M00` | offset de carácter sobre `texto_completo`, **inclusivo** |
+| `span_fin` | entero | sí salvo `-M00` | offset de carácter, **exclusivo** |
 | `span_textual` | texto | sí salvo `-M00` | cita literal del documento |
 | `estatus_realizativo` | enum | sí salvo `-M00` | `realizado` · `anunciado` · `retrospectivo` · `proyectado_por_tercero` · `estado_o_consecuencia` · `discurso_sin_acto` |
 | `clase_de_acto` | enum | sí | `decision_institucional` · `procedimiento_administrativo` · `accion_judicial` · `accion_colectiva` · `accion_discursiva_formal` · `acto_de_mercado_o_corporativo` · `instancia_participativa` · `INDECIDIBLE` · `SIN_ACTO` |
@@ -38,8 +40,17 @@ igualmente con `mencion_id` terminado en `-M00`.
 3. `mencion_id` único dentro del anotador y con el prefijo correcto.
 4. Enums dentro de los valores admitidos.
 5. `correferencia_con` apunta a `mencion_id` existentes del **mismo** anotador y es simétrico.
-6. `span_textual` aparece literalmente en el texto del documento. **Esta es la validación más
-   importante**: descarta menciones inventadas o parafraseadas.
+6. **Validación de offsets — la más importante, porque de ella depende que la métrica de
+   detección exista.** Para cada fila con span:
+   - `0 ≤ span_inicio < span_fin ≤ len(texto_completo)` (ambos dentro de rango);
+   - `texto_completo[span_inicio:span_fin] == span_textual` **exactamente**, sin normalizar
+     espacios ni mayúsculas;
+   - `span_fin - span_inicio == len(span_textual)`;
+   - **correspondencia inequívoca**: si `span_textual` aparece más de una vez en el documento,
+     los offsets identifican **cuál** ocurrencia; se registra `ocurrencias_del_span` (calculado)
+     para saber en cuántas filas la desambiguación fue necesaria.
+   Una fila que falle cualquiera de estas se devuelve al anotador para corrección **antes** de
+   calcular nada. No se descarta en silencio ni se "arregla" buscando la cadena.
 7. Coherencia `fecha_acto` ↔ `precision_temporal`.
 8. `modalidades` no vacío si y solo si `acto_compuesto = si`.
 9. `estado_ejecucion` no vacío si y solo si `estatus_realizativo = anunciado`.
@@ -66,10 +77,6 @@ Sirve para dos cosas concretas: detectar **fatiga** —caída de menciones por d
 tramo final de un bloque— y detectar **casos anormalmente costosos**, que son candidatos a
 revisión de codebook. El tiempo se reporta en el análisis, no se usa para descartar anotaciones.
 
-Una fila que falle 1, 3 o 4 se devuelve al anotador para corrección **antes** de calcular nada.
-Una fila que falle 6 se marca `span_no_verificable` y se reporta aparte; no se descarta en
-silencio.
-
 ---
 
 ## 2. Actos correferidos (derivado, no anotado)
@@ -89,8 +96,14 @@ de cada anotador por separado.
 **Advertencia registrada.** El cierre transitivo de la correferencia es una decisión de
 construcción, no un dato: si el anotador marcó A~B y B~C, el acto resultante incluye A, B y C
 aunque él nunca afirmara A~C. Se reporta cuántos actos se formaron por transitividad y no por
-declaración directa, porque **esa cifra es la que hace falta para interpretar la prueba
-ontológica de §4 del plan de análisis**.
+declaración directa.
+
+**Prohibición explícita.** De estas cadenas **no se deriva** la pertenencia de actos distintos a
+un mismo proceso contencioso. Correferencia e identidad procesual son relaciones de distinto
+tipo y de distinto nivel (codebook §6.1); confundirlas produciría un artefacto del cierre
+transitivo presentado como hallazgo. La pertenencia procesual se recoge con una pregunta
+posterior y propia, y su análisis es **exploratorio**, no confirmatorio
+(`PLAN_ANALISIS_FIABILIDAD.md` §5).
 
 ---
 

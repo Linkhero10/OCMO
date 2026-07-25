@@ -22,9 +22,9 @@
 [OK  ] RESPUESTAS_ANOTADOR_B.csv (local) sin filas: NO se ha anotado nada
 
 === C. ESQUEMA DE RESPUESTAS ===
-[OK  ] Esquema de respuestas A completo y en orden (19 campos) — 19 campos
+[OK  ] Esquema de respuestas A completo y en orden (21 campos) — 21 campos
 [OK  ] Registro de tiempos A precargado con 30 documentos — 30 filas
-[OK  ] Esquema de respuestas B completo y en orden (19 campos) — 19 campos
+[OK  ] Esquema de respuestas B completo y en orden (21 campos) — 21 campos
 [OK  ] Registro de tiempos B precargado con 30 documentos — 30 filas
 
 === D. COHERENCIA CODEBOOK <-> ESQUEMA ===
@@ -47,13 +47,100 @@
 [OK  ] Campos del anuncio definidos en el codebook
 [OK  ] Retrospectividad definida por relación narrativa
 [OK  ] El umbral de 60 dias ya NO aparece como criterio en la tabla de estatus
-[OK  ] Codebook marcado como v1.1
+[OK  ] Codebook marcado como v1.2
 
+
+=== D2. VERSION v1.2 EN ENCABEZADO Y CIERRE ===
+[OK  ] Encabezado del codebook declara v1.2 — # CODEBOOK DE ACTOS CONTENCIOSOS — v1.2
+[OK  ] Seccion 9 (cierre) declara v1.2
+[OK  ] No queda la afirmacion "Este archivo es v1"
+[OK  ] decisiones menciona v1.2
+[OK  ] README menciona v1.2
+
+=== D3. USO RESIDUAL DE 60 DIAS COMO CRITERIO ===
+[OK  ] El codebook no usa "umbral de 60" como criterio
+[OK  ] El codebook no usa "mas de 60 dias a la publicacion" como criterio
+[OK  ] El codebook no usa "más de **60 días**" como criterio
+[OK  ] La tabla de estatus no menciona 60 dias
+[OK  ] Los 60 dias figuran solo como bandera sobre variable derivada
+[OK  ] PLAN_ANALISIS_FIABILIDAD.md no usa 60 dias como umbral
+[OK  ] CRITERIOS_GO_NO_GO.md no usa 60 dias como umbral
+[OK  ] ESQUEMA_RESULTADOS.md no usa 60 dias como umbral
+
+=== D4. OFFSETS: EXISTENCIA Y VALIDACION ===
+[OK  ] Offsets definidos en el codebook
+[OK  ] Convencion inicio inclusivo / fin exclusivo declarada
+[OK  ] Esquema exige validacion: texto_completo[span_inicio:span_fin] == span_textual
+[OK  ] Esquema exige validacion: dentro de rango
+[OK  ] Esquema exige validacion: inequ
+[OK  ] El emparejamiento se calcula sobre offsets, no por busqueda de cadena
+[OK  ] Se declara el emparejamiento hungaro
+[OK  ] Instrucciones explican como obtener los offsets
+
+=== D5. ENTRENAMIENTO FUERA DE MUESTRA ===
+[OK  ] Existe FASE_ENTRENAMIENTO.md
+[OK  ] Existe MUESTRA_ENTRENAMIENTO.csv
+[OK  ] Entre 3 y 5 documentos de entrenamiento — 5
+[OK  ] NINGUN documento de entrenamiento esta en la muestra evaluada
+[OK  ] uid de entrenamiento unicos
+[OK  ] Respuestas de entrenamiento A vacias
+[OK  ] Respuestas de entrenamiento B vacias
+[OK  ] Fase de entrenamiento declara: Excluida por completo de las métricas
+[OK  ] Fase de entrenamiento declara: confirmación de comprensión
+[OK  ] Fase de entrenamiento declara: por separado
+
+=== D6. PROHIBICION DE LLM Y GLOSARIO ===
+[OK  ] Existe GLOSARIO_SIGLAS.md
+[OK  ] Glosario incluye RCA
+[OK  ] Glosario incluye SEA
+[OK  ] Glosario incluye SMA
+[OK  ] Glosario incluye SEIA
+[OK  ] Glosario incluye CEOL
+[OK  ] Glosario incluye Comité de Ministros
+[OK  ] Glosario incluye Convenio 169
+[OK  ] Instrucciones prohiben LLM sin excepciones
+[OK  ] La prohibicion cubre explicitamente la consulta de siglas
+[OK  ] Prohibida la busqueda web
+
+=== D7. CONSISTENCIA DE LISTAS DE MATERIALES ===
+[OK  ] README y materiales coinciden en "cuatro propios"
+[OK  ] Materiales lista el archivo propio PAQUETE_ANOTADOR_X.csv
+[OK  ] Materiales lista el archivo propio RESPUESTAS_ANOTADOR_X.csv
+[OK  ] Materiales lista el archivo propio REGISTRO_TIEMPOS_X.csv
+[OK  ] Materiales lista el archivo propio BITACORA_ANOTADOR_X.md
+[OK  ] Materiales lista el archivo comun CODEBOOK_ACTOS_V1.md
+[OK  ] Materiales lista el archivo comun GLOSARIO_SIGLAS.md
+[OK  ] Materiales lista el archivo comun INSTRUCCIONES_ANOTADORES.md
+[OK  ] Materiales lista el archivo comun FASE_ENTRENAMIENTO.md
+[OK  ] Instrucciones incluyen el registro de tiempos
+[OK  ] Materiales distingue el estado: Insumo local inmutable
+[OK  ] Materiales distingue el estado: Plantilla congelada
+[OK  ] Materiales distingue el estado: Copia de trabajo
+[OK  ] Materiales distingue el estado: Resultado sellado
+
+=== D8. COHERENCIA CRITERIOS <-> PLAN DE ANALISIS ===
+[OK  ] Criterios declara el umbral 0,75
+[OK  ] Criterios declara el umbral 0,67
+[OK  ] Criterios declara el umbral 0,80
+[OK  ] Criterios declara el umbral 0,70
+[OK  ] Criterios declara el umbral 0,65
+[OK  ] El plan marca la transitividad como exploratoria
+[OK  ] Los criterios NO incluyen la transitividad como puerta
+[OK  ] El plan declara que los estratos usan menciones emparejadas
+[OK  ] El plan define n>=10 y el caso no evaluable
+[OK  ] Los criterios declaran que un nivel C detiene pero no sentencia
+[OK  ] Los criterios exigen invalidacion conceptual inequivoca para el abandono definitivo
+[OK  ] Criterios declara la puerta P1
+[OK  ] Criterios declara la puerta P2
+[OK  ] Criterios declara la puerta P3
+[OK  ] Criterios declara la puerta P4
+[OK  ] Criterios declara la puerta P5
+[OK  ] Criterios declara la puerta P6
 === E. COMPOSICION DE LA MUESTRA ===
 [OK  ] La muestra tiene 30 documentos — 30
 [OK  ] 10 documentos por caso — {'DOMINGA': 10, 'BOCAMINA': 10, 'QUINTERO': 10}
 [OK  ] Los 10 ejes de dificultad tienen al menos un documento — []
 
 === RESULTADO ===
-Comprobaciones: 46 | Fallos: 0
+Comprobaciones: 119 | Fallos: 0
 APTO PARA CONGELAR

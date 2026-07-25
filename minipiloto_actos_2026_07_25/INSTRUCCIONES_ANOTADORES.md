@@ -25,10 +25,15 @@ resultado más valioso del piloto.**
 1. **No hable con el otro anotador** sobre los documentos, el codebook ni los criterios, hasta
    que ambos hayan entregado. Ni siquiera «me costó el número 7».
 2. **No comparta archivos.** Su paquete y su hoja de respuestas viven solo en su carpeta.
-3. **No use ningún LLM** para producir, sugerir o revisar sus anotaciones. Puede usarlo para
-   buscar qué significa una sigla jurídica, no para decidir una anotación.
-4. **No busque el documento original en internet.** Anote solo lo que el texto entregado dice.
-   Si el texto está incompleto, esa es información sobre el corpus y debe registrarla en `nota`.
+3. **Prohibido el uso de LLM, sin excepciones.** No para producir anotaciones, no para
+   revisarlas, no para sugerirlas, **y tampoco para consultar el significado de una sigla**.
+   La única fuente de referencia autorizada es `GLOSARIO_SIGLAS.md`, que está congelado junto
+   con el codebook.
+4. **No busque en internet ni acceda al documento original.** Anote solo lo que el texto
+   entregado dice. Si el texto está incompleto, esa es información sobre el corpus y debe
+   registrarla en `nota`.
+4.b **Si una sigla no está en el glosario**, anótela literalmente como aparece, baje su
+   `confianza` y escríbalo en `nota`. La tasa de siglas ausentes es un resultado del piloto.
 5. **No modifique el codebook.** Si encuentra un problema, anótelo en su bitácora y siga con la
    regla tal como está escrita. El codebook está congelado por hash.
 
@@ -84,6 +89,36 @@ Para cada uno cree una fila con:
 - `span_textual`: **cita literal, copiada y pegada**, del tramo mínimo que identifica el acto.
   No parafrasee. Si el acto se enuncia en dos partes distantes, use la más explícita y anote la
   otra en `evidencia_textual`.
+- `span_inicio` y `span_fin`: **dónde está ese tramo** (ver §4.b).
+
+### Pasada 2.b — los offsets, y por qué importan
+
+`span_inicio` y `span_fin` son posiciones de carácter sobre `texto_completo`, con **inicio
+inclusivo y fin exclusivo**. Deben cumplir exactamente:
+
+```
+texto_completo[span_inicio:span_fin] == span_textual
+```
+
+**Por qué se piden.** Sin ellos la métrica de acuerdo en detección no se puede calcular. Usted y
+el otro anotador van a copiar frases distintas del mismo pasaje —una más corta, otra más
+larga— y la única forma de saber que marcaron **lo mismo** es comparar posiciones. Buscar la
+cadena en el texto no sirve: la misma frase puede aparecer varias veces.
+
+**Cómo obtenerlos, sin herramientas raras.** Abra el `texto_completo` de la celda en un editor
+que muestre la posición del cursor (Notepad++, VS Code, Sublime; en LibreOffice, `Ctrl+F` da la
+posición). Coloque el cursor **justo antes** del primer carácter del span: ese número es
+`span_inicio`. Colóquelo **justo después** del último carácter: ese es `span_fin`.
+
+**Compruébelo usted mismo**: `span_fin − span_inicio` debe ser exactamente el número de
+caracteres de `span_textual`. Si no coincide, hay un error de un carácter en alguno de los dos.
+
+**Si el mismo texto aparece dos veces en el documento**, los offsets deciden cuál marcó. Marque
+la ocurrencia que efectivamente sostiene la mención, no la primera que encuentre.
+
+**Se validará automáticamente.** Una fila cuyos offsets no reproduzcan el span exacto se le
+devolverá para corrección antes de calcular nada. No es un reproche: es la condición para que la
+métrica exista.
 
 **Si un documento no contiene ninguna mención, cree una fila con `mencion_id = <uid>-M00`,
 `span_textual` vacío y `clase_de_acto = SIN_ACTO`.** No lo deje fuera: necesitamos saber que lo

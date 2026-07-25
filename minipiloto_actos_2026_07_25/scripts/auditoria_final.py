@@ -74,14 +74,16 @@ for n in ['RESPUESTAS_ANOTADOR_A.csv', 'RESPUESTAS_ANOTADOR_B.csv']:
 
 out.append('')
 out.append('=== C. ESQUEMA DE RESPUESTAS ===')
-ESPERADO = ['uid_documento', 'mencion_id', 'span_textual', 'estatus_realizativo', 'clase_de_acto',
+ESPERADO = ['uid_documento', 'mencion_id', 'span_inicio', 'span_fin', 'span_textual',
+            'estatus_realizativo', 'clase_de_acto',
             'acto_compuesto', 'modalidades', 'actor_ejecutor', 'actor_destinatario',
             'objeto_institucional', 'objeto_territorial', 'fecha_acto', 'precision_temporal',
             'estado_ejecucion', 'vinculo_ejecucion', 'evidencia_textual', 'confianza',
             'correferencia_con', 'nota']
+N_CAMPOS = len(ESPERADO)
 for quien in ['A', 'B']:
     cols = pd.read_csv(REPO / f'RESPUESTAS_ANOTADOR_{quien}_PLANTILLA.csv', nrows=0).columns.tolist()
-    check(cols == ESPERADO, f'Esquema de respuestas {quien} completo y en orden ({len(ESPERADO)} campos)',
+    check(cols == ESPERADO, f'Esquema de respuestas {quien} completo y en orden ({N_CAMPOS} campos)',
           f'{len(cols)} campos')
     t = pd.read_csv(LOCAL / f'REGISTRO_TIEMPOS_{quien}.csv')
     check(len(t) == 30 and list(t.columns) == ['uid_documento', 'bloque', 'minutos', 'observacion'],
@@ -102,9 +104,111 @@ check('estado_ejecucion' in cb and 'vinculo_ejecucion' in cb, 'Campos del anunci
 check('relación narrativa' in cb, 'Retrospectividad definida por relación narrativa')
 check('60 días' not in cb.split('## 2. ')[1].split('## 2.1')[0],
       'El umbral de 60 dias ya NO aparece como criterio en la tabla de estatus')
-check('v1.1' in cb, 'Codebook marcado como v1.1')
+check('v1.2' in cb, 'Codebook marcado como v1.2')
 
 out.append('')
+out.append('')
+out.append('=== D2. VERSION v1.2 EN ENCABEZADO Y CIERRE ===')
+check(cb.splitlines()[0].strip().endswith('v1.2'), 'Encabezado del codebook declara v1.2',
+      cb.splitlines()[0][:70])
+cierre = cb.split('## 9. Versionado')[-1]
+check('`v1.2`' in cierre, 'Seccion 9 (cierre) declara v1.2')
+check('Este archivo es `v1`.' not in cb, 'No queda la afirmacion "Este archivo es v1"')
+for f, etq in [('DECISIONES_CONGELADAS.md', 'decisiones'), ('README.md', 'README')]:
+    check('v1.2' in (AQUI / f).read_text(encoding='utf-8'), f'{etq} menciona v1.2')
+
+out.append('')
+out.append('=== D3. USO RESIDUAL DE 60 DIAS COMO CRITERIO ===')
+# En el codebook, los 60 dias solo pueden aparecer como bandera descriptiva, nunca como umbral
+malas = ['umbral de 60', 'mas de 60 dias a la publicacion', 'más de **60 días**']
+for _mala in malas:
+    check(_mala not in cb, f'El codebook no usa "{_mala}" como criterio')
+tabla_estatus = cb.split('## 2. `estatus_realizativo`')[1].split('## 2.1')[0]
+check('60' not in tabla_estatus, 'La tabla de estatus no menciona 60 dias')
+check('bandera' in cb and 'dias_acto_publicacion' in cb,
+      'Los 60 dias figuran solo como bandera sobre variable derivada')
+for f in ['PLAN_ANALISIS_FIABILIDAD.md', 'CRITERIOS_GO_NO_GO.md', 'ESQUEMA_RESULTADOS.md']:
+    txt = (AQUI / f).read_text(encoding='utf-8')
+    check('umbral de 60' not in txt, f'{f} no usa 60 dias como umbral')
+
+out.append('')
+out.append('=== D4. OFFSETS: EXISTENCIA Y VALIDACION ===')
+check('span_inicio' in cb and 'span_fin' in cb, 'Offsets definidos en el codebook')
+check('inclusivo' in cb and 'exclusivo' in cb, 'Convencion inicio inclusivo / fin exclusivo declarada')
+esq = (AQUI / 'ESQUEMA_RESULTADOS.md').read_text(encoding='utf-8')
+for req in ['texto_completo[span_inicio:span_fin] == span_textual', 'dentro de rango',
+            'inequ']:
+    check(req.lower() in esq.lower(), f'Esquema exige validacion: {req}')
+plan = (AQUI / 'PLAN_ANALISIS_FIABILIDAD.md').read_text(encoding='utf-8')
+check('sobre los offsets' in plan and 'nunca buscando la cadena' in plan,
+      'El emparejamiento se calcula sobre offsets, no por busqueda de cadena')
+check('h' + 'ungaro' in plan.lower().replace('ú', 'u'), 'Se declara el emparejamiento hungaro')
+ins = (AQUI / 'INSTRUCCIONES_ANOTADORES.md').read_text(encoding='utf-8')
+check('span_inicio' in ins and 'span_fin' in ins, 'Instrucciones explican como obtener los offsets')
+
+out.append('')
+out.append('=== D5. ENTRENAMIENTO FUERA DE MUESTRA ===')
+check((AQUI / 'FASE_ENTRENAMIENTO.md').exists(), 'Existe FASE_ENTRENAMIENTO.md')
+check((AQUI / 'MUESTRA_ENTRENAMIENTO.csv').exists(), 'Existe MUESTRA_ENTRENAMIENTO.csv')
+ent = pd.read_csv(AQUI / 'MUESTRA_ENTRENAMIENTO.csv')
+check(3 <= len(ent) <= 5, f'Entre 3 y 5 documentos de entrenamiento', f'{len(ent)}')
+entp = pd.read_csv(LOCAL / 'PAQUETE_ENTRENAMIENTO.csv')
+tent = set(entp['texto_completo'].astype(str))
+teval = set(A['texto_completo'].astype(str)) | set(B['texto_completo'].astype(str))
+check(not (tent & teval), 'NINGUN documento de entrenamiento esta en la muestra evaluada')
+check(len(set(entp['uid_documento'])) == len(entp), 'uid de entrenamiento unicos')
+for quien in ['A', 'B']:
+    check(len(pd.read_csv(LOCAL / f'RESPUESTAS_ENTRENAMIENTO_{quien}.csv')) == 0,
+          f'Respuestas de entrenamiento {quien} vacias')
+fe = (AQUI / 'FASE_ENTRENAMIENTO.md').read_text(encoding='utf-8')
+for req in ['Excluida por completo de las métricas', 'confirmación de comprensión', 'por separado']:
+    check(req.lower() in fe.lower(), f'Fase de entrenamiento declara: {req}')
+
+out.append('')
+out.append('=== D6. PROHIBICION DE LLM Y GLOSARIO ===')
+check((AQUI / 'GLOSARIO_SIGLAS.md').exists(), 'Existe GLOSARIO_SIGLAS.md')
+glo = (AQUI / 'GLOSARIO_SIGLAS.md').read_text(encoding='utf-8')
+for sig in ['RCA', 'SEA', 'SMA', 'SEIA', 'CEOL', 'Comité de Ministros', 'Convenio 169']:
+    check(sig in glo, f'Glosario incluye {sig}')
+check('Prohibido el uso de LLM, sin excepciones' in ins, 'Instrucciones prohiben LLM sin excepciones')
+check('tampoco para consultar el significado de una sigla' in ins,
+      'La prohibicion cubre explicitamente la consulta de siglas')
+check('No busque en internet' in ins, 'Prohibida la busqueda web')
+
+out.append('')
+out.append('=== D7. CONSISTENCIA DE LISTAS DE MATERIALES ===')
+mat = (AQUI / 'MATERIALES_POR_DESTINO.md').read_text(encoding='utf-8')
+rme = (AQUI / 'README.md').read_text(encoding='utf-8')
+check('cuatro archivos propios' in rme.lower() or 'Cuatro archivos propios' in mat,
+      'README y materiales coinciden en "cuatro propios"')
+for f in ['PAQUETE_ANOTADOR_X.csv', 'RESPUESTAS_ANOTADOR_X.csv', 'REGISTRO_TIEMPOS_X.csv',
+          'BITACORA_ANOTADOR_X.md']:
+    check(f in mat, f'Materiales lista el archivo propio {f}')
+for f in ['CODEBOOK_ACTOS_V1.md', 'GLOSARIO_SIGLAS.md', 'INSTRUCCIONES_ANOTADORES.md',
+          'FASE_ENTRENAMIENTO.md']:
+    check(f in mat, f'Materiales lista el archivo comun {f}')
+check('REGISTRO_TIEMPOS_X.csv' in ins or 'REGISTRO_TIEMPOS_X.csv' in ins.replace('_X', '_X'),
+      'Instrucciones incluyen el registro de tiempos')
+for est in ['Insumo local inmutable', 'Plantilla congelada', 'Copia de trabajo', 'Resultado sellado']:
+    check(est in mat, f'Materiales distingue el estado: {est}')
+
+out.append('')
+out.append('=== D8. COHERENCIA CRITERIOS <-> PLAN DE ANALISIS ===')
+cri = (AQUI / 'CRITERIOS_GO_NO_GO.md').read_text(encoding='utf-8')
+for u in ['0,75', '0,67', '0,80', '0,70', '0,65']:
+    check(u in cri, f'Criterios declara el umbral {u}')
+check('exploratorio' in plan.lower() and 'NO CONFIRMATORIO' in plan,
+      'El plan marca la transitividad como exploratoria')
+check('transitiv' not in cri.lower(), 'Los criterios NO incluyen la transitividad como puerta')
+check('menciones **emparejadas**' in plan, 'El plan declara que los estratos usan menciones emparejadas')
+check('n ≥ 10' in plan and 'no evaluable' in plan.lower(),
+      'El plan define n>=10 y el caso no evaluable')
+check('no sentencia' in cri, 'Los criterios declaran que un nivel C detiene pero no sentencia')
+check('invalidación conceptual inequívoca' in cri,
+      'Los criterios exigen invalidacion conceptual inequivoca para el abandono definitivo')
+for comp in ['P1', 'P2', 'P3', 'P4', 'P5', 'P6']:
+    check(comp in cri, f'Criterios declara la puerta {comp}')
+
 out.append('=== E. COMPOSICION DE LA MUESTRA ===')
 check(len(m) == 30, 'La muestra tiene 30 documentos', f'{len(m)}')
 check(m.caso.value_counts().to_dict() == {'DOMINGA': 10, 'BOCAMINA': 10, 'QUINTERO': 10},

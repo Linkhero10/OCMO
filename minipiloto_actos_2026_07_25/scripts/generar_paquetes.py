@@ -143,7 +143,8 @@ mapa = sel[['id', 'uid_A', 'uid_B', 'caso', 'titulo']].copy()
 mapa.to_csv(LOCAL / 'MAPA_CEGAMIENTO_PRIVADO.csv', index=False, encoding='utf-8')
 
 # ------------------------------------------------- paquetes
-COLS_RESP = ['uid_documento', 'mencion_id', 'span_textual', 'estatus_realizativo', 'clase_de_acto',
+COLS_RESP = ['uid_documento', 'mencion_id', 'span_inicio', 'span_fin', 'span_textual',
+             'estatus_realizativo', 'clase_de_acto',
              'acto_compuesto', 'modalidades', 'actor_ejecutor', 'actor_destinatario',
              'objeto_institucional', 'objeto_territorial', 'fecha_acto', 'precision_temporal',
              'estado_ejecucion', 'vinculo_ejecucion', 'evidencia_textual', 'confianza',
@@ -180,6 +181,43 @@ for quien, ucol, ssal in [('A', 'uid_A', sal['A']), ('B', 'uid_B', sal['B'])]:
     pd.DataFrame(columns=COLS_TIEMPO).to_csv(
         REPO / f'REGISTRO_TIEMPOS_{quien}_PLANTILLA.csv', index=False, encoding='utf-8')
 
+# ------------------------------------------------- ENTRENAMIENTO (fuera de la muestra)
+# 5 documentos que NO estan entre los 30 evaluados. Mismos documentos para ambos
+# anotadores y mismo identificador: en el entrenamiento se discute en conjunto.
+ent_sel = []
+rng_e = np.random.default_rng(SEED + 1)
+for c, k in [('DOMINGA', 2), ('BOCAMINA', 2), ('QUINTERO', 1)]:
+    pool = [i for i in df.index[(df['caso'] == c) & elegible] if i not in seleccion]
+    rng_e.shuffle(pool)
+    # preferir documentos de dificultad media: ni el mas corto ni el mas largo
+    pool.sort(key=lambda i: abs(txt.loc[i].__len__() - 4000))
+    ent_sel.extend(pool[:k])
+assert not (set(ent_sel) & set(seleccion)), 'un documento de entrenamiento esta en la muestra evaluada'
+ent = df.loc[ent_sel]
+ent_pkg = pd.DataFrame({
+    'uid_documento': [f'ENT-{n:02d}' for n in range(1, len(ent) + 1)],
+    'orden': range(1, len(ent) + 1),
+    'titulo': ent['titulo'].values,
+    'fecha_publicacion': ent['fecha_iso'].astype(str).str.slice(0, 10).values,
+    'medio': ent['dominio_fuente'].fillna('(no registrado)').values,
+    'texto_completo': ent['contenido_completo'].astype(str).values,
+})
+ent_pkg.to_csv(LOCAL / 'PAQUETE_ENTRENAMIENTO.csv', index=False, encoding='utf-8')
+ent_pkg.drop(columns=['texto_completo', 'titulo']).assign(
+    texto_completo='(no versionado)', titulo='(no versionado)').to_csv(
+    REPO / 'PAQUETE_ENTRENAMIENTO_SIN_TEXTO.csv', index=False, encoding='utf-8')
+for quien in ['A', 'B']:
+    pd.DataFrame(columns=COLS_RESP).to_csv(
+        LOCAL / f'RESPUESTAS_ENTRENAMIENTO_{quien}.csv', index=False, encoding='utf-8')
+pd.DataFrame(columns=COLS_RESP).to_csv(
+    REPO / 'RESPUESTAS_ENTRENAMIENTO_PLANTILLA.csv', index=False, encoding='utf-8')
+# registro de la muestra de entrenamiento, sin identificadores
+pd.DataFrame({'uid_documento': ent_pkg['uid_documento'],
+              'caso': ent['caso'].values,
+              'anio': ent['anio'].values,
+              'n_chars_texto': ent['contenido_completo'].astype(str).str.len().values}).to_csv(
+    AQUI / 'MUESTRA_ENTRENAMIENTO.csv', index=False, encoding='utf-8')
+
 # ------------------------------------------------- verificacion antifiltracion
 PROHIBIDAS = [c for c in df.columns if c.startswith('llm_') or c.startswith('geo_')] + \
              ['id', 'url', 'URL_Directa', 'content_hash']
@@ -192,6 +230,10 @@ for quien in ['A', 'B']:
 a = set(pd.read_csv(LOCAL / 'PAQUETE_ANOTADOR_A.csv')['uid_documento'])
 b = set(pd.read_csv(LOCAL / 'PAQUETE_ANOTADOR_B.csv')['uid_documento'])
 assert not (a & b), 'los uid de A y B se solapan'
+# los documentos de entrenamiento no estan en ninguno de los dos paquetes evaluados
+tent = set(pd.read_csv(LOCAL / 'PAQUETE_ENTRENAMIENTO.csv')['texto_completo'].astype(str))
+teval = set(pd.read_csv(LOCAL / 'PAQUETE_ANOTADOR_A.csv')['texto_completo'].astype(str))
+assert not (tent & teval), 'un documento de entrenamiento aparece en la muestra evaluada'
 
 print(f'\nOK. Paquetes completos en: {LOCAL}')
 print(f'    Versiones sin texto en: {REPO}')

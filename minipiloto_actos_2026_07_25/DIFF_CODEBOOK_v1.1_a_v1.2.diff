@@ -1,0 +1,143 @@
+diff --git a/minipiloto_actos_2026_07_25/CODEBOOK_ACTOS_V1.md b/minipiloto_actos_2026_07_25/CODEBOOK_ACTOS_V1.md
+index 0ca4ac6..ef80557 100644
+--- a/minipiloto_actos_2026_07_25/CODEBOOK_ACTOS_V1.md
++++ b/minipiloto_actos_2026_07_25/CODEBOOK_ACTOS_V1.md
+@@ -1,7 +1,7 @@
+-# CODEBOOK DE ACTOS CONTENCIOSOS — v1.1
++# CODEBOOK DE ACTOS CONTENCIOSOS — v1.2
+ 
+-**Estado:** versión definitiva previa a la anotación. El sello del commit `37b68be` era
+-**provisional**; este es el sello definitivo. **`v2` sigue reservado** para la versión posterior
++**Estado:** versión definitiva previa a la anotación. Los sellos de `37b68be` (v1) y `0c21342`
++(v1.1) quedan superados; este es el sello vigente. **`v2` sigue reservado** para la versión posterior
+ a la reunión de reconciliación. **No anotar hasta que este archivo esté sellado en
+ `FREEZE_MANIFEST_MINIPILOTO.txt`.**
+ 
+@@ -28,6 +28,19 @@ menciones por documento es lo normal, no la excepción.
+ **Regla de evidencia.** Toda mención exige un **span textual literal** que la sostenga. Sin
+ cita no hay mención. Si usted "sabe" que ocurrió algo pero el texto no lo dice, no se anota.
+ 
++**Regla de localización.** Además de copiar el span, debe anotar **dónde está**:
++`span_inicio` y `span_fin` son posiciones de carácter sobre `texto_completo`, con **inicio
++inclusivo y fin exclusivo**, de modo que se cumpla exactamente
++
++```
++texto_completo[span_inicio:span_fin] == span_textual
++```
++
++Sin esos dos números, la métrica de acuerdo en detección **no es calculable**: dos anotadores
++que copian frases distintas del mismo pasaje no pueden emparejarse por comparación de cadenas,
++y menos aún cuando la misma frase aparece varias veces en el documento. Cómo obtenerlos, en
++`INSTRUCCIONES_ANOTADORES.md` §4.b.
++
+ ---
+ 
+ ## 1. Qué cuenta como acto contencioso
+@@ -285,22 +298,72 @@ automatismo.
+ 
+ ## 6. Correferencia de menciones
+ 
+-Al terminar cada documento, revise si alguna de sus menciones refiere **al mismo acto** que
+-otra, del mismo o de **otro** documento del paquete.
++**Qué es y qué NO es.** Correferencia significa **una sola cosa**: que dos menciones se refieren
++al **mismo acto del mundo**. No significa que traten del mismo conflicto, del mismo proyecto, ni
++del mismo proceso.
++
++> **Prohibido en este piloto:** usar `correferencia_con` para expresar que dos actos
++> **distintos** pertenecen al mismo proceso contencioso. Son dos relaciones diferentes y aquí
++> solo se anota la primera. La pertenencia procesual se trata aparte (§6.1).
++
++Al terminar cada documento, revise si alguna de sus menciones refiere al mismo acto que otra,
++del mismo o de **otro** documento del paquete.
+ 
+ **Criterio de identidad de acto:** mismo tipo de acción + mismo ejecutor + mismo destinatario u
+-objeto + fecha compatible.
++objeto + fecha compatible. Los cuatro, no tres de cuatro.
+ 
+-- Registre en `correferencia_con` los `mencion_id` que usted considera el mismo acto,
+-  separados por `;`.
+-- **Es simétrico:** si A refiere a B, anótelo en ambas.
+-- **No** correfiera el anuncio de un acto con el acto mismo: son actos distintos (§2a).
++- Registre en `correferencia_con` los `mencion_id` correferentes, separados por `;`.
++- **Es simétrico:** si A refiere a B, anótelo en ambas filas.
+ - Ante la duda, **no** correfiera y marque `confianza = baja`.
+ 
++### Seis casos operativos
++
++**(a) Fecha compatible.** Compatible no es idéntica. Dos menciones son compatibles si sus fechas
++no se contradicen dada su precisión: `2022-06-17` es compatible con `2022-06` y con `2022`; no
++lo es con `2022-07-04`. Si una mención tiene `precision_temporal = desconocida`, la fecha **no
++bloquea** la correferencia, pero tampoco la sostiene: decida por los otros tres criterios.
++
++**(b) Nombres alternativos del mismo actor.** «Enel», «Enel Generación Chile», «la eléctrica
++italiana» y «la empresa» pueden ser el mismo ejecutor. Correfiera si el texto permite
++establecer la equivalencia **dentro del documento o del paquete**; no si usted la sabe por fuera.
++Use el glosario congelado (`GLOSARIO_SIGLAS.md`) para las siglas institucionales. Deje la
++justificación en `nota`.
++
++**(c) Anuncio frente a ejecución.** **NO son correferentes.** Son dos actos distintos: el acto
++de anunciar y el acto anunciado. El vínculo va en `vinculo_ejecucion` (§2.1), nunca en
++`correferencia_con`. Dos **anuncios** del mismo acto futuro, en documentos distintos, **sí** son
++correferentes entre sí.
++
++**(d) Decisiones sucesivas del mismo expediente.** **NO son correferentes.** El rechazo del
++Comité de Ministros y el fallo posterior del Tribunal Ambiental sobre el mismo proyecto son dos
++actos, aunque compartan expediente. Pertenecen al mismo proceso, que es otra relación (§6.1).
++La única excepción: dos menciones de **la misma resolución** —una que la anuncia y otra que la
++detalla— sí correfieren.
++
++**(e) Acciones repetidas por el mismo actor.** Dos protestas de la misma organización en fechas
++distintas son **dos actos**. Aplique la regla de cambio sustantivo (§3.1): si cambia el
++intervalo temporal, son distintos. Si el texto es ambiguo sobre si hubo una o varias
++—«han protestado en reiteradas ocasiones»— no es mención de acto (§1, caso fronterizo).
++
++**(f) Abstención por evidencia insuficiente.** Si el texto no permite establecer los cuatro
++criterios, **no correfiera**. Deje `correferencia_con` vacío, marque `confianza = baja` y
++explique en `nota` qué faltó. **La no-correferencia por abstención es un resultado válido y se
++mide como tal**; forzarla contamina la métrica más que omitirla.
++
+ **Ejemplo positivo:** dos noticias de medios distintos, del 18 y 19 de junio de 2022, sobre el
+-anuncio de cierre de la Fundición Ventanas → misma mención de acto.
++mismo anuncio de cierre de la Fundición Ventanas → correferentes.
+ **Contraejemplo:** el cierre de la unidad I y el cierre de la unidad II de Bocamina → actos
+-distintos aunque se parezcan.
++distintos, mismo proceso, **no** correferentes.
++
++### 6.1 Pertenencia a un mismo proceso contencioso — NO se anota aquí
++
++Que dos actos distintos pertenezcan a un mismo proceso es una relación **de otro tipo y de otro
++nivel**, y **no se anota en este piloto**. Se preguntará por separado, después de entregar la
++hoja, sobre pares concretos y con una pregunta propia.
++
++La razón es metodológica: si la pertenencia procesual se dedujera de cadenas de correferencia,
++el resultado sería un artefacto del cierre transitivo y no un juicio. El proyecto ya cometió una
++vez el error de derivar una conclusión de una construcción propia y tuvo que retirarla.
+ 
+ ---
+ 
+@@ -320,8 +383,11 @@ Usar `baja` no es un defecto: permite separar el desacuerdo genuino del error.
+ 
+ 1. **La frontera entre `accion_discursiva_formal` y `discurso_sin_acto`** cuando una autoridad
+    opina en calidad de autoridad. Es el punto donde espero más desacuerdo.
+-2. **El umbral de 60 días para `retrospectivo`** es una convención, no un hallazgo. Si genera
+-   desacuerdo sistemático, se cambia en la v2 y se rehace la muestra.
++2. **La identificación del «episodio temporal principal»** de un documento, de la que depende
++   `retrospectivo` (§2.2). En crónicas de repaso o balances anuales puede no haber uno, y la
++   regla de excepción que di es discutible. **Los 60 días NO son un umbral ni un criterio:**
++   son solo una bandera descriptiva calculada después sobre `dias_acto_publicacion`, y no
++   intervienen en ninguna etiqueta.
+ 3. **La granularidad de la acción colectiva.** Resuelta en §3.1 con la regla de cambio
+    sustantivo y la marca `ACTO_COMPUESTO`. Sigue siendo el punto donde más desacuerdo espero,
+    porque «cambio sustantivo» exige juicio.
+@@ -332,7 +398,9 @@ Usar `baja` no es un defecto: permite separar el desacuerdo genuino del error.
+ 
+ ## 9. Versionado
+ 
+-Este archivo es `v1`. Cualquier modificación posterior al congelamiento obliga a crear `v2` y a
+-**seleccionar una muestra nueva**: no se re-anota la misma muestra con reglas cambiadas. El
++Este archivo es `v1.2`, y es la versión que se anota. Cualquier modificación posterior a este
++congelamiento obliga a crear una versión nueva y a **seleccionar una muestra nueva**: no se
++re-anota la misma muestra con reglas cambiadas. `v2` sigue reservado para la revisión posterior
++a la reunión de reconciliación. El
+ hash de esta versión está en `FREEZE_MANIFEST_MINIPILOTO.txt` y debe validarse **sobre el blob
+ de Git**, no sobre la copia de trabajo (ver §5.1 del README del repositorio).

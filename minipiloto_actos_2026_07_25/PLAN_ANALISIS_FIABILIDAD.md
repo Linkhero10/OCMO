@@ -11,7 +11,8 @@ cuatro componentes que pueden fallar por separado, y colapsarlos ocultaría el d
 
 ## 0. Antes de cualquier métrica
 
-1. Ejecutar las siete validaciones del `ESQUEMA_RESULTADOS.md` §1 sobre ambas hojas.
+1. Ejecutar las diez validaciones del `ESQUEMA_RESULTADOS.md` §1 sobre ambas hojas, incluida
+   la de offsets, de la que depende que la métrica de detección exista.
 2. Reportar, por anotador: número de menciones, menciones por documento (media, mediana, rango),
    documentos con cero menciones, distribución de `confianza`.
 3. **Descriptivos de las marcas nuevas**, que son resultados del piloto por derecho propio:
@@ -33,7 +34,7 @@ cuatro componentes que pueden fallar por separado, y colapsarlos ocultaría el d
    - Correlación entre tiempo dedicado y acuerdo con el otro anotador, por documento. Si los
      documentos rápidos concentran el desacuerdo, el problema es de esfuerzo; si lo concentran
      los lentos, es de dificultad genuina. **Son diagnósticos opuestos y hay que distinguirlos.**
-3. **Ninguna corrección puede hacerse mirando la hoja del otro anotador.** Las correcciones de
+5. **Ninguna corrección puede hacerse mirando la hoja del otro anotador.** Las correcciones de
    validación se piden por separado y a ciegas.
 
 ---
@@ -43,14 +44,28 @@ cuatro componentes que pueden fallar por separado, y colapsarlos ocultaría el d
 **El problema:** los anotadores no marcan los mismos spans, así que no hay pares alineados de
 antemano. Hay que emparejar primero.
 
-**Regla de emparejamiento, preinscrita:** dos menciones del mismo documento se consideran la
-**misma mención** si sus spans **se solapan en al menos un carácter**. El emparejamiento se
-resuelve como asignación máxima (Hungarian) sobre la matriz de solapamiento, por documento.
+**Regla de emparejamiento, preinscrita.** Se calcula **sobre los offsets**
+`[span_inicio, span_fin)`, **nunca buscando la cadena en el texto**: dos anotadores copian
+fragmentos distintos del mismo pasaje, y la misma frase puede aparecer varias veces en un
+documento.
+
+Dos menciones del mismo documento se consideran la **misma mención** si sus intervalos de
+caracteres **se solapan en al menos un carácter**, es decir si
+
+```
+max(inicio_A, inicio_B) < min(fin_A, fin_B)
+```
+
+El emparejamiento se resuelve como **asignación máxima (algoritmo húngaro)** sobre la matriz de
+solapamiento en caracteres, documento por documento, maximizando el total de caracteres
+solapados. Una mención puede emparejarse con **una sola** del otro anotador.
 
 - Solapamiento **≥1 carácter** es el criterio principal.
 - Se reporta también con **solapamiento ≥50 % del span más corto** como análisis de
   sensibilidad. Si las dos versiones difieren mucho, el problema es de granularidad de span y se
   informa como tal.
+- Se reporta la **razón de solapamiento** media (caracteres comunes / caracteres de la unión) de
+  los pares emparejados: mide si coinciden en el pasaje pero no en su extensión.
 
 | Métrica | Definición |
 |---|---|
@@ -134,36 +149,56 @@ restringido a las menciones **emparejadas** entre ambos, que son las únicas com
 
 ---
 
-## 5. Prueba ontológica: ¿es transitiva la identidad contenciosa?
+## 5. Pertenencia procesual y transitividad — ANÁLISIS EXPLORATORIO, NO CONFIRMATORIO
 
-**Procedimiento.** Sobre las menciones **reconciliadas** (tras la reunión de acuerdo), construir
-el grafo no dirigido donde cada nodo es un acto y hay arista entre dos actos si comparten, según
-el criterio de identidad contenciosa, las mismas partes y el mismo bien en disputa.
+**Estatus.** Este apartado **no forma parte de las puertas del mini-piloto** y su resultado no
+entra en la decisión go/no-go. Se ejecuta como exploración y se reporta etiquetado como tal.
+Con 30 documentos y tres casos, el poder es bajo por construcción, y presentarlo como prueba
+confirmatoria sería exactamente la sobreafirmación que este proyecto viene corrigiendo.
 
-Buscar tríos `A ~ B`, `B ~ C`, `A ≁ C` donde el `≁` sea una **negación declarada**, no una simple
-ausencia de arista.
+### 5.1 Dos relaciones distintas que no deben mezclarse
 
-**Para que un trío cuente como contraejemplo, se exige:**
-1. Que los dos anotadores, por separado, hayan afirmado `A ~ B` y `B ~ C`.
-2. Que al menos uno haya afirmado **explícitamente** que A y C **no** son el mismo proceso
-   contencioso — no basta con que no lo haya anotado.
-3. Que el trío sobreviva a la reunión de reconciliación.
+| Relación | Qué afirma | Cómo se recoge |
+|---|---|---|
+| **Correferencia de menciones** | Dos menciones hablan del **mismo acto** | Campo `correferencia_con`, durante la anotación (§4) |
+| **Pertenencia procesual** | Dos **actos distintos** pertenecen al mismo proceso contencioso | Pregunta posterior y separada (§5.2). **Nunca** se deriva de cadenas de correferencia |
 
-Para (2) hace falta una pregunta adicional que **no** está en la hoja de menciones: tras la
-anotación, a cada anotador se le presenta la lista de sus pares transitivos implicados y se le
-pregunta, uno por uno: *«¿A y C pertenecen al mismo proceso contencioso? sí / no / no puedo
-decidirlo con estos textos»*. Esta pregunta se hace **después** de entregar la hoja y sobre sus
-propias anotaciones, de modo que no contamina la anotación.
+**Prohibición.** No se infiere pertenencia procesual del cierre transitivo de la correferencia.
+Serían dos cosas de distinto tipo, y el resultado sería un artefacto de construcción presentado
+como hallazgo.
 
-**Interpretación, con su asimetría explícita:**
+### 5.2 Cómo se recoge la pertenencia procesual
 
-| Resultado | Qué se puede concluir |
+**Después** de entregada y sellada la hoja de menciones, a cada anotador se le presenta una lista
+de **pares de actos distintos** de su propia anotación, y se le pregunta, par por par:
+
+> *«¿Estos dos actos pertenecen al mismo proceso contencioso —la misma disputa, entre las mismas
+> partes, sobre el mismo bien en disputa— aunque sean actos distintos?»*
+> `sí` / `no` / `no puedo decidirlo con estos textos`
+
+Los pares se seleccionan **antes** de ver las respuestas, con una regla fija: todos los pares de
+actos que compartan al menos un actor o un objeto territorial, hasta un máximo de 60 por
+anotador para acotar el costo. La selección se sella por hash.
+
+### 5.3 La pregunta de transitividad
+
+Sobre esas respuestas, buscar tríos con `A~B`, `B~C`, `A≁C`, donde `~` y `≁` sean **respuestas
+declaradas** («sí» y «no»), nunca ausencias.
+
+Para que un trío cuente como contraejemplo se exige:
+1. que **ambos** anotadores hayan respondido «sí» a `A~B` y a `B~C`;
+2. que **al menos uno** haya respondido «no» —no «no puedo decidirlo»— a `A~C`;
+3. que el trío sobreviva a la reunión de reconciliación.
+
+### 5.4 Interpretación, con su asimetría explícita
+
+| Resultado | Qué se puede decir |
 |---|---|
-| **Se encuentra ≥1 contraejemplo claro** | **La identidad contenciosa no es transitiva.** Es la rama 2 del dilema: no induce partición, y ninguna representación por particiones —ni siquiera una por vista— es adecuada. **Un solo contraejemplo bien documentado basta** |
-| **No se encuentra ninguno** | **No demuestra transitividad.** Con 30 documentos y tres casos, el poder es bajo por construcción. Se reporta como «no se hallaron contraejemplos en esta muestra», nunca como «la identidad contenciosa es transitiva» |
+| **≥1 contraejemplo claro** | Es **evidencia** de que la identidad contenciosa no es transitiva, y por tanto de que no induce una partición. **Un solo caso bien documentado es informativo**, porque refutar requiere menos que confirmar. Aun así, con esta muestra se reporta como hallazgo exploratorio que **motiva** una prueba diseñada al efecto, no como demostración |
+| **Ninguno** | **No demuestra transitividad.** Se reporta como «no se hallaron contraejemplos en esta muestra», junto con el número de tríos examinados, que es la medida honesta de cuánta oportunidad tuvo la refutación |
 
-Se reporta el número de tríos examinados, que es la medida honesta de cuánta oportunidad tuvo la
-refutación.
+**En ambos casos el resultado se reporta fuera de las puertas** y sin consecuencia sobre la
+decisión de continuar o detener el mini-piloto.
 
 ---
 
@@ -183,6 +218,28 @@ observado, que fue el defecto de la clasificación circular del intento anterior
 | E6 | Territorial difuso | los 10 documentos del caso Quintero-Puchuncaví |
 | E7 | Estado como actor genérico | menciones cuyo `actor_ejecutor` normalizado sea «estado», «gobierno», «la autoridad» o similar |
 | E8 | Referencia institucional ambigua | menciones con `objeto_institucional` no vacío pero sin identificador (sin número de RCA, rol ni expediente) |
+
+### 6.b Denominadores — qué se cuenta exactamente
+
+Ambigüedades que hay que cerrar antes de anotar, no después.
+
+| Expresión | Significado exacto |
+|---|---|
+| **`n` de un estrato** | Número de **menciones emparejadas** (§1) que caen en ese estrato. **No** documentos, **no** menciones totales |
+| **`n ≥ 10` en G7** | El estrato tiene al menos 10 menciones **emparejadas**. Por debajo de eso, la cláusula de G7 correspondiente **no se evalúa** y se declara *no evaluable por potencia insuficiente* |
+| **Métricas estratificadas** | Se calculan **solo sobre menciones emparejadas**. Las no emparejadas no tienen atributo comparable y entran únicamente en el F1 de detección |
+| **Estrato con n < 5** | Se reporta con su n y **sin métrica**. No se calculan porcentajes sobre tres casos |
+| **Estrato con 5 ≤ n < 10** | Se reporta la métrica **marcada como orientativa**, y **no** puede activar ni bloquear G7 |
+
+**E5 (documentos sin `llm_project_name`) puede quedar sin potencia, y hay que decirlo ahora.**
+El estrato tiene **6 documentos** de los 30. Si cada uno produce 2 o más menciones emparejadas,
+supera el umbral de 10 y G7 es evaluable; con menos de 1,7 menciones emparejadas por documento
+en promedio, **no lo es**. No se puede saber antes de anotar.
+
+**Consecuencia preinscrita:** si E5 queda por debajo de 10, **no se declara que el estrato pasó**
+—eso sería un falso alivio— sino que **la cláusula de G7 sobre E5 no pudo evaluarse**, y esa
+insuficiencia de potencia **se hereda como requisito de la etapa 2**, donde el estrato sube a 25
+documentos por diseño. Lo mismo aplica a E6, que tiene 10 documentos y por tanto más margen.
 
 **Regla de reporte:** un estrato con menos de 5 menciones emparejadas se reporta con su n y sin
 métrica. No se calculan porcentajes sobre 3 casos.

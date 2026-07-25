@@ -1,74 +1,111 @@
-# Materiales: qué recibe cada anotador y qué permanece solo en local
+# Materiales: estados, destinos y aislamiento
+
+Documento armonizado con `README.md`, `INSTRUCCIONES_ANOTADORES.md` y
+`FREEZE_MANIFEST_MINIPILOTO.txt`. Si alguno discrepa de este, **manda este** y hay que corregir
+el otro; `scripts/auditoria_final.py` comprueba la consistencia entre los cuatro.
 
 ---
 
-## 1. Lo que recibe cada anotador
+## 1. Cuatro estados de archivo
 
-Cada uno recibe **cuatro archivos suyos** más **dos comunes**. Nada más.
+La distinción importa porque determina quién puede escribir, cuándo, y qué invalida la corrida.
 
-| Archivo | Anotador A | Anotador B | Contenido |
+| Estado | Qué es | Quién escribe | Cuándo se sella |
 |---|---|---|---|
-| `PAQUETE_ANOTADOR_A.csv` | ✅ | ❌ | 30 documentos con texto completo, uid `MPA-…` |
-| `PAQUETE_ANOTADOR_B.csv` | ❌ | ✅ | los **mismos** 30 documentos, uid `MPB-…`, otro orden |
-| `RESPUESTAS_ANOTADOR_X.csv` | ✅ propia | ✅ propia | hoja vacía, 19 columnas |
-| `REGISTRO_TIEMPOS_X.csv` | ✅ propia | ✅ propia | precargada con sus 30 uid |
-| `BITACORA_ANOTADOR_X.md` | ✅ propia | ✅ propia | vacía, texto libre |
-| `CODEBOOK_ACTOS_V1.md` | ✅ | ✅ | idéntico para ambos, sellado |
-| `INSTRUCCIONES_ANOTADORES.md` | ✅ | ✅ | idénticas para ambos |
+| **Insumo local inmutable** | Material generado una vez, con texto de prensa o cegamiento. No se versiona | Nadie, tras generarse | Hash declarado en el manifiesto al generarse |
+| **Plantilla congelada** | Documento normativo o esquema vacío. Versionado | Nadie, tras el sello | Hash sobre blob de Git, ya sellado |
+| **Copia de trabajo** | Hoja que el anotador está llenando, en su carpeta | Solo su anotador | No sellada mientras se trabaja |
+| **Resultado sellado** | Copia de trabajo entregada y cerrada | Nadie | Hash **al recibirse**, antes de calcular métricas |
 
-**Se entrega en la carpeta propia de cada uno:** `_local_no_versionar/anotador_A/` y
-`_local_no_versionar/anotador_B/`. Nunca en una ruta compartida.
+**Regla dura:** una copia de trabajo pasa a resultado sellado **en el momento de la entrega**, y
+su hash se calcula **antes** de que nadie mire la hoja del otro anotador. Una hoja modificada
+después del sello no se reporta: se registra la corrección aparte.
 
-## 2. Lo que NO recibe ningún anotador
+---
+
+## 2. Lo que recibe cada anotador
+
+**Cuatro archivos propios y cuatro comunes.**
+
+### Cuatro propios (uno por anotador, en su carpeta)
+
+| Archivo | Estado | Contenido |
+|---|---|---|
+| `PAQUETE_ANOTADOR_X.csv` | insumo local inmutable | Los 30 documentos con texto, uid propio, orden propio |
+| `RESPUESTAS_ANOTADOR_X.csv` | copia de trabajo → resultado sellado | Hoja vacía, **21 columnas** |
+| `REGISTRO_TIEMPOS_X.csv` | copia de trabajo → resultado sellado | Precargada con sus 30 uid |
+| `BITACORA_ANOTADOR_X.md` | copia de trabajo → resultado sellado | Vacía, texto libre |
+
+### Cuatro comunes (idénticos para ambos)
+
+| Archivo | Estado |
+|---|---|
+| `CODEBOOK_ACTOS_V1.md` (v1.2) | plantilla congelada |
+| `GLOSARIO_SIGLAS.md` | plantilla congelada |
+| `INSTRUCCIONES_ANOTADORES.md` | plantilla congelada |
+| `FASE_ENTRENAMIENTO.md` | plantilla congelada |
+
+### Material de entrenamiento, antes de lo anterior
+
+| Archivo | Estado | Nota |
+|---|---|---|
+| `PAQUETE_ENTRENAMIENTO.csv` | insumo local inmutable | **Mismos 5 documentos y mismos uid para ambos.** Fuera de la muestra evaluada |
+| `RESPUESTAS_ENTRENAMIENTO_X.csv` | copia de trabajo | Una por anotador; **excluida de toda métrica** |
+| `ACTA_ENTRENAMIENTO.md` | copia de trabajo → resultado sellado | Conjunta, con las confirmaciones firmadas |
+
+**Los paquetes evaluados no se entregan hasta que el acta esté firmada por los dos.**
+
+---
+
+## 3. Lo que NO recibe ningún anotador
 
 | Archivo | Por qué |
 |---|---|
 | `sal_cegamiento.json` | Permite reconstruir el mapa uid→documento |
 | `MAPA_CEGAMIENTO_PRIVADO.csv` | Es ese mapa |
-| El paquete del otro anotador | Aislamiento |
-| Las respuestas, tiempos o bitácora del otro | Aislamiento |
-| `MUESTRA_MINIPILOTO.csv` | Contiene los **ejes de dificultad** por documento: saber que un documento fue elegido por «candidato a retrospectivo» sesga la lectura |
-| `PLAN_ANALISIS_FIABILIDAD.md` | Contiene las métricas y los estratos: revela qué se está midiendo y dónde |
-| `CRITERIOS_GO_NO_GO.md` | Contiene las puertas y las hipótesis de fracaso |
-| `DECISIONES_CONGELADAS.md` | Ídem |
-| `PREPARACION_ETAPA_2.md` | Revela el diseño posterior |
-| `ESQUEMA_RESULTADOS.md` | El anotador no necesita el esquema de análisis; le basta su hoja |
-| Todo el material de tercera generación, HEBRA y FTD | Punto 9 del encargo: ciego a hipótesis, resultados previos y arquitectura |
+| El paquete, las respuestas, los tiempos o la bitácora del otro | Aislamiento |
+| `MUESTRA_MINIPILOTO.csv` | Revela por qué **eje de dificultad** fue elegido cada documento; saberlo sesga la lectura |
+| `MUESTRA_ENTRENAMIENTO.csv` | Ídem, para el entrenamiento |
+| `PLAN_ANALISIS_FIABILIDAD.md` | Revela qué se mide y en qué estratos |
+| `CRITERIOS_GO_NO_GO.md` | Revela las puertas y las hipótesis de fracaso |
+| `DECISIONES_CONGELADAS.md`, `ESQUEMA_RESULTADOS.md`, `PREPARACION_ETAPA_2.md` | Revelan diseño posterior |
+| Todo el material de tercera generación, HEBRA y FTD | Ciego a hipótesis, resultados previos y arquitectura |
 
-**Lo que sí puede conocer el segundo anotador:** el tema general —conflictos socioambientales de
-la transición energética en Chile— y que se está probando si dos personas coinciden al
-identificar actos. Conocer el dominio mejora la anotación; conocer las hipótesis la sesga.
+**Lo que sí conoce el segundo anotador:** el tema general —conflictos socioambientales de la
+transición energética en Chile— y que se prueba si dos personas coinciden al identificar actos.
+Conocer el dominio mejora la anotación; conocer las hipótesis la sesga.
 
-## 3. Archivos que permanecen SOLO en local, nunca en el repositorio
+---
 
-`_local_no_versionar/`, excluida por `.gitignore`:
+## 4. Archivos que permanecen solo en local
 
-| Archivo | Motivo |
-|---|---|
-| `sal_cegamiento.json` | Material de cegamiento |
-| `MAPA_CEGAMIENTO_PRIVADO.csv` | Mapa de desanonimización |
-| `PAQUETE_ANOTADOR_A.csv` | Contiene texto de prensa de terceros |
-| `PAQUETE_ANOTADOR_B.csv` | Ídem |
-| `RESPUESTAS_ANOTADOR_A.csv` / `_B.csv` | Datos de anotación humana |
-| `REGISTRO_TIEMPOS_A.csv` / `_B.csv` | Ídem |
-| `BITACORA_ANOTADOR_A.md` / `_B.md` | Ídem |
-| `anotador_A/` y `anotador_B/` | Carpetas de trabajo separadas |
+`_local_no_versionar/`, excluida por `.gitignore`. Sus SHA-256 se declaran como comentario en
+el manifiesto, para trazabilidad sin publicar contenido.
 
-Sus SHA-256 se declaran como comentario en `FREEZE_MANIFEST_MINIPILOTO.txt` para trazabilidad,
-sin publicar el contenido.
+| Archivo | Estado | Motivo |
+|---|---|---|
+| `sal_cegamiento.json` | insumo inmutable | Material de cegamiento |
+| `MAPA_CEGAMIENTO_PRIVADO.csv` | insumo inmutable | Mapa de desanonimización |
+| `PAQUETE_ANOTADOR_A.csv` / `_B.csv` | insumo inmutable | Texto de prensa de terceros |
+| `PAQUETE_ENTRENAMIENTO.csv` | insumo inmutable | Ídem |
+| `RESPUESTAS_ANOTADOR_A.csv` / `_B.csv` | trabajo → sellado | Datos de anotación humana |
+| `RESPUESTAS_ENTRENAMIENTO_A.csv` / `_B.csv` | trabajo | Excluidas de métricas |
+| `REGISTRO_TIEMPOS_A.csv` / `_B.csv` | trabajo → sellado | Ídem |
+| `BITACORA_ANOTADOR_A.md` / `_B.md`, `ACTA_ENTRENAMIENTO.md` | trabajo → sellado | Ídem |
+| `anotador_A/`, `anotador_B/` | — | Carpetas de trabajo separadas |
 
-## 4. Lo que sí está en el repositorio público
+---
 
-Documentos metodológicos, plantillas vacías, paquetes **sin texto** y scripts. Ningún texto de
-prensa, ninguna respuesta, ningún identificador de documento y ningún material de cegamiento.
+## 5. Lo que sí está en el repositorio público
 
-## 5. Verificación antes de entregar
+Documentos normativos, plantillas vacías, paquetes **sin texto**, registro de la muestra sin
+identificadores, scripts y manifiesto. Ningún texto de prensa, ninguna respuesta, ningún
+identificador de documento, ningún material de cegamiento.
+
+---
+
+## 6. Verificación antes de entregar
 
 ```bash
-python scripts/auditoria_final.py     # 46 comprobaciones deterministas; exit 0 = apto
+python scripts/auditoria_final.py     # exit 0 = apto para congelar
 ```
-
-Comprueba, entre otras cosas, que A y B contienen **los mismos 30 documentos** (SHA-256 del
-texto idéntico en los 30 pares), que sus identificadores son disjuntos, que el orden difiere en
-las 30 posiciones, que ninguna plantilla tiene filas y que ningún paquete filtra columnas del
-corpus.

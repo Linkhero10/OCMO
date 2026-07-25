@@ -22,7 +22,7 @@ la estructura de decisión del experimento: no hay un continuo entre «pasa» y 
 |---|---|---|
 | **A — Éxito** | Todas las puertas de §1 se cumplen **y** ninguna regla de §2 se activa | Se congela `v2` con las correcciones de la reconciliación y se ejecuta la etapa 2 |
 | **B — Zona intermedia** | Alguna puerta falla, pero por encima de los umbrales terminales de §4 y sin activar §2 | **El instrumento se revisa**, no el objeto. Se corrige el codebook, se selecciona **muestra nueva** y se repite el mini-piloto. Nunca se re-anota esta muestra |
-| **C — Terminal** | Se cumple alguna condición de §4, o §2 se activa sobre una categoría central | **Se cuestiona la unidad de acto.** El proyecto se repliega al documento como unidad observable y redefine su estimando como *contención mediáticamente visible* |
+| **C — Terminal para esta corrida** | Se cumple alguna condición de §4, o §2 se activa sobre una categoría central | **Detiene la arquitectura actual y cuestiona la unidad de acto.** Obliga a revisar la evidencia antes de continuar. **No** equivale por sí solo a abandono definitivo: ver §4.b |
 
 Los tres niveles están definidos por umbrales numéricos preinscritos: **A** en §1, **B** entre
 los umbrales de §1 y los de §4, **C** en §4. La frontera entre B y C es lo que distingue «el
@@ -90,16 +90,49 @@ es **nivel B**: el instrumento se revisa y se repite con muestra nueva.
 
 ## 4. Condiciones terminales — nivel C: abandono de la unidad de acto
 
-> Cualquiera de estas obliga a **replegarse al documento como unidad observable** y a redefinir
-> el estimando del proyecto como *contención mediáticamente visible*, no como contención.
+> Cualquiera de estas **detiene la arquitectura centrada en actos en su forma actual**, pone en
+> cuestión la unidad de acto y obliga a revisar la evidencia antes de seguir. Lo que **no**
+> autorizan por sí solas es declarar que el acto «no es identificable en prensa»: ver §4.b.
 
 | # | Condición | Por qué es terminal |
 |---|---|---|
-| **A1** | F1 de detección **< 0,60** | Dos personas competentes, con el mismo codebook y el mismo texto, no coinciden en qué actos hay. No es un problema de reglas: el objeto no es identificable en prensa |
+| **A1** | F1 de detección **< 0,60** | Dos personas competentes, con el mismo codebook y el mismo texto, no coinciden en qué actos hay. Es incompatible con seguir construyendo sobre esta unidad **con este instrumento** |
 | **A2** | α de `estatus_realizativo` **< 0,45** | El eje temporal, que es la razón entera de pasar del documento al acto, no es intersubjetivo |
 | **A3** | CoNLL F1 de correferencia **< 0,50** con detección aceptable | Los actos se ven pero no se pueden unificar. Sin correferencia no hay proceso: solo hay menciones sueltas, que es lo que ya se tenía con documentos |
 | **A4** | La exactitud de fecha a ±30 días **< 0,60** | Ni siquiera con un mes de tolerancia se coincide. La temporalidad, que es el objeto del proyecto, no se recupera del texto |
 | **A5** | En la reconciliación, `lectura_distinta_del_texto` explica **> 50 %** de los desacuerdos | El desacuerdo no viene de reglas mejorables sino de que el texto admite lecturas incompatibles. Un codebook v2 no lo arregla |
+
+### 4.b Qué NO autoriza un nivel C con 30 documentos
+
+**Un nivel C detiene, no sentencia.** Con 30 documentos, dos anotadores y una sola versión del
+codebook, el experimento **no tiene poder** para demostrar que el acto contencioso no es
+identificable en prensa. Confundir «este instrumento, en esta muestra, falló» con «el objeto no
+existe como unidad medible» sería el mismo salto inferencial que este proyecto ya tuvo que
+retirar dos veces.
+
+**Lo que un nivel C obliga a hacer, en este orden:**
+
+1. **Detener** la construcción de la arquitectura centrada en actos. No se avanza a la etapa 2
+   ni al log centrado en objetos.
+2. **Revisar la evidencia**: bitácoras, acta de entrenamiento, distribución de causas de
+   desacuerdo en la reconciliación, y registro de tiempos. La pregunta es si el fallo viene del
+   **codebook**, del **material**, de la **fatiga** o del **objeto**.
+3. **Decidir entre dos vías**, con la evidencia a la vista:
+   - **réplica** con codebook revisado y **muestra nueva** —la vía por defecto—; o
+   - **abandono definitivo** de la unidad de acto, que exige una **invalidación conceptual
+     inequívoca**: no un número bajo, sino un argumento de por qué el objeto no puede
+     individuarse, sostenido por las bitácoras.
+
+**El abandono definitivo requiere la réplica**, salvo invalidación conceptual inequívoca. Y solo
+después de agotar ese circuito se declara el repliegue al documento como unidad observable, con
+el estimando redefinido como *contención mediáticamente visible*.
+
+**Corolario para la redacción:** ningún informe derivado de este mini-piloto puede afirmar que
+«el acto no es identificable en prensa». La formulación admisible es: *«con este codebook, esta
+muestra de 30 documentos y estos dos anotadores, el acuerdo en X quedó en Y, por debajo del
+umbral preinscrito Z»*.
+
+---
 
 **A1–A5 se evalúan en conjunto con la bitácora de los anotadores.** Un número por debajo del
 umbral acompañado de una bitácora que identifica una regla concreta ausente es un problema de
