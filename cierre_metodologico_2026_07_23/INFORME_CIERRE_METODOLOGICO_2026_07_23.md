@@ -183,9 +183,49 @@ if r.problema_granularidad:
 
 **[REC] Corrección aplicada:** los 15 desacuerdos se sometieron a un **arbitraje ciego por un tercer adjudicador** (subagente de contexto frío, S2), que recibió los textos y las dos etiquetas en disputa **anonimizadas y con el orden aleatorizado por fila** (8 casos con v1 como "X", 7 con v2 como "X"), y **sin** las banderas ni las justificaciones de ninguno de los dos. Resultado en §3.4.2.
 
-### 3.4.2 Arbitraje ciego de los 15 desacuerdos
+### 3.4.2 Arbitraje ciego de los 15 desacuerdos — resultado
 
-*(Pendiente — se completa con el resultado de S2.)*
+**[EV] Diseño.** Un tercer adjudicador (subagente de contexto frío, S2) recibió los 15 pares con sus textos y las dos etiquetas en disputa **anonimizadas como X e Y, con el orden aleatorizado por fila** (8 filas con v1 como X, 7 con v2), **sin** las banderas ni las justificaciones de ninguno de los dos adjudicadores. Se le instruyó explícitamente que `desacuerdo_de_escala` no era la respuesta por defecto y que solo podía usarla si era capaz de **nombrar** el macroproceso compartido y el proceso específico que separa a los documentos.
+
+**[CD] Causa del desacuerdo, determinada independientemente:**
+
+| Causa | n | Comparación con la clasificación circular retirada |
+|---|---:|---|
+| `desacuerdo_de_escala` | **11** | antes 13 — **sobrecontaba 2** |
+| `material_insuficiente` | **3** | antes 2 (como "evidencia insuficiente") |
+| `ambiguedad_textual_genuina` | **1** | antes 0 — **categoría que la regla circular no podía producir** |
+| `error_de_lectura_de_X` | **0** | antes 0 |
+| `error_de_lectura_de_Y` | **0** | antes 0 |
+
+**[INF]** Las cifras **cambiaron**, lo que confirma que el arbitraje no era un trámite: la clasificación circular sobrecontaba la causa de escala en 2 casos y era estructuralmente incapaz de detectar la ambigüedad genuina de `PAIR-0009`.
+
+**[CD] A quién dio la razón el árbitro** (desanonimizado *después* del arbitraje, con el mapa privado):
+
+| | n |
+|---|---:|
+| Coincide con GPT-5.6 Thinking (v1) | **9** |
+| Coincide con Claude aislado (v2) | **6** |
+| Con ninguno | 0 |
+
+**[INF] El patrón es diagnóstico, no anecdótico.** En **13 de los 15** desacuerdos la configuración es idéntica: v1 dijo `relacionado` y v2 dijo `mismo_proceso`. El árbitro, enfrentado a esa misma disyuntiva 13 veces, **osciló**: 7 veces respaldó la lectura conservadora y 6 la inclusiva. Un tercer evaluador que oscila ante la misma decisión repetida es exactamente lo que produce un codebook que fuerza una dicotomía sobre un fenómeno graduado. **Esto sostiene la conclusión sobre el codebook con evidencia independiente, no con la auto-declaración de un adjudicador.**
+
+**[EV] Hallazgo adicional del árbitro:** los desacuerdos se concentran en **dos macroprocesos**: la bahía Quintero-Puchuncaví-Concón / Complejo Ventanas (8 pares) y el acuerdo Codelco-SQM / Estrategia Nacional del Litio (3 pares). Coincide con la concentración estructural ya detectada en §3.4 (el par de trayectorias T0002–T0115 concentraba 6 de 15).
+
+**[EV] Único caso no atribuible a escala:** `PAIR-0009`, donde ambos documentos están al mismo nivel de especificidad (dos acciones judiciales sobre CORFO/SQM/Convenio 169) y el texto no permite establecer si son el mismo litigio. Es **vaguedad referencial**, no diferencia de criterio.
+
+### 3.4.3 Limitación del arbitraje que debe declararse
+
+**[EV]** El primer intento de arbitraje (S2a) se interrumpió por un límite de sesión, pero **alcanzó a escribir un archivo de salida** antes de morir. Cuando S2b —el árbitro definitivo— fue a escribir en esa misma ruta, la herramienta de escritura le exigió leer el archivo existente primero.
+
+**[EV] Lo que S2b declara:** que formuló sus 15 veredictos leyendo solo el CSV, **antes** de abrir el archivo previo, y que su versión **diverge de la anterior en 7 de 15 pares**.
+
+**[DT] Evaluación de esa declaración.** Es un auto-reporte sobre el orden de su razonamiento interno y **no es verificable**: el archivo previo quedó sobrescrito y no estaba versionado. Tres consideraciones atenúan el riesgo, sin eliminarlo:
+
+1. Una divergencia declarada de 7/15 es incompatible con un anclaje fuerte.
+2. El resultado difiere de la clasificación circular en formas que un anclaje no produciría: mueve 2 casos fuera de "escala" y **crea una categoría** (`ambiguedad_textual_genuina`) que la regla anterior no podía generar.
+3. El reparto 9/6 entre adjudicadores no favorece sistemáticamente a ninguno, que es lo esperable si el juicio fue propio.
+
+**[REC]** En futuras corridas, la ruta de salida de un adjudicador debe estar **vacía o ser única por corrida** para que este problema no pueda repetirse. Registrado como C11.
 
 **[EV] Lo que sí se sostiene sin arbitraje:** S1 declaró espontáneamente la tensión de escala en su informe final —en la familia Quintero-Puchuncaví-Concón trató la contaminación de la bahía como una sola controversia en la escala de 4 y reservó la distinción para la escala fina—, y **23 de sus 46 `mismo_proceso` bajan a `mismo_macroproceso`** en la escala fina. Eso es evidencia directa de que **el codebook de 4 categorías de FTD no puede expresar la distinción**, con independencia de cuál sea la causa de cada desacuerdo concreto. Esa conclusión no depende de la clasificación retirada.
 
@@ -338,7 +378,7 @@ El defecto de raíz es que el Nivel B fusiona dos preguntas distintas bajo un so
 8. **[INF]** El agente principal está contaminado para adjudicar FTD y no puede actuar como segundo adjudicador (§1.1).
 9. **[CD]** FTD ya tiene control inter-evaluador: κ = 0,477 sobre 60 pares, acuerdo bruto 75 %. **[DT] No es comparable con el κ = 0,246 de HEBRA v3**: distinto codebook, distinto número de categorías, distinta muestra, distintos adjudicadores y 1.000 vs. 6.000 caracteres de material. La formulación admisible es "FTD obtuvo κ = 0,477 en su instrumento y HEBRA κ = 0,246 en el suyo", no que uno tenga mayor confiabilidad que el otro.
 10. **[CD]** La sobreabstención de FTD queda **replicada** por un segundo adjudicador aislado y empeora: 75 % (v1) → 90 % (v2). **[DT] Con dos supuestos declarados**: que un juicio por pares implique que la abstención del documento individual fue incorrecta, y que 1.000 caracteres basten. Por coherencia con el argumento que este mismo informe hace para HEBRA (§4.5), **la abstención de FTD también debería evaluarse por documento**. Es una señal replicada de posible sobreabstención, no una medición cerrada.
-11. **[RETIRADA]** La afirmación "13 de los 15 desacuerdos son de escala y ninguno es error de adjudicador" **se retira por circular** (§3.4.1). Lo que sí se sostiene es que el codebook de 4 categorías de FTD no puede expresar la distinción macroproceso/proceso específico: 23 de los 46 `mismo_proceso` del adjudicador 2 bajan a `mismo_macroproceso` en la escala fina.
+11. **[RESUELTA por arbitraje ciego]** La afirmación circular "13 de 15 de escala" se retiró (§3.4.1) y se sustituyó por una determinación independiente (§3.4.2): **11 de escala, 3 por material insuficiente, 1 ambigüedad textual genuina, 0 errores de lectura**. La conclusión de fondo **sobrevive y ahora está mejor sostenida**: la causa dominante es de escala, ningún adjudicador cometió un error de hechos, y el árbitro **osciló 7–6** ante la misma disyuntiva repetida 13 veces (`relacionado` vs. `mismo_proceso`), que es la firma de un codebook que fuerza una dicotomía sobre un fenómeno graduado. Complementa la evidencia interna: 23 de los 46 `mismo_proceso` del adjudicador 2 bajan a `mismo_macroproceso` en la escala fina.
 12. **[EV]** `PAIR-0004` de la muestra ciega de FTD tiene **ambos cuerpos de texto vacíos** (0 caracteres), aunque **sus dos titulares sí existen y son sustantivos** ("Comunidades mapuche-williche impugnan recomendación del SEA…" / "Comunidades mapuche anuncian acciones judiciales tras aprobación del Parque Eólico Ovejera Sur en La Unión"). **[INF]** El fallo de control de calidad no es que se emitiera un veredicto —era adjudicable desde los titulares— sino que **el instrumento no distingue una adjudicación con texto completo de una hecha solo con titular**.
 13. **[CD]** En ambos sistemas, el acuerdo inter-adjudicador colapsa en el **mismo lugar**: la frontera entre unidades (FTD `boundary` 50 %; HEBRA Bocamina 37,5 % en Nivel A).
 
@@ -406,6 +446,8 @@ Ninguno de estos se ejecuta en este informe. Se listan con su justificación emp
 | C8 | Evaluar la abstención de FTD **por documento**, no por pares, igual que se propone para HEBRA | §6.10 — inconsistencia interna del informe detectada en revisión externa |
 | C9 | Marcar en el instrumento de FTD qué pares se adjudicaron con texto completo y cuáles solo con titular | §6.12 — `PAIR-0004` era adjudicable, pero el instrumento no lo distingue |
 | C10 | Incorporar la distinción identidad institucional / identidad contenciosa a la ontología | §5.1.b — la definición actual fragmentaría artificialmente conflictos prolongados |
+| C11 | Exigir que la ruta de salida de cada adjudicador esté vacía o sea única por corrida | §3.4.3 — un intento fallido dejó un archivo que el árbitro definitivo tuvo que leer antes de sobrescribir |
+| C12 | Tratar como **no adjudicables** los pares cuyo cuerpo es boilerplate (`PAIR-0019`, `PAIR-0051`) en vez de forzar etiqueta | §3.4.2 — recomendación explícita del árbitro; 3 de 15 desacuerdos son artefacto del material, no de criterio |
 
 ---
 
@@ -415,7 +457,7 @@ Una revisión externa independiente (GPT) examinó el commit `6dc2474` y señal�
 
 | # | Afirmación original | Estado | Corrección aplicada |
 |---|---|---|---|
-| R1 | "13 de 15 desacuerdos son de escala; ninguno es error de adjudicador" | **RETIRADA** | Era circular: usaba la auto-bandera del propio adjudicador 2 como si fuera clasificación independiente, y el orden de las reglas impedía por construcción que saliera "error de adjudicador". Se sometieron los 15 a arbitraje ciego por un tercer adjudicador (§3.4.1–3.4.2) |
+| R1 | "13 de 15 desacuerdos son de escala; ninguno es error de adjudicador" | **RETIRADA y RESUELTA** | Era circular (§3.4.1). Sustituida por arbitraje ciego de un tercer adjudicador (§3.4.2): **11 escala, 3 material insuficiente, 1 ambigüedad genuina, 0 errores de lectura**. Las cifras cambiaron —la regla circular sobrecontaba escala en 2 y no podía generar la categoría de ambigüedad—, pero la conclusión de fondo se sostiene y ahora es independiente |
 | R2 | "FTD tiene mejor confiabilidad inter-evaluador que HEBRA" (κ 0,477 > 0,246) | **RETIRADA** | Kappas no comparables: distinto codebook, categorías, muestra, adjudicadores y material (1.000 vs 6.000 caracteres) |
 | R3 | "Las particiones son esencialmente independientes" | **REFORMULADA** | ARI≈0 indica ausencia de acuerdo sobre el azar bajo esa representación, no independencia estadística. Ahora: "muy bajo acuerdo plano, en parte por diferencias extremas de granularidad" |
 | R4 | "Combinarlos heredaría el problema en vez de cancelarlo" | **RETIRADA** | Hipótesis, no consecuencia de los resultados. Requiere el experimento de combinación en holdout |
