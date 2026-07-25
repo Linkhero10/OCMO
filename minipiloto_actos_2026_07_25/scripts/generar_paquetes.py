@@ -144,9 +144,11 @@ mapa.to_csv(LOCAL / 'MAPA_CEGAMIENTO_PRIVADO.csv', index=False, encoding='utf-8'
 
 # ------------------------------------------------- paquetes
 COLS_RESP = ['uid_documento', 'mencion_id', 'span_textual', 'estatus_realizativo', 'clase_de_acto',
-             'actor_ejecutor', 'actor_destinatario', 'objeto_institucional', 'objeto_territorial',
-             'fecha_acto', 'precision_temporal', 'evidencia_textual', 'confianza',
+             'acto_compuesto', 'modalidades', 'actor_ejecutor', 'actor_destinatario',
+             'objeto_institucional', 'objeto_territorial', 'fecha_acto', 'precision_temporal',
+             'estado_ejecucion', 'vinculo_ejecucion', 'evidencia_textual', 'confianza',
              'correferencia_con', 'nota']
+COLS_TIEMPO = ['uid_documento', 'bloque', 'minutos', 'observacion']
 
 for quien, ucol, ssal in [('A', 'uid_A', sal['A']), ('B', 'uid_B', sal['B'])]:
     # orden distinto por anotador: evita comparacion posicional entre paquetes
@@ -171,6 +173,12 @@ for quien, ucol, ssal in [('A', 'uid_A', sal['A']), ('B', 'uid_B', sal['B'])]:
         LOCAL / f'RESPUESTAS_ANOTADOR_{quien}.csv', index=False, encoding='utf-8')
     pd.DataFrame(columns=COLS_RESP).to_csv(
         REPO / f'RESPUESTAS_ANOTADOR_{quien}_PLANTILLA.csv', index=False, encoding='utf-8')
+    # registro de tiempos: una fila por documento, para detectar fatiga y casos costosos
+    pd.DataFrame({'uid_documento': doc_full['uid_documento'], 'bloque': '', 'minutos': '',
+                  'observacion': ''}).to_csv(
+        LOCAL / f'REGISTRO_TIEMPOS_{quien}.csv', index=False, encoding='utf-8')
+    pd.DataFrame(columns=COLS_TIEMPO).to_csv(
+        REPO / f'REGISTRO_TIEMPOS_{quien}_PLANTILLA.csv', index=False, encoding='utf-8')
 
 # ------------------------------------------------- verificacion antifiltracion
 PROHIBIDAS = [c for c in df.columns if c.startswith('llm_') or c.startswith('geo_')] + \

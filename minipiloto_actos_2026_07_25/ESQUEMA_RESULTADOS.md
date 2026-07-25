@@ -17,12 +17,16 @@ igualmente con `mencion_id` terminado en `-M00`.
 | `span_textual` | texto | sí salvo `-M00` | cita literal del documento |
 | `estatus_realizativo` | enum | sí salvo `-M00` | `realizado` · `anunciado` · `retrospectivo` · `proyectado_por_tercero` · `estado_o_consecuencia` · `discurso_sin_acto` |
 | `clase_de_acto` | enum | sí | `decision_institucional` · `procedimiento_administrativo` · `accion_judicial` · `accion_colectiva` · `accion_discursiva_formal` · `acto_de_mercado_o_corporativo` · `instancia_participativa` · `INDECIDIBLE` · `SIN_ACTO` |
+| `acto_compuesto` | enum | sí salvo `-M00` | `si` · `no` — ver codebook §3.1 |
+| `modalidades` | texto | solo si `acto_compuesto = si` | modalidades nombradas por el texto, separadas por `;` |
 | `actor_ejecutor` | texto | sí salvo `-M00` | literal del texto |
 | `actor_destinatario` | texto | no | literal del texto; vacío si no consta |
 | `objeto_institucional` | texto | no | expediente/RCA/causa/contrato **nombrado**; vacío si no consta |
 | `objeto_territorial` | texto | no | sitio al nivel más fino nombrado |
 | `fecha_acto` | fecha parcial | no | `AAAA-MM-DD` · `AAAA-MM` · `AAAA` · vacío |
 | `precision_temporal` | enum | sí salvo `-M00` | `dia` · `mes` · `anio` · `desconocida` |
+| `estado_ejecucion` | enum | solo si `estatus = anunciado` | `ejecutado` · `abandonado` · `desconocido` — ver codebook §2.1 |
+| `vinculo_ejecucion` | texto | no | `mencion_id` del acto ejecutado, si está en el paquete. **No es correferencia** |
 | `evidencia_textual` | texto | no | cita adicional que sostiene fecha, actor u objeto |
 | `confianza` | enum | sí | `alta` · `media` · `baja` |
 | `correferencia_con` | texto | no | `mencion_id` separados por `;`, simétrico |
@@ -37,6 +41,30 @@ igualmente con `mencion_id` terminado en `-M00`.
 6. `span_textual` aparece literalmente en el texto del documento. **Esta es la validación más
    importante**: descarta menciones inventadas o parafraseadas.
 7. Coherencia `fecha_acto` ↔ `precision_temporal`.
+8. `modalidades` no vacío si y solo si `acto_compuesto = si`.
+9. `estado_ejecucion` no vacío si y solo si `estatus_realizativo = anunciado`.
+10. `vinculo_ejecucion` apunta a un `mencion_id` existente del mismo anotador y **no** aparece
+    también en `correferencia_con` de la misma fila (son relaciones distintas).
+
+**Variables derivadas, calculadas y nunca anotadas:**
+`dias_acto_publicacion` = `fecha_publicacion` − `fecha_acto` (solo si `precision_temporal = dia`).
+Es descriptiva: sirve para caracterizar la distribución y detectar casos donde la etiqueta
+narrativa `retrospectivo` y la distancia temporal divergen. **No interviene en ninguna etiqueta.**
+
+## 1.b Registro de tiempos (`REGISTRO_TIEMPOS_X.csv`)
+
+Una fila por documento. Lo completa el anotador a medida que avanza.
+
+| Campo | Valores |
+|---|---|
+| `uid_documento` | precargado |
+| `bloque` | número de sesión de trabajo (máximo 90 minutos cada una) |
+| `minutos` | tiempo dedicado a ese documento |
+| `observacion` | libre; por ejemplo «texto muy largo», «tuve que releer tres veces» |
+
+Sirve para dos cosas concretas: detectar **fatiga** —caída de menciones por documento en el
+tramo final de un bloque— y detectar **casos anormalmente costosos**, que son candidatos a
+revisión de codebook. El tiempo se reporta en el análisis, no se usa para descartar anotaciones.
 
 Una fila que falle 1, 3 o 4 se devuelve al anotador para corrección **antes** de calcular nada.
 Una fila que falle 6 se marca `span_no_verificable` y se reporta aparte; no se descarta en

@@ -13,7 +13,26 @@ era irreal, se documenta y se corrige **para la etapa 2**.
 
 ---
 
-## 1. Puertas principales
+## 0. Los tres niveles de resultado
+
+Todo resultado del mini-piloto cae en **uno y solo uno** de estos tres niveles. La distinción es
+la estructura de decisión del experimento: no hay un continuo entre «pasa» y «no pasa».
+
+| Nivel | Qué significa | Qué se hace |
+|---|---|---|
+| **A — Éxito** | Todas las puertas de §1 se cumplen **y** ninguna regla de §2 se activa | Se congela `v2` con las correcciones de la reconciliación y se ejecuta la etapa 2 |
+| **B — Zona intermedia** | Alguna puerta falla, pero por encima de los umbrales terminales de §4 y sin activar §2 | **El instrumento se revisa**, no el objeto. Se corrige el codebook, se selecciona **muestra nueva** y se repite el mini-piloto. Nunca se re-anota esta muestra |
+| **C — Terminal** | Se cumple alguna condición de §4, o §2 se activa sobre una categoría central | **Se cuestiona la unidad de acto.** El proyecto se repliega al documento como unidad observable y redefine su estimando como *contención mediáticamente visible* |
+
+Los tres niveles están definidos por umbrales numéricos preinscritos: **A** en §1, **B** entre
+los umbrales de §1 y los de §4, **C** en §4. La frontera entre B y C es lo que distingue «el
+instrumento está mal hecho» de «el objeto no es medible en prensa», y esa distinción **no la
+decide la métrica sola**: la decide la métrica junto con las bitácoras y la reunión de
+reconciliación (§4, nota final).
+
+---
+
+## 1. Puertas principales — nivel A
 
 | # | Componente | Métrica | Puerta |
 |---|---|---|---:|
@@ -31,38 +50,45 @@ detección funcione y la correferencia no.
 
 ## 2. Regla contra el promedio tranquilizador
 
-> **G7 — Ninguna media global puede ocultar el fracaso sistemático de una categoría
-> sustantivamente central.**
+> **G7 — Ninguna media global puede compensar el fracaso de `realizado`, `anunciado`, los
+> documentos sin nombre de proyecto o los conflictos territoriales difusos.**
 
-Aunque P2 y P3 se cumplan en agregado, la corrida **no pasa** si se da cualquiera de estas:
+Estas cuatro son las categorías **sustantivamente centrales** del experimento, y su fracaso no
+es compensable por ningún promedio. Aunque P2 y P3 se cumplan en agregado, la corrida **no
+alcanza el nivel A** si se da cualquiera de estas:
 
-- El α **uno-contra-resto** de `realizado` o de `anunciado` es **< 0,50**. Son la distinción que
-  funda toda la temporalidad del modelo: si no se distingue el acto del anuncio, no hay capa de
-  actos, por bueno que sea el promedio.
-- El α uno-contra-resto de `decision_institucional` o de `accion_colectiva` es **< 0,50**. Son
-  las dos clases que sostienen, respectivamente, la vista institucional y la contenciosa.
-- Un estrato de `PLAN_ANALISIS_FIABILIDAD.md` §6 con n ≥ 10 menciones emparejadas queda **más
-  de 0,25 por debajo** de la métrica global correspondiente. En particular se vigilan E5 (sin
-  nombre de proyecto) y E6 (territorial difuso): si la anotación solo funciona donde hay
-  proyecto nombrado, se reproduce el sesgo de representación que este proyecto documentó en el
-  corpus, y la arquitectura heredaría el defecto que pretendía corregir.
+| Categoría central | Condición que la descalifica | Por qué es central |
+|---|---|---|
+| **`realizado`** | α uno-contra-resto **< 0,50** | Sin distinguir qué ocurrió, no hay actos |
+| **`anunciado`** | α uno-contra-resto **< 0,50** | La distinción acto/anuncio funda toda la temporalidad del modelo |
+| **Documentos sin `llm_project_name`** (estrato E5) | métrica **más de 0,25 por debajo** de la global, con n ≥ 10 | Si la anotación solo funciona donde hay proyecto nombrado, la arquitectura hereda el sesgo de representación que este proyecto le reprochó al corpus |
+| **Conflictos territoriales difusos** (estrato E6, Quintero) | ídem | Es el caso sin titular único ni proyecto central: si falla, el modelo solo sirve para conflictos proyecto-céntricos |
+
+Adicionalmente, y con el mismo efecto: el α uno-contra-resto de `decision_institucional` o de
+`accion_colectiva` **< 0,50**, porque son las dos clases que sostienen respectivamente la vista
+institucional y la contenciosa.
+
+**Efecto de activar G7:** si la categoría afectada es `realizado` o `anunciado`, el resultado es
+**nivel C** (terminal para la temporalidad). Si es un estrato (E5/E6) o una clase, el resultado
+es **nivel B**: el instrumento se revisa y se repite con muestra nueva.
 
 ---
 
-## 3. Consecuencias por resultado
+## 3. Consecuencias por resultado — asignación al nivel A, B o C
 
 | Resultado | Decisión |
 |---|---|
-| **Las seis puertas y G7 se cumplen** | **GO.** Se congela `codebook_v2` con las correcciones de la reconciliación y se ejecuta la etapa 2 (100–150 documentos) |
-| **Fallan P4 o P5, el resto pasa** | **GO PARCIAL.** La capa de actos es medible pero **la temporalidad fina no**. Se abandonan latencia, reactivación y cierre como salidas del sistema. La etapa 2 se ejecuta sin ellas y el proyecto declara que no puede fechar actos con prensa |
-| **Falla P6, el resto pasa** | **GO PARCIAL.** Los actos se detectan pero no se unifican entre documentos. El log centrado en objetos no puede construirse sobre actos correferidos; se retrocede a menciones como unidad y se declara la limitación |
-| **Falla P2 o P3** (α < 0,67) **sin activar G7 ni A2** | **REPARAR Y REPETIR.** El eje o la tipología no están bien especificados, pero el desacuerdo no está concentrado en una categoría central ni es tan bajo como para condenar el constructo. Se corrige el codebook con las causas de la reconciliación, se selecciona **muestra nueva** y se repite el mini-piloto. Esta fila cubre el rango 0,45 ≤ α < 0,67 en estatus y 0,50 ≤ α < 0,67 en clase |
-| **Falla P1 (F1 < 0,75) pero ≥ 0,60** | **REPARAR Y REPETIR.** El desacuerdo es probablemente de granularidad de span. Se corrige el codebook, se selecciona **muestra nueva** y se repite el mini-piloto. No se re-anota esta muestra |
-| **Falla G7 en `realizado`/`anunciado`** | **NO-GO de la temporalidad**, aunque el resto pase. Es el núcleo del eje realizativo |
+| **Las seis puertas y G7 se cumplen** | **NIVEL A — GO.** Se congela `codebook_v2` con las correcciones de la reconciliación y se ejecuta la etapa 2 (100–150 documentos) |
+| **Fallan P4 o P5, el resto pasa** | **NIVEL A PARCIAL — GO.** La capa de actos es medible pero **la temporalidad fina no**. Se abandonan latencia, reactivación y cierre como salidas del sistema. La etapa 2 se ejecuta sin ellas y el proyecto declara que no puede fechar actos con prensa |
+| **Falla P6, el resto pasa** | **NIVEL A PARCIAL — GO.** Los actos se detectan pero no se unifican entre documentos. El log centrado en objetos no puede construirse sobre actos correferidos; se retrocede a menciones como unidad y se declara la limitación |
+| **Falla P2 o P3** (α < 0,67) **sin activar G7 ni A2** | **NIVEL B — REPARAR Y REPETIR.** El eje o la tipología no están bien especificados, pero el desacuerdo no está concentrado en una categoría central ni es tan bajo como para condenar el constructo. Se corrige el codebook con las causas de la reconciliación, se selecciona **muestra nueva** y se repite el mini-piloto. Esta fila cubre el rango 0,45 ≤ α < 0,67 en estatus y 0,50 ≤ α < 0,67 en clase |
+| **Falla P1 (F1 < 0,75) pero ≥ 0,60** | **NIVEL B — REPARAR Y REPETIR.** El desacuerdo es probablemente de granularidad de span. Se corrige el codebook, se selecciona **muestra nueva** y se repite el mini-piloto. No se re-anota esta muestra |
+| **Falla G7 en `realizado`/`anunciado`** | **NIVEL C — NO-GO de la temporalidad**, aunque el resto pase. Es el núcleo del eje realizativo |
+| **Falla G7 en E5 (sin proyecto) o E6 (territorial difuso)** | **NIVEL B — REPARAR Y REPETIR.** La anotación funciona, pero solo donde hay referente nombrado. Hay que reforzar el codebook en esos casos y repetir con muestra nueva que los sobrerrepresente |
 
 ---
 
-## 4. Condiciones de abandono de la unidad de acto
+## 4. Condiciones terminales — nivel C: abandono de la unidad de acto
 
 > Cualquiera de estas obliga a **replegarse al documento como unidad observable** y a redefinir
 > el estimando del proyecto como *contención mediáticamente visible*, no como contención.

@@ -13,7 +13,26 @@ cuatro componentes que pueden fallar por separado, y colapsarlos ocultaría el d
 
 1. Ejecutar las siete validaciones del `ESQUEMA_RESULTADOS.md` §1 sobre ambas hojas.
 2. Reportar, por anotador: número de menciones, menciones por documento (media, mediana, rango),
-   documentos con cero menciones, distribución de `confianza`, tiempo declarado en bitácora.
+   documentos con cero menciones, distribución de `confianza`.
+3. **Descriptivos de las marcas nuevas**, que son resultados del piloto por derecho propio:
+   - Tasa de `acto_compuesto = si` sobre las menciones de `accion_colectiva`. **Si supera el
+     15 %**, la regla de cambio sustantivo (codebook §3.1) no es aplicable con este material y
+     hay que rediseñar la granularidad en `v2`.
+   - Distribución de `estado_ejecucion` entre las menciones `anunciado`, y cuántas tienen
+     `vinculo_ejecucion` no vacío. Es la primera medición de cuántas promesas públicas tienen
+     seguimiento observable en el corpus.
+   - Distribución de `dias_acto_publicacion` (derivada, §1 del esquema) **cruzada con
+     `estatus_realizativo`**. Interesa especialmente el desacople: menciones etiquetadas
+     `realizado` con muchos días de distancia, y `retrospectivo` con pocos. Esos casos validan o
+     refutan la decisión de definir la retrospectividad por relación narrativa y no por umbral.
+4. **Análisis de fatiga y costo**, desde `REGISTRO_TIEMPOS_X.csv`:
+   - Menciones por documento según posición dentro del bloque de 90 minutos. Una caída
+     sistemática en el último tercio indica que el bloque sigue siendo largo.
+   - Minutos por documento frente a longitud del texto: identifica **casos anormalmente
+     costosos**, que se revisan uno por uno en la reconciliación como candidatos a regla nueva.
+   - Correlación entre tiempo dedicado y acuerdo con el otro anotador, por documento. Si los
+     documentos rápidos concentran el desacuerdo, el problema es de esfuerzo; si lo concentran
+     los lentos, es de dificultad genuina. **Son diagnósticos opuestos y hay que distinguirlos.**
 3. **Ninguna corrección puede hacerse mirando la hoja del otro anotador.** Las correcciones de
    validación se piden por separado y a ciegas.
 

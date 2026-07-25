@@ -1,0 +1,59 @@
+=== A. EQUIVALENCIA DOCUMENTAL ENTRE PAQUETES A Y B ===
+[OK  ] El mapa secreto documento->UID_A->UID_B existe y tiene 30 filas — 30 filas
+[OK  ] El mapa es biyectivo en las tres columnas
+[OK  ] El paquete A contiene exactamente los uid_A del mapa
+[OK  ] El paquete B contiene exactamente los uid_B del mapa
+[OK  ] MISMOS 30 DOCUMENTOS: texto identico por SHA-256 en los 30 pares — 30/30
+[OK  ] Titulo y fecha de publicacion coinciden en los 30 pares — titulos 30/30, fechas 30/30
+[OK  ] Los identificadores ciegos de A y B son disjuntos
+[OK  ] El orden difiere: ninguna posicion coincide entre A y B — 0/30 coincidencias
+
+=== B. NO FILTRACION ===
+[OK  ] PAQUETE_ANOTADOR_A_SIN_TEXTO.csv sin columnas prohibidas — []
+[OK  ] PAQUETE_ANOTADOR_B_SIN_TEXTO.csv sin columnas prohibidas — []
+[OK  ] PAQUETE_ANOTADOR_A.csv (local, con texto) sin columnas prohibidas — []
+[OK  ] PAQUETE_ANOTADOR_B.csv (local, con texto) sin columnas prohibidas — []
+[OK  ] MUESTRA_MINIPILOTO.csv sin identificadores ni texto — ['n', 'caso', 'anio', 'periodo', 'n_chars_texto', 'multi_accion']
+[OK  ] RESPUESTAS_ANOTADOR_A_PLANTILLA.csv sin filas de datos
+[OK  ] RESPUESTAS_ANOTADOR_B_PLANTILLA.csv sin filas de datos
+[OK  ] REGISTRO_TIEMPOS_A_PLANTILLA.csv sin filas de datos
+[OK  ] REGISTRO_TIEMPOS_B_PLANTILLA.csv sin filas de datos
+[OK  ] RESPUESTAS_ANOTADOR_A.csv (local) sin filas: NO se ha anotado nada
+[OK  ] RESPUESTAS_ANOTADOR_B.csv (local) sin filas: NO se ha anotado nada
+
+=== C. ESQUEMA DE RESPUESTAS ===
+[OK  ] Esquema de respuestas A completo y en orden (19 campos) — 19 campos
+[OK  ] Registro de tiempos A precargado con 30 documentos — 30 filas
+[OK  ] Esquema de respuestas B completo y en orden (19 campos) — 19 campos
+[OK  ] Registro de tiempos B precargado con 30 documentos — 30 filas
+
+=== D. COHERENCIA CODEBOOK <-> ESQUEMA ===
+[OK  ] estatus `realizado` definido en el codebook
+[OK  ] estatus `anunciado` definido en el codebook
+[OK  ] estatus `retrospectivo` definido en el codebook
+[OK  ] estatus `proyectado_por_tercero` definido en el codebook
+[OK  ] estatus `estado_o_consecuencia` definido en el codebook
+[OK  ] estatus `discurso_sin_acto` definido en el codebook
+[OK  ] clase `decision_institucional` definida en el codebook
+[OK  ] clase `procedimiento_administrativo` definida en el codebook
+[OK  ] clase `accion_judicial` definida en el codebook
+[OK  ] clase `accion_colectiva` definida en el codebook
+[OK  ] clase `accion_discursiva_formal` definida en el codebook
+[OK  ] clase `acto_de_mercado_o_corporativo` definida en el codebook
+[OK  ] clase `instancia_participativa` definida en el codebook
+[OK  ] clase `INDECIDIBLE` definida en el codebook
+[OK  ] clase `SIN_ACTO` definida en el codebook
+[OK  ] ACTO_COMPUESTO definido en el codebook
+[OK  ] Campos del anuncio definidos en el codebook
+[OK  ] Retrospectividad definida por relación narrativa
+[OK  ] El umbral de 60 dias ya NO aparece como criterio en la tabla de estatus
+[OK  ] Codebook marcado como v1.1
+
+=== E. COMPOSICION DE LA MUESTRA ===
+[OK  ] La muestra tiene 30 documentos — 30
+[OK  ] 10 documentos por caso — {'DOMINGA': 10, 'BOCAMINA': 10, 'QUINTERO': 10}
+[OK  ] Los 10 ejes de dificultad tienen al menos un documento — []
+
+=== RESULTADO ===
+Comprobaciones: 46 | Fallos: 0
+APTO PARA CONGELAR

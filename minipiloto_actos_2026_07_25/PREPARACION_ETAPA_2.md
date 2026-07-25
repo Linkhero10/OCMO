@@ -65,10 +65,35 @@ segunda anotación de los 50 dobles, más reconciliación. **Del orden de 2 a 3 
 
 ## 5. Lo que hay que decidir antes de ejecutarla
 
-1. Si el segundo anotador de la etapa 2 es el mismo del mini-piloto. **Recomendación: sí**, para
-   no reintroducir varianza de anotador; pero entonces su acuerdo estará inflado por el
-   entrenamiento compartido y debe declararse.
+1. ~~Si el segundo anotador de la etapa 2 es el mismo del mini-piloto.~~ **DECIDIDO: son los
+   mismos dos anotadores en ambas etapas.** Ver §6.
 2. Si se paga anotación externa y con qué presupuesto.
 3. Si los 20 negativos se anotan con el codebook completo o solo con la pregunta binaria de
    presencia de acto. **Recomendación: solo la binaria**, que es más barata y suficiente para
    estimar el falso positivo del filtro.
+
+---
+
+## 6. Los mismos dos anotadores en ambas etapas — decisión y su declaración
+
+**Decidido:** el mini-piloto y la etapa 2 los hacen **las mismas dos personas**. La razón es no
+reintroducir varianza de anotador entre etapas, que confundiría el efecto del codebook `v2` con
+el efecto de cambiar de persona.
+
+Esto tiene una consecuencia que **se declara, no se trata como contaminación**, y así debe
+escribirse en cualquier publicación:
+
+| Etapa | Qué mide su acuerdo | Cómo debe reportarse |
+|---|---|---|
+| **Mini-piloto** | Acuerdo **diagnóstico**: dos personas que leen el mismo codebook por primera vez, sin entrenamiento compartido ni reconciliación previa | «Acuerdo inter-anotador antes de entrenamiento, sobre el codebook v1.1» |
+| **Etapa 2** | Acuerdo **post-entrenamiento**: las mismas dos personas, tras haber reconciliado 30 documentos y tras el congelamiento de `v2` | «Acuerdo inter-anotador tras entrenamiento compartido y reconciliación de una muestra piloto» |
+
+**Ninguno de los dos es "el" acuerdo del instrumento, y son informativos por razones distintas.**
+El del mini-piloto estima cuán autoexplicativo es el codebook para alguien que lo lee en frío —es
+la cifra pertinente para que un tercero replique el trabajo—. El de la etapa 2 estima el techo
+alcanzable con entrenamiento, que es la cifra pertinente para interpretar el rendimiento de
+cualquier sistema automático evaluado contra ese gold.
+
+**Prohibido:** reportar el acuerdo de la etapa 2 como si fuera el de dos anotadores
+independientes sin entrenamiento común. Es la misma clase de error que el proyecto ya cometió y
+retiró al llamar «evaluadores expertos independientes» a dos modelos de lenguaje.

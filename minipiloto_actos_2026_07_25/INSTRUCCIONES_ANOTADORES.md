@@ -41,7 +41,23 @@ resultado más valioso del piloto.**
 | `PAQUETE_ANOTADOR_X.csv` | Los 30 documentos: `uid_documento`, `orden`, `titulo`, `fecha_publicacion`, `medio`, `texto_completo` |
 | `RESPUESTAS_ANOTADOR_X.csv` | Su hoja de respuestas, **vacía**. Una fila por **mención**, no por documento |
 | `CODEBOOK_ACTOS_V1.md` | Las reglas |
+| `REGISTRO_TIEMPOS_X.csv` | Precargado con sus 30 documentos; usted anota bloque y minutos |
 | `BITACORA_ANOTADOR_X.md` | Texto libre: dudas, problemas, casos que el codebook no cubre |
+
+## 3.b Qué NO recibe el segundo anotador, y por qué
+
+Si usted es el segundo anotador, hay material del proyecto que **no** se le entrega, de forma
+deliberada:
+
+- Las **hipótesis específicas** del experimento y qué resultado favorecería a cuál.
+- Los **resultados de HEBRA y de FTD**, los dos sistemas previos.
+- La **arquitectura OCMO** y el papel que la capa de actos juega en ella.
+- Cualquier **respuesta esperada** o ejemplo resuelto sobre estos 30 documentos.
+- Las **anotaciones del otro participante**.
+
+**Sí puede y debe conocer el tema general:** conflictos socioambientales de la transición
+energética en Chile, y el hecho de que se está probando si dos personas coinciden al identificar
+actos. Conocer el dominio mejora la anotación; conocer las hipótesis la sesga.
 
 Los identificadores de documento de A y de B **son distintos y el orden también**. Es
 deliberado, pero conviene ser preciso sobre qué protege y qué no: **ambos anotadores leen los
@@ -74,13 +90,21 @@ Para cada uno cree una fila con:
 leyó y decidió que no había nada.
 
 ### Pasada 3 — atributos
-Complete, para cada mención: `estatus_realizativo`, `clase_de_acto`, `actor_ejecutor`,
-`actor_destinatario`, `objeto_institucional`, `objeto_territorial`, `fecha_acto`,
-`precision_temporal`, `evidencia_textual`, `confianza`.
+Complete, para cada mención: `estatus_realizativo`, `clase_de_acto`, `acto_compuesto`,
+`modalidades`, `actor_ejecutor`, `actor_destinatario`, `objeto_institucional`,
+`objeto_territorial`, `fecha_acto`, `precision_temporal`, `estado_ejecucion`,
+`vinculo_ejecucion`, `evidencia_textual`, `confianza`.
 
-Recuerde las tres reglas que más se olvidan:
+Recuerde las cinco reglas que más se olvidan:
 - La **fecha del acto no es la de publicación** (§5 del codebook).
-- **`anunciado` nunca se convierte en realizado** por inferencia (§2a).
+- **`retrospectivo` se decide por la relación narrativa**, no por cuántos días hayan pasado:
+  ¿es esto lo que el documento viene a contar, o el antecedente que necesita para contarlo?
+  (§2.2).
+- **`anunciado` nunca se convierte en realizado** por inferencia (§2 (a)); y lleva sus dos
+  campos propios, `estado_ejecucion` y `vinculo_ejecucion` (§2.1).
+- **Separe actos por cambio sustantivo** de modalidad, objetivo, lugar, ejecutor o intervalo; si
+  una acción colectiva integra varias modalidades y el texto no permite separarlas, marque
+  `acto_compuesto = si` en vez de inventar la separación (§3.1).
 - Los actores se anotan **tal como los nombra el texto**, sin normalizar ni expandir siglas (§4).
 
 ### Pasada 4 — correferencia (no la salte)
@@ -107,12 +131,29 @@ No hace falta que sea prolijo. Hace falta que sea honesto.
 
 ---
 
-## 6. Esfuerzo esperado
+## 6. Esfuerzo, bloques de trabajo y registro de tiempo
 
 30 documentos, con longitudes muy dispares: la mediana es de unos 4.600 caracteres, pero hay
-uno de más de 31.000. Estime **entre 8 y 12 horas** en total. **No lo haga de una sentada**:
-la fatiga produce falsos negativos en la detección de menciones, que es justo lo que se mide.
-Sugerencia: tres sesiones de 10 documentos.
+uno de más de 31.000. Estime **entre 8 y 12 horas** en total.
+
+**Regla obligatoria: bloques de 90 minutos como máximo.** Al cumplirse los 90 minutos, pare,
+aunque esté a mitad de un documento —anote hasta dónde llegó y retómelo en el bloque siguiente—.
+La fatiga produce falsos negativos en la detección de menciones, que es justamente lo que se
+está midiendo; un bloque largo contamina el resultado.
+
+**Registre el tiempo por documento** en `REGISTRO_TIEMPOS_X.csv`, que viene precargado con sus
+30 identificadores:
+
+| Campo | Qué anotar |
+|---|---|
+| `bloque` | número de sesión: 1, 2, 3… |
+| `minutos` | tiempo dedicado a ese documento |
+| `observacion` | libre: «texto larguísimo», «tuve que releer», «no entendí el procedimiento» |
+
+No es burocracia: sirve para detectar **fatiga** —si las menciones por documento caen al final
+de cada bloque, el diseño de sesiones está mal— y **casos anormalmente costosos**, que son
+candidatos a revisión del codebook. El tiempo se reporta; **nunca** se usa para descartar sus
+anotaciones ni para evaluarle a usted.
 
 ---
 
