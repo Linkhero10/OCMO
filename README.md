@@ -84,6 +84,47 @@ Ninguna vive en esta carpeta. Se consumen por ruta canónica:
 | `hebra_v3_experimental/blind_validation/V3B_BLIND_KEY_DO_NOT_OPEN.json` | `V3B_MANIFEST.json` | clave **ya desellada**: la muestra no sirve para una tercera adjudicación |
 | `cierre_metodologico_2026_07_23/ftd_segunda_adjudicacion/*.json` | hash en el informe §2.1 | sellados antes del desciegue |
 
+### 5.1 Cómo validar un hash correctamente (obligatorio en Windows)
+
+**Los hashes de `FREEZE_MANIFEST.txt` y de los demás manifiestos están calculados sobre el
+contenido almacenado en Git (con finales de línea LF), no sobre la copia de trabajo.** En
+Windows, el checkout convierte los finales de línea a CRLF, de modo que el archivo en disco
+tiene bytes distintos de los que se sellaron. `sha256sum` sobre esa copia devuelve un valor
+que **no coincide**, y eso **no** significa que el sello se haya roto.
+
+Forma correcta:
+
+```bash
+git show HEAD:ruta/al/archivo | sha256sum
+```
+
+Forma incorrecta en Windows (produce un falso positivo de alteración):
+
+```bash
+sha256sum ruta/al/archivo
+```
+
+Ejemplo real, sobre el único archivo cubierto por `FREEZE_MANIFEST.txt`:
+
+| Cómo se calcula | SHA-256 | ¿Coincide con el manifiesto? |
+|---|---|---|
+| `git show HEAD:FABLE5_INDEPENDENT_PROPOSAL_2026_07_22.md \| sha256sum` | `3744458d…` | ✅ sí |
+| `sha256sum FABLE5_INDEPENDENT_PROPOSAL_2026_07_22.md` (copia de trabajo, CRLF) | `6ea4710f…` | ❌ no — es el artefacto CRLF |
+
+Para verificar el manifiesto completo desde el contenido de Git:
+
+```bash
+while read h f; do
+  f="${f#\*}"
+  printf '%s  %s\n' "$(git show "HEAD:$f" | sha256sum | cut -d' ' -f1)" "$f"
+done < <(grep -E '^[0-9a-f]{64} ' FREEZE_MANIFEST.txt)
+```
+
+**Es el mismo fenómeno que el informe de cierre documentó en su §1.3** para la hoja ciega de
+FTD: la copia publicada en GitHub difería de la canónica **solo** en la inserción de retornos
+de carro, con similitud de secuencia 0,999. Un revisor externo que recalcule hashes sobre
+archivos en disco concluirá erróneamente que la muestra fue alterada.
+
 ---
 
 ## 6. Estado epistémico de los hallazgos vigentes
