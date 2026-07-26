@@ -6,9 +6,10 @@ desde prensa. Nace de una revisión adversarial que refutó las dos anteriores
 (HEBRA y FTD) y **cambia la unidad de análisis**: el átomo deja de ser el
 documento y pasa a ser el **acto contencioso**.
 
-**Estado: v1.2 SELLADA E HISTÓRICA; v1.3 IMPLEMENTADA Y BLOQUEADA ANTES DE
-ADJUDICACIÓN.** La muestra nueva y los paquetes A/B están sellados. No existe
-ninguna anotación humana ni IA de v1.3. Antes de tocar nada, leer `ESTADO.md`.
+**Estado: v1.2 SELLADA E HISTÓRICA; v1.3.1 CORREGIDA Y BLOQUEADA ANTES DE
+ADJUDICACIÓN.** La v1.3 original se conserva. La muestra y los paquetes A/B no
+cambiaron; la regla de decisión, el alcance de STOP y la abstención automática se
+precisaron antes de observar resultados. Leer `ESTADO.md` y la adenda v1.3.1.
 
 ## Apertura austera
 

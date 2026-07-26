@@ -2,7 +2,9 @@
 
 Paquete experimental para decidir pronto si la unidad `evento_narrado` es medible
 y útil antes de invertir en anotación humana o en las capas L1-L4. La muestra está
-sellada; las adjudicaciones y los baselines aún no se han ejecutado.
+sellada; las adjudicaciones y los baselines aún no se han ejecutado. La ejecución
+se rige por la adenda v1.3.1 y `config/experiment_v1_3_1.json`; los artefactos v1.3
+originales permanecen como historia inmutable.
 
 ## Orden de ejecución
 
@@ -23,13 +25,18 @@ sellada; las adjudicaciones y los baselines aún no se han ejecutado.
 ```powershell
 python -m pytest tests -q
 python scripts/prepare_deliveries.py ab
-python scripts/freeze_package.py
+python scripts/freeze_revision_v1_3_1.py
 ```
 
 `B0` es una regla léxica transparente. `B1` y `B2` son interfaces experimentales:
-sus outputs deben conservar offsets y evidencia literal. El runner rehúsa puntuar
-sin `REFERENCE_LOCK.json` válido y no selecciona el mejor sistema sobre la misma
-referencia.
+sus outputs deben conservar offsets, evidencia literal y una decisión automática
+con abstención tipada. El runner rehúsa puntuar sin `REFERENCE_LOCK.json` válido,
+verifica `baseline_id` y no selecciona el mejor sistema sobre la misma referencia.
+
+Las puertas usan intervalos: GO requiere que el límite inferior alcance el corte;
+STOP requiere que el límite superior quede bajo el corte. Los cortes son objetivos
+exploratorios no calibrados. El desglose por origen de referencia es diagnóstico,
+no evidencia causal de sesgo compartido.
 
 ## Claims permitidos
 

@@ -9,11 +9,12 @@ En orden. Cada una bloquea la siguiente.
 | 3 | Implementar esquema, guardas y pruebas v1.3 en carpeta nueva | completado 2026-07-26 | GPT/Codex |
 | 4 | Seleccionar y sellar 15 documentos nuevos | completado 2026-07-26 | GPT/Codex |
 | 5 | Generar paquetes y prompts ciegos A/B; R condicionado | completado 2026-07-26 | GPT/Codex |
-| 6 | Ejecutar AI_A y AI_B en tareas nuevas sin contexto | (5) | GPT y Claude externos |
-| 7 | Integrar coincidencias y generar paquete de discrepancias | (6) | GPT/Codex |
-| 8 | Ejecutar AI_R y sellar `provisional_multi_ai_reference` | (7) | tercera IA |
-| 9 | Ejecutar B0/B1/B2 una sola vez | (8) | GPT/Codex |
-| 10 | Aplicar puertas GO / REVISE_ONCE / STOP | (9) | procedimiento automático |
+| 6 | Auditar correcciones preadjudicación v1.3.1 | implementación y lock completos | Claude/Opus |
+| 7 | Ejecutar AI_A y AI_B en tareas nuevas sin contexto | (6) | GPT y Claude externos |
+| 8 | Integrar coincidencias y generar paquete de discrepancias | (7) | GPT/Codex |
+| 9 | Ejecutar AI_R y sellar `provisional_multi_ai_reference` | (8) | tercera IA |
+| 10 | Ejecutar B0/B1/B2 una sola vez | (9) | GPT/Codex |
+| 11 | Aplicar puertas intervalares GO / REVISE_ONCE / STOP | (10) | procedimiento automático |
 
 ## Revisión opcional
 

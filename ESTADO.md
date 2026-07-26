@@ -4,16 +4,17 @@
 
 ---
 
-## 1. Estado global: v1.2 histórica; v1.3 implementada, no adjudicada
+## 1. Estado global: v1.2 histórica; v1.3.1 corregida, no adjudicada
 
 El instrumento v1.2 permanece terminado, auditado y sellado por hash. Una auditoría
 independiente posterior detectó una contradicción acto/no-acto y una alineación de
 IDs no implementada de extremo a extremo. No debe ejecutarse sin revisión.
 
 Felipe aprobó v1.3: unidad `evento_narrado`, referencia IA-first y revisión humana
-posterior. El contrato, la muestra nueva de 15 documentos, los paquetes A/B, la
-integración A-B-R, métricas, puertas y runner de baselines están implementados con
-pruebas sintéticas. **No se ha producido ninguna adjudicación ni resultado v1.3.**
+posterior. Una auditoría preadjudicación produjo v1.3.1: decisión por intervalo,
+alcance no sentencioso de STOP, abstención automática tipada y diagnóstico por
+origen de referencia. La muestra, el codebook y los paquetes A/B permanecen
+idénticos. **No se ha producido ninguna adjudicación ni resultado v1.3.**
 
 Verificable en cualquier momento:
 
@@ -47,6 +48,7 @@ prueba de integración.
 | Muestra v1.3, 15 documentos nuevos | `Sellada` | `Trabajo/piloto_eventos_v1_3_2026_07_26/SAMPLE_LOCK.json` |
 | Contratos, integración, métricas y baselines | `Implementado; no ejecutado sobre referencia real` | `Trabajo/piloto_eventos_v1_3_2026_07_26/` |
 | Entregas ciegas A/B | `Preparadas localmente; no versionadas` | `Trabajo/piloto_eventos_v1_3_2026_07_26/_local_no_versionar/ENTREGA_AI_*/` |
+| Adenda y lock v1.3.1 | `Sellados antes de adjudicación` | `_FARO/designs/OCMO_V1_3_1_ADDENDUM_PRE_ADJUDICACION_2026_07_26.md`, `Trabajo/.../EXPERIMENT_LOCK_V1_3_1.json` |
 
 ## 3. Qué falta para v1.3
 
@@ -67,7 +69,8 @@ prueba de integración.
 
 ## 4. Bloqueo actual
 
-El único bloqueo operativo es externo: ejecutar A y B en tareas nuevas sin contexto.
+El único bloqueo operativo es externo: revisión de cierre por Claude y luego
+ejecutar A y B en tareas nuevas sin contexto.
 La falta de anotadores humanos impide claims de fiabilidad humana, pero no la
 referencia provisional IA-first. Ningún baseline se puntúa antes del lock de esa
 referencia.

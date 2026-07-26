@@ -96,12 +96,24 @@ artifacts:
     description: Plan TDD en nueve tareas para contratos, paquetes A-B-R, metricas, baselines y sellado.
   implementacion_v13:
     path: Trabajo/piloto_eventos_v1_3_2026_07_26/
-    status: sealed_before_adjudication
-    description: Muestra de 15 documentos, contratos, entregas ciegas, integracion A-B-R, metricas y baselines bloqueados.
+    status: superseded_by_v131_execution_contract
+    description: Muestra de 15 documentos, contratos, entregas ciegas, integracion A-B-R, metricas y baselines bloqueados; historia original preservada.
   lock_experimento_v13:
     path: Trabajo/piloto_eventos_v1_3_2026_07_26/EXPERIMENT_LOCK.json
-    status: current
+    status: historical_preserved
     description: Muestra sellada; adjudicaciones, referencia y baselines aun no ejecutados.
+  adenda_v131:
+    path: _FARO/designs/OCMO_V1_3_1_ADDENDUM_PRE_ADJUDICACION_2026_07_26.md
+    status: current
+    description: Corrige puertas, alcance de STOP, origen de referencia y abstencion antes de observar resultados.
+  auditoria_correcciones_v131:
+    path: Auditoria/OCMO_V1_3_1_CORRECCIONES_PREADJUDICACION_2026_07_26.md
+    status: current
+    description: Matriz hallazgo-correccion-prueba y evidencia de no contaminacion.
+  lock_experimento_v131:
+    path: Trabajo/piloto_eventos_v1_3_2026_07_26/EXPERIMENT_LOCK_V1_3_1.json
+    status: current
+    description: Conserva muestra y artefactos v1.3; registra explicitamente el cambio de diseno posterior al lock de muestra y previo a adjudicacion.
   prompts_lanzamiento_v13:
     path: _FARO/handoffs/OCMO_V1_3_PROMPTS_LANZAMIENTO_2026_07_26.md
     status: current

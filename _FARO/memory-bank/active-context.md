@@ -1,6 +1,6 @@
 # Contexto activo — OCMO
 
-**Estado: v1.2 sellada e histórica; v1.3 IA-first implementada, muestra sellada y no adjudicada.**
+**Estado: v1.2 histórica; v1.3.1 corregida antes de adjudicación, muestra sellada.**
 Última actividad: 2026-07-26.
 
 ## En una pantalla
@@ -9,7 +9,9 @@ La auditoría independiente detectó una contradicción acto/no-acto y una aline
 de IDs incompleta. Felipe aprobó ampliar L0 a `evento_narrado` y ejecutar primero
 un piloto rápido con dos IAs ciegas y una tercera resolución. El paquete TDD y las
 entregas A/B están listos. **No hay adjudicaciones ni resultados v1.3.** La revisión
-humana queda para después de demostrar utilidad.
+humana queda para después de demostrar utilidad. La revisión v1.3.1 corrige las
+puertas intervalares, el alcance de STOP, la abstención tipada y el diagnóstico
+por origen sin cambiar muestra, codebook ni paquetes A/B.
 
 ## Verificación de un vistazo
 
@@ -19,8 +21,9 @@ python Trabajo/minipiloto_actos_2026_07_25/scripts/auditoria_final.py    # 134 c
 
 ## El bloqueo actual
 
-La implementación está completa y bloqueada antes de adjudicación. Deben ejecutarse
-A y B en tareas nuevas sin contexto usando solo las entregas locales.
+La implementación corregida está completa y bloqueada antes de adjudicación.
+Claude debe verificar la adenda; después deben ejecutarse A y B en tareas nuevas
+sin contexto usando solo las entregas locales.
 El segundo anotador humano dejó de bloquear el diagnóstico rápido, pero seguirá
 siendo necesario antes de cualquier claim de fiabilidad humana.
 
