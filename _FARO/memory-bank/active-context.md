@@ -1,14 +1,15 @@
 # Contexto activo — OCMO
 
-**Estado: v1.2 sellada e histórica; v1.3 IA-first aprobada y planificada, aún no implementada.**
+**Estado: v1.2 sellada e histórica; v1.3 IA-first implementada, muestra sellada y no adjudicada.**
 Última actividad: 2026-07-26.
 
 ## En una pantalla
 
 La auditoría independiente detectó una contradicción acto/no-acto y una alineación
 de IDs incompleta. Felipe aprobó ampliar L0 a `evento_narrado` y ejecutar primero
-un piloto rápido con dos IAs ciegas y una tercera resolución. **No hay anotaciones
-ni outputs v1.3.** La revisión humana queda para después de demostrar utilidad.
+un piloto rápido con dos IAs ciegas y una tercera resolución. El paquete TDD y las
+entregas A/B están listos. **No hay adjudicaciones ni resultados v1.3.** La revisión
+humana queda para después de demostrar utilidad.
 
 ## Verificación de un vistazo
 
@@ -18,8 +19,8 @@ python Trabajo/minipiloto_actos_2026_07_25/scripts/auditoria_final.py    # 134 c
 
 ## El bloqueo actual
 
-La especificación v1.3 fue aprobada formalmente. Debe implementarse con TDD según
-`_FARO/plans/2026-07-26-ocmo-v1-3-piloto-rapido-implementation.md`.
+La implementación está completa y bloqueada antes de adjudicación. Deben ejecutarse
+A y B en tareas nuevas sin contexto usando solo las entregas locales.
 El segundo anotador humano dejó de bloquear el diagnóstico rápido, pero seguirá
 siendo necesario antes de cualquier claim de fiabilidad humana.
 
@@ -39,3 +40,4 @@ siendo necesario antes de cualquier claim de fiabilidad humana.
 - Diseño: `_FARO/designs/OCMO_V1_3_PILOTO_RAPIDO_DISENO_2026_07_26.md`.
 - Literatura: `Auditoria/literatura_eventos_ocmo_2026_07_26/`.
 - Auditoría independiente: `Auditoria/auditoria_independiente_gpt_2026_07_26/`.
+- Implementación: `Trabajo/piloto_eventos_v1_3_2026_07_26/`.

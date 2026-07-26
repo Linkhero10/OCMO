@@ -33,9 +33,9 @@ nodes:
     zone: Trabajo
     consumes: [arquitectura_ocmo, auditoria_independiente_gpt, auditoria_literatura_eventos, corpus_3742]
     produces: [referencia_provisional_multi_ia, puertas_v13]
-    status: aprobado_pendiente_implementacion
+    status: implementado_no_adjudicado
     preserves: [minipiloto_L0]
-    blocked_by: revision_formal_especificacion
+    blocked_by: adjudicaciones_ciegas_A_B
   log_objetos_L1:
     zone: Trabajo
     consumes: [puertas_P1_P6]

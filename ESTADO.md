@@ -4,14 +4,16 @@
 
 ---
 
-## 1. Estado global: v1.2 histórica; v1.3 aprobada, no implementada
+## 1. Estado global: v1.2 histórica; v1.3 implementada, no adjudicada
 
 El instrumento v1.2 permanece terminado, auditado y sellado por hash. Una auditoría
 independiente posterior detectó una contradicción acto/no-acto y una alineación de
 IDs no implementada de extremo a extremo. No debe ejecutarse sin revisión.
 
 Felipe aprobó v1.3: unidad `evento_narrado`, referencia IA-first y revisión humana
-posterior. **No se ha producido ninguna anotación v1.3 ni se ha implementado su código.**
+posterior. El contrato, la muestra nueva de 15 documentos, los paquetes A/B, la
+integración A-B-R, métricas, puertas y runner de baselines están implementados con
+pruebas sintéticas. **No se ha producido ninguna adjudicación ni resultado v1.3.**
 
 Verificable en cualquier momento:
 
@@ -41,16 +43,20 @@ prueba de integración.
 | Auditoría determinista | `Confirmado` — 134 comprobaciones, 0 fallos | `Trabajo/.../scripts/auditoria_final.py` |
 | Auditoría independiente GPT | `Confirmado` | `Auditoria/auditoria_independiente_gpt_2026_07_26/` |
 | Auditoría bibliográfica 2024-2025 | `Confirmado` | `Auditoria/literatura_eventos_ocmo_2026_07_26/` |
-| Diseño v1.3 IA-first | `Aprobado`, pendiente de implementación | `_FARO/designs/OCMO_V1_3_PILOTO_RAPIDO_DISENO_2026_07_26.md` |
+| Diseño v1.3 IA-first | `Aprobado e implementado` | `_FARO/designs/OCMO_V1_3_PILOTO_RAPIDO_DISENO_2026_07_26.md` |
+| Muestra v1.3, 15 documentos nuevos | `Sellada` | `Trabajo/piloto_eventos_v1_3_2026_07_26/SAMPLE_LOCK.json` |
+| Contratos, integración, métricas y baselines | `Implementado; no ejecutado sobre referencia real` | `Trabajo/piloto_eventos_v1_3_2026_07_26/` |
+| Entregas ciegas A/B | `Preparadas localmente; no versionadas` | `Trabajo/piloto_eventos_v1_3_2026_07_26/_local_no_versionar/ENTREGA_AI_*/` |
 
 ## 3. Qué falta para v1.3
 
 | Falta | Estado FARO | Depende de |
 |---|---|---|
-| Revisión formal del archivo de diseño | `Pendiente` | Felipe |
-| Implementación TDD v1.3 | `No iniciada` | Revisión del diseño |
-| Muestra nueva de 15 documentos | `No seleccionada` | Implementación de guardas |
-| Paquetes A/B/R y prompts ciegos | `No creados` | Muestra sellada |
+| Revisión formal del archivo de diseño | `Completa` | aprobación de Felipe, 2026-07-26 |
+| Implementación TDD v1.3 | `Completa` | pruebas sintéticas |
+| Muestra nueva de 15 documentos | `Sellada` | `SAMPLE_LOCK.json` |
+| Paquetes y prompts ciegos A/B | `Listos` | entrega a tareas externas |
+| Paquete R | `Bloqueado correctamente` | respuestas A/B y discrepancias reales |
 | Adjudicaciones IA A/B/R | `No ejecutadas` | Paquetes sellados |
 | Referencia provisional multi-IA | `No evaluable` | Adjudicaciones |
 | Baselines B0/B1/B2 | `No ejecutados` | Referencia sellada |
@@ -61,9 +67,10 @@ prueba de integración.
 
 ## 4. Bloqueo actual
 
-La especificación escrita debe ser revisada y después convertida en un plan TDD.
-No hay bloqueo humano para el diagnóstico rápido. La falta de dos anotadores humanos
-impide claims de fiabilidad humana, pero no la referencia provisional IA-first.
+El único bloqueo operativo es externo: ejecutar A y B en tareas nuevas sin contexto.
+La falta de anotadores humanos impide claims de fiabilidad humana, pero no la
+referencia provisional IA-first. Ningún baseline se puntúa antes del lock de esa
+referencia.
 
 ## 5. Límites declarados, que ningún resultado futuro elimina
 

@@ -6,7 +6,8 @@ desde prensa. Nace de una revisión adversarial que refutó las dos anteriores
 (HEBRA y FTD) y **cambia la unidad de análisis**: el átomo deja de ser el
 documento y pasa a ser el **acto contencioso**.
 
-**Estado: v1.2 SELLADA E HISTÓRICA; v1.3 APROBADA, NO IMPLEMENTADA.** No existe
+**Estado: v1.2 SELLADA E HISTÓRICA; v1.3 IMPLEMENTADA Y BLOQUEADA ANTES DE
+ADJUDICACIÓN.** La muestra nueva y los paquetes A/B están sellados. No existe
 ninguna anotación humana ni IA de v1.3. Antes de tocar nada, leer `ESTADO.md`.
 
 ## Apertura austera
@@ -38,7 +39,7 @@ de ella. Hoy solo está en juego **L0**, ampliada experimentalmente desde acto a
 | Zona | Qué contiene aquí |
 |---|---|
 | `Fuentes/` | Punteros al corpus y a la auditoría HEBRA/FTD. **Sin copias**: ver `Fuentes/README.md` |
-| `Trabajo/` | `minipiloto_actos_2026_07_25/` — el instrumento sellado, con su codebook, paquetes, scripts y pruebas |
+| `Trabajo/` | v1.2 histórica y `piloto_eventos_v1_3_2026_07_26/`, implementación TDD IA-first |
 | `Productos/` | El informe consolidado de tercera generación, versión de uso |
 | `Auditoria/` | El estudio completo que produjo OCMO: comité adversarial, descriptivos del corpus, informes y sus correcciones |
 | `_FARO/` | Memoria, decisiones, índices y propuestas de skills |
@@ -58,5 +59,6 @@ Rige todo el proyecto y evita volver a confundir teoría, arquitectura y evidenc
 
 ## Lo siguiente
 
-Revisar la especificación v1.3 y luego implementar el piloto IA-first con TDD.
-La validación humana se difiere hasta obtener señal de viabilidad. Ver `ESTADO.md`.
+Ejecutar A y B en tareas nuevas sin contexto usando únicamente las entregas
+locales autocontenidas. La validación humana se difiere hasta obtener señal de
+viabilidad. Ver `ESTADO.md`.
