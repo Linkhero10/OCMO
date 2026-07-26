@@ -102,6 +102,10 @@ artifacts:
     path: Trabajo/piloto_eventos_v1_3_2026_07_26/EXPERIMENT_LOCK.json
     status: current
     description: Muestra sellada; adjudicaciones, referencia y baselines aun no ejecutados.
+  prompts_lanzamiento_v13:
+    path: _FARO/handoffs/OCMO_V1_3_PROMPTS_LANZAMIENTO_2026_07_26.md
+    status: current
+    description: Prompts autocontenidos para Opus auditor, AI_A, AI_B, AI_R y B2 con rutas y fronteras de lectura.
   respuestas_humanas:
     path: Trabajo/minipiloto_actos_2026_07_25/_local_no_versionar/
     status: not_versioned

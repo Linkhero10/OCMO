@@ -41,3 +41,4 @@ siendo necesario antes de cualquier claim de fiabilidad humana.
 - Literatura: `Auditoria/literatura_eventos_ocmo_2026_07_26/`.
 - Auditoría independiente: `Auditoria/auditoria_independiente_gpt_2026_07_26/`.
 - Implementación: `Trabajo/piloto_eventos_v1_3_2026_07_26/`.
+- Prompts de lanzamiento y reparto: `_FARO/handoffs/OCMO_V1_3_PROMPTS_LANZAMIENTO_2026_07_26.md`.
