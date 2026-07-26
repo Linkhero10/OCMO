@@ -4,9 +4,9 @@ En orden. Cada una bloquea la siguiente.
 
 | # | Acción | Bloqueada por | Responsable |
 |---|---|---|---|
-| 1 | Revisar formalmente la especificación v1.3 escrita | aprobación del archivo por Felipe | Felipe |
-| 2 | Escribir plan de implementación TDD | (1) | GPT/Codex |
-| 3 | Implementar esquema, guardas y pruebas v1.3 en carpeta nueva | (2) | GPT/Codex |
+| 1 | Revisar formalmente la especificación v1.3 escrita | completado 2026-07-26 | Felipe |
+| 2 | Escribir plan de implementación TDD | completado 2026-07-26 | GPT/Codex |
+| 3 | Implementar esquema, guardas y pruebas v1.3 en carpeta nueva | plan aprobado | GPT/Codex |
 | 4 | Seleccionar y sellar 15 documentos nuevos | (3) | GPT/Codex |
 | 5 | Generar paquetes y prompts ciegos A/B/R | (4) | GPT/Codex |
 | 6 | Ejecutar AI_A y AI_B en tareas nuevas sin contexto | (5) | GPT y Claude externos |

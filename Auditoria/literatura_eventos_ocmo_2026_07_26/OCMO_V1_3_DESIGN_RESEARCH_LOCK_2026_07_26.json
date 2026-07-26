@@ -4,7 +4,7 @@
   "design": {
     "path": "_FARO/designs/OCMO_V1_3_PILOTO_RAPIDO_DISENO_2026_07_26.md",
     "sha256": "b71ef8e102c270aa36518f5bb85ae46da9d012c25ff785c657b6770680eb05a6",
-    "status": "approved_pending_formal_file_review"
+    "status": "approved_for_implementation"
   },
   "literature_audit": {
     "path": "Auditoria/literatura_eventos_ocmo_2026_07_26/AUDITORIA_LITERATURA_EVENTOS_OCMO_2026_07_26.md",

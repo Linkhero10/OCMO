@@ -84,12 +84,16 @@ artifacts:
     description: Fuentes primarias 2024-2025, claims permitidos, limitaciones y traduccion experimental.
   diseno_v13_ia_first:
     path: _FARO/designs/OCMO_V1_3_PILOTO_RAPIDO_DISENO_2026_07_26.md
-    status: approved_pending_implementation
+    status: approved_for_implementation
     description: Especificacion falsable de evento narrado, adjudicacion A-B-R y baselines.
   lock_diseno_investigacion_v13:
     path: Auditoria/literatura_eventos_ocmo_2026_07_26/OCMO_V1_3_DESIGN_RESEARCH_LOCK_2026_07_26.json
     status: current
     description: Hashes de la especificacion, auditoria bibliografica y auditoria independiente.
+  plan_implementacion_v13:
+    path: _FARO/plans/2026-07-26-ocmo-v1-3-piloto-rapido-implementation.md
+    status: current
+    description: Plan TDD en nueve tareas para contratos, paquetes A-B-R, metricas, baselines y sellado.
   respuestas_humanas:
     path: Trabajo/minipiloto_actos_2026_07_25/_local_no_versionar/
     status: not_versioned
