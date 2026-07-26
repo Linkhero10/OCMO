@@ -110,6 +110,17 @@ artifacts:
     path: Auditoria/OCMO_V1_3_1_CORRECCIONES_PREADJUDICACION_2026_07_26.md
     status: current
     description: Matriz hallazgo-correccion-prueba y evidencia de no contaminacion.
+  prototipo_visual_ocmo:
+    path: Productos/prototipo_visual_ocmo/index.html
+    status: current_demonstrative_non_empirical
+    description: Simulador offline de entrada, L0-L4, resultado esperado, comparacion de modelos y estado real. Usa solo datos ficticios.
+    verified_by:
+      - Productos/prototipo_visual_ocmo/tests/test_prototype.py
+      - Auditoria/OCMO_VISUAL_EXPLAINER_AUDIT_2026_07_26.md
+  auditoria_prototipo_visual:
+    path: Auditoria/OCMO_VISUAL_EXPLAINER_AUDIT_2026_07_26.md
+    status: current
+    description: Guardas conceptuales, prueba estatica y verificacion Playwright en escritorio y movil.
   lock_experimento_v131:
     path: Trabajo/piloto_eventos_v1_3_2026_07_26/EXPERIMENT_LOCK_V1_3_1.json
     status: current

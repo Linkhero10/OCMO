@@ -21,7 +21,11 @@ en juego **L0**.
 
 1. [`START_HERE.md`](START_HERE.md) — que es y como navegarlo.
 2. [`ESTADO.md`](ESTADO.md) — **que esta completo, que falta y que bloquea**.
-3. `_FARO/memory-bank/decisions.jsonl` — 11 decisiones con su justificacion.
+3. `_FARO/memory-bank/decisions.jsonl` — registro acumulativo de decisiones y justificaciones.
+
+Para entender visualmente qué se espera construir, abrir
+`Productos/prototipo_visual_ocmo/index.html`. Es una simulación con datos
+ficticios y separa explícitamente visión, implementación y evidencia.
 
 ## Estado de un vistazo
 

@@ -45,3 +45,6 @@ siendo necesario antes de cualquier claim de fiabilidad humana.
 - Auditoría independiente: `Auditoria/auditoria_independiente_gpt_2026_07_26/`.
 - Implementación: `Trabajo/piloto_eventos_v1_3_2026_07_26/`.
 - Prompts de lanzamiento y reparto: `_FARO/handoffs/OCMO_V1_3_PROMPTS_LANZAMIENTO_2026_07_26.md`.
+- Explicador visual: `Productos/prototipo_visual_ocmo/index.html`. Es una
+  simulación offline con datos ficticios; aclara qué haría L0-L4 y qué existe
+  realmente, sin ejecutar el corpus.
