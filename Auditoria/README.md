@@ -10,6 +10,7 @@ errores y correcciones visible.
 | `tercera_generacion_2026_07_24/INFORME_TERCERA_GENERACION_2026_07_24.md` | Versión **histórica**, con sus errores originales | Histórico auditado |
 | `tercera_generacion_2026_07_24/ADENDA_CORRECCIONES_2026_07_25.md` | Qué se retiró, por qué, y respuesta a la auditoría externa | `Confirmado` |
 | `tercera_generacion_2026_07_24/scripts/` | Generadores de los descriptivos y del consolidado | Reproducible |
+| `OCMO_V1_3_1_INTEGRATION_PATCH_2026_07_26.md` | Correccion post-adjudicacion del validador de correferencias y de opciones ausentes, sin alterar respuestas A/B | `Confirmado` |
 
 ## Por qué se conservan la versión histórica y la adenda
 

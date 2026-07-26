@@ -1,6 +1,6 @@
 import pandas as pd
 
-from src.contracts import validate_document, validate_row
+from src.contracts import validate_correferences, validate_document, validate_row
 
 
 def valid_row():
@@ -68,5 +68,18 @@ def test_coreference_must_be_symmetric():
     first["correferencia_con"] = ["A-D1-M02"]
     second = valid_row()
     second.update(mencion_id="A-D1-M02", span_inicio=0, span_fin=15)
-    errors = validate_document(pd.DataFrame([first, second]), "Vecinos marchan")
+    errors = validate_correferences([first, second])
     assert "correferencia_asimetrica:A-D1-M01:A-D1-M02" in errors
+
+
+def test_cross_document_coreference_is_valid_at_package_level():
+    first = valid_row()
+    first["correferencia_con"] = ["A-D2-M01"]
+    second = valid_row()
+    second.update(
+        uid_documento="A-D2",
+        mencion_id="A-D2-M01",
+        correferencia_con=["A-D1-M01"],
+    )
+
+    assert validate_correferences([first, second]) == []

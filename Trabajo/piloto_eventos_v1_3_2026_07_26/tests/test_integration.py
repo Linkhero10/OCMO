@@ -73,3 +73,19 @@ def test_resolver_selects_anonymized_option():
     )
     assert reference[0]["tipo_mencion"] == selected["tipo_mencion"]
     assert reference[0]["reference_status"] == "resolved_by_ai_r"
+
+
+def test_resolver_can_reject_an_unmatched_mention_by_selecting_absence():
+    b = [row("A-D1-BONLY-M001")]
+    sheet = build_resolver_sheet([], b, {"A-D1": "Marchan"})
+    assert sheet[0]["opcion_2"] is None
+
+    reference = integrate_reference(
+        [],
+        b,
+        [{"case_id": "A-D1-BONLY-M001", "decision": "opcion_2",
+          "justificacion": "no corresponde a una mencion independiente",
+          "confianza": "alta"}],
+    )
+
+    assert reference == []

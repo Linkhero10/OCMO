@@ -1,0 +1,22 @@
+{
+  "artifact_type": "ocmo_v1_3_1_post_adjudication_integration_patch_lock",
+  "report_path": "Auditoria/OCMO_V1_3_1_INTEGRATION_PATCH_2026_07_26.md",
+  "report_sha256": "8b5f2b0141b3ced05965af531866b5553ed1f4891f566f6dbcac8459f4183e6b",
+  "input_response_sha256": {
+    "AI_A": "501f2ade1991cd3824695f348dfcd2cc82b712e1a5f9a51090402bf5361f87d2",
+    "AI_B": "140058a1c23db3757d43efa76c516bcf51c52340ea45ffc14e608114e45003c9"
+  },
+  "resolver_sheet_sha256": "74d8369b2f6f7c7cf9de9477daaaec443944ec63a30cf74598b95d3f99a6f088",
+  "changed_code_sha256": {
+    "Trabajo/piloto_eventos_v1_3_2026_07_26/src/contracts.py": "517d92dc9b897ce88cff3e08dbe90c5dddd2312b25b30d1b3e3a500970485c4d",
+    "Trabajo/piloto_eventos_v1_3_2026_07_26/src/integration.py": "0e888500f503374abbe7119120cf2aea89e742d9634a9aac7393b2d198edcf39",
+    "Trabajo/piloto_eventos_v1_3_2026_07_26/scripts/integrate_reference.py": "37fc1a3a0074fb5c3e6607045dd3602c5e3598e0ecb28bdb2b43f9017b36c408"
+  },
+  "sample_modified": false,
+  "adjudications_modified": false,
+  "codebook_modified": false,
+  "metrics_modified": false,
+  "baselines_executed": false,
+  "reference_locked": false,
+  "recorded_at": "2026-07-26"
+}

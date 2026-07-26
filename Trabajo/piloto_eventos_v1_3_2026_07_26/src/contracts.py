@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import date
 
 import pandas as pd
@@ -89,11 +89,6 @@ def validate_document(rows: pd.DataFrame, text: str) -> list[str]:
     if len(empty_rows) > 1:
         errors.append("sin_evento_duplicado")
 
-    id_set = set(ids)
-    links = {
-        str(row["mencion_id"]): set(row.get("correferencia_con", []) or [])
-        for _, row in rows.iterrows()
-    }
     for _, row in rows.iterrows():
         mid = str(row["mencion_id"])
         if row["tipo_mencion"] != "SIN_EVENTO":
@@ -104,10 +99,21 @@ def validate_document(rows: pd.DataFrame, text: str) -> list[str]:
             else:
                 if not (0 <= start < end <= len(text)) or text[start:end] != row["span_textual"]:
                     errors.append(f"offsets_no_reproducen_span:{mid}")
-        for other in links[mid]:
-            if other not in id_set:
+    return errors
+
+
+def validate_correferences(rows: Sequence[Mapping[str, object]]) -> list[str]:
+    """Validate links against the full adjudication package namespace."""
+    errors: list[str] = []
+    links = {
+        str(row["mencion_id"]): set(row.get("correferencia_con", []) or [])
+        for row in rows
+    }
+    for mid, related in links.items():
+        for other in related:
+            if other not in links:
                 errors.append(f"correferencia_inexistente:{mid}:{other}")
-            elif mid not in links.get(other, set()):
+            elif mid not in links[other]:
                 errors.append(f"correferencia_asimetrica:{mid}:{other}")
             if other == mid:
                 errors.append(f"autocorreferencia:{mid}")

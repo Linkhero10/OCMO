@@ -13,7 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.alignment import build_mention_map, translate_rows  # noqa: E402
-from src.contracts import validate_document, validate_row  # noqa: E402
+from src.contracts import (  # noqa: E402
+    validate_correferences,
+    validate_document,
+    validate_row,
+)
 from src.integration import build_resolver_sheet, integrate_reference  # noqa: E402
 
 
@@ -46,6 +50,12 @@ def validate_response(rows: list[dict[str, object]], packet: pd.DataFrame) -> No
         row_errors.extend(validate_row(row))
     if row_errors:
         raise ValueError("filas_invalidas:" + ",".join(sorted(set(row_errors))))
+    coreference_errors = validate_correferences(rows)
+    if coreference_errors:
+        raise ValueError(
+            "correferencias_invalidas:"
+            + ",".join(sorted(set(coreference_errors)))
+        )
     for uid, frame in pd.DataFrame(rows).groupby("uid_documento"):
         errors = validate_document(frame, texts[str(uid)])
         if errors:

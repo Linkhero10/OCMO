@@ -93,6 +93,8 @@ def integrate_reference(
                 raise ValueError(f"tercera_respuesta_faltante:{mention_id}")
         else:
             raise ValueError(f"decision_resolver_invalida:{mention_id}:{decision}")
+        if chosen is None:
+            continue
         row = dict(chosen)
         row["reference_status"] = "resolved_by_ai_r"
         row["resolver_justificacion"] = resolution.get("justificacion", "")
