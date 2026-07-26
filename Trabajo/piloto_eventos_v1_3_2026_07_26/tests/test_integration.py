@@ -2,7 +2,12 @@ import pytest
 import py_compile
 from pathlib import Path
 
-from src.integration import build_resolver_sheet, integrate_reference
+from src.integration import (
+    build_counterbalanced_resolver_sheet,
+    build_resolver_sheet,
+    integrate_reference,
+    restore_resolver_order,
+)
 
 
 def test_integration_script_compiles():
@@ -89,3 +94,31 @@ def test_resolver_can_reject_an_unmatched_mention_by_selecting_absence():
     )
 
     assert reference == []
+
+
+def test_counterbalanced_sheet_balances_each_case_stratum_and_roundtrips():
+    cases = []
+    for index in range(8):
+        cases.append({
+            "case_id": f"both-{index}", "opcion_1": {"source": "B"},
+            "opcion_2": {"source": "A"},
+        })
+        cases.append({
+            "case_id": f"b-only-{index}", "opcion_1": {"source": "B"},
+            "opcion_2": None,
+        })
+
+    displayed, option_map = build_counterbalanced_resolver_sheet(cases, seed=7)
+
+    for prefix in ("both", "b-only"):
+        group = [c for c in displayed if c["case_id"].startswith(prefix)]
+        assert sum(c["opcion_1"] is None for c in group) in (0, 4)
+        assert sum(option_map[c["case_id"]]["opcion_1"] == "opcion_2"
+                   for c in group) == 4
+    decisions = [
+        {"case_id": case["case_id"], "decision": "opcion_1"}
+        for case in displayed
+    ]
+    restored = restore_resolver_order(decisions, option_map)
+    for item in restored:
+        assert item["decision"] == option_map[item["case_id"]]["opcion_1"]

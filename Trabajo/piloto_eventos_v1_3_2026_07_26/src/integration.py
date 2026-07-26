@@ -1,9 +1,75 @@
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Mapping, Sequence
 
 
 IGNORED_FOR_AGREEMENT = {"confianza", "nota"}
+
+
+def _resolver_stratum(case: Mapping[str, object]) -> str:
+    if case.get("opcion_1") is None:
+        return "option_1_absent"
+    if case.get("opcion_2") is None:
+        return "option_2_absent"
+    return "both_present"
+
+
+def build_counterbalanced_resolver_sheet(
+    cases: Sequence[Mapping[str, object]], seed: int
+) -> tuple[list[dict[str, object]], dict[str, dict[str, str]]]:
+    """Counterbalance option order within presence strata, deterministically."""
+    grouped: dict[str, list[Mapping[str, object]]] = {}
+    for case in cases:
+        grouped.setdefault(_resolver_stratum(case), []).append(case)
+
+    displayed_by_id: dict[str, dict[str, object]] = {}
+    option_map: dict[str, dict[str, str]] = {}
+    for stratum, group in grouped.items():
+        ordered = sorted(
+            group,
+            key=lambda case: hashlib.sha256(
+                f"{seed}:{stratum}:{case['case_id']}".encode("utf-8")
+            ).hexdigest(),
+        )
+        for index, source in enumerate(ordered):
+            case_id = str(source["case_id"])
+            displayed = dict(source)
+            swap = index % 2 == 1
+            if swap:
+                displayed["opcion_1"], displayed["opcion_2"] = (
+                    source.get("opcion_2"), source.get("opcion_1")
+                )
+                option_map[case_id] = {
+                    "opcion_1": "opcion_2", "opcion_2": "opcion_1"
+                }
+            else:
+                option_map[case_id] = {
+                    "opcion_1": "opcion_1", "opcion_2": "opcion_2"
+                }
+            displayed_by_id[case_id] = displayed
+    return (
+        [displayed_by_id[str(case["case_id"])] for case in cases],
+        option_map,
+    )
+
+
+def restore_resolver_order(
+    resolutions: Sequence[Mapping[str, object]],
+    option_map: Mapping[str, Mapping[str, str]],
+) -> list[dict[str, object]]:
+    """Translate displayed option decisions back to the canonical option order."""
+    restored = []
+    for source in resolutions:
+        item = dict(source)
+        decision = str(item.get("decision", ""))
+        if decision in {"opcion_1", "opcion_2"}:
+            case_id = str(item["case_id"])
+            if case_id not in option_map:
+                raise ValueError(f"resolver_map_falta:{case_id}")
+            item["decision"] = option_map[case_id][decision]
+        restored.append(item)
+    return restored
 
 
 def _index(rows: Sequence[Mapping[str, object]]) -> dict[str, dict[str, object]]:

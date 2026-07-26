@@ -18,7 +18,11 @@ from src.contracts import (  # noqa: E402
     validate_document,
     validate_row,
 )
-from src.integration import build_resolver_sheet, integrate_reference  # noqa: E402
+from src.integration import (  # noqa: E402
+    build_counterbalanced_resolver_sheet,
+    build_resolver_sheet,
+    integrate_reference,
+)
 
 
 LOCAL = ROOT / "_local_no_versionar"
@@ -96,6 +100,32 @@ def prepare() -> None:
     print(f"RESOLVER SHEET READY: {len(sheet)} disagreement cases")
 
 
+def prepare_v2() -> None:
+    source_path = LOCAL / "DISCREPANCIAS_AI_R.json"
+    rejected_path = LOCAL / "RESPUESTA_AI_R.json"
+    source = json.loads(source_path.read_text(encoding="utf-8"))
+    config = json.loads(
+        (ROOT / "config" / "experiment_v1_3_1.json").read_text(encoding="utf-8")
+    )
+    cases, option_map = build_counterbalanced_resolver_sheet(
+        source["cases"], int(config["seed"])
+    )
+    payload = {
+        "artifact_type": "blind_disagreement_sheet_counterbalanced_v2",
+        "source_sheet_sha256": sha(source_path),
+        "rejected_resolver_sha256": sha(rejected_path),
+        "counterbalance_seed": int(config["seed"]),
+        "cases": cases,
+    }
+    (LOCAL / "DISCREPANCIAS_AI_R2.json").write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    (LOCAL / "AI_R2_OPTION_MAP.json").write_text(
+        json.dumps(option_map, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    print(f"COUNTERBALANCED RESOLVER SHEET READY: {len(cases)} cases")
+
+
 def finalize() -> None:
     rows_a = json.loads((LOCAL / "ALIGNED_A.json").read_text(encoding="utf-8"))
     rows_b = json.loads((LOCAL / "ALIGNED_B.json").read_text(encoding="utf-8"))
@@ -127,10 +157,14 @@ def finalize() -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["prepare-resolver", "finalize"])
+    parser.add_argument(
+        "mode", choices=["prepare-resolver", "prepare-resolver-v2", "finalize"]
+    )
     args = parser.parse_args()
     if args.mode == "prepare-resolver":
         prepare()
+    elif args.mode == "prepare-resolver-v2":
+        prepare_v2()
     else:
         finalize()
     return 0

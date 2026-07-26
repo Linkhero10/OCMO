@@ -1,0 +1,20 @@
+{
+  "artifact_type": "ocmo_ai_r1_rejection_and_r2_preparation_lock",
+  "report_path": "Auditoria/OCMO_AI_R1_GEMINI_FLASH_REJECTION_2026_07_26.md",
+  "report_sha256": "9d3e0c0aa3b80d384da9df259da0eaf8e1f87b7ad8c78b5fbaddcf862b397f94",
+  "rejected_resolver_sha256": "3fe27e30d694ef7c6971b363a650c1dea0281c11c8f18e72e51c8ee5b8dd9a8c",
+  "counterbalanced_sheet_sha256": "ed136953b06ab1091ad49737b3631c7550a5966b315c8c779badc5803203a8b4",
+  "changed_code_sha256": {
+    "Trabajo/piloto_eventos_v1_3_2026_07_26/src/integration.py": "2d67a94239030ffc94cb37cd8141f5f3dce74c68f87b530f43b62101aa0231c2",
+    "Trabajo/piloto_eventos_v1_3_2026_07_26/scripts/integrate_reference.py": "e2ef98f028810c9d20819d47a5a908831d3335dc54adbe93bedc5a5b64dfbb60",
+    "Trabajo/piloto_eventos_v1_3_2026_07_26/scripts/prepare_deliveries.py": "8789c2b89d579797db507a93ea9a0d303728b310ee9a22288c118e2ce6b181de",
+    "Trabajo/piloto_eventos_v1_3_2026_07_26/prompts/PROMPT_AI_R2.md": "138035b8503c706a1af4c2ef602b4f66c281510ae764c1e1d5c7eb6fee28e3ac"
+  },
+  "sample_modified": false,
+  "adjudications_a_b_modified": false,
+  "rejected_response_modified": false,
+  "reference_locked": false,
+  "baselines_executed": false,
+  "r2_executed": false,
+  "recorded_at": "2026-07-26"
+}

@@ -48,15 +48,31 @@ def prepare_resolver(root: Path = ROOT) -> Path:
     return destination
 
 
+def prepare_resolver_v2(root: Path = ROOT) -> Path:
+    local = root / "_local_no_versionar"
+    sheet = local / "DISCREPANCIAS_AI_R2.json"
+    if not sheet.exists():
+        raise FileNotFoundError(sheet.name)
+    destination = local / "ENTREGA_AI_R2"
+    _reset(destination)
+    _copy(sheet, destination)
+    _copy(root / "prompts" / "PROMPT_AI_R2.md", destination)
+    _copy(root / "CODEBOOK_EVENTOS_V1_3.md", destination)
+    _copy(root / "schemas" / "resolution.schema.json", destination)
+    return destination
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["ab", "resolver"])
+    parser.add_argument("mode", choices=["ab", "resolver", "resolver2"])
     args = parser.parse_args()
     if args.mode == "ab":
         for name, path in prepare_ab().items():
             print(f"{name}: {path}")
-    else:
+    elif args.mode == "resolver":
         print(f"AI_R: {prepare_resolver()}")
+    else:
+        print(f"AI_R2: {prepare_resolver_v2()}")
     return 0
 
 
