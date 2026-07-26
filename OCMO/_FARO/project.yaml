@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
   "name": "OCMO",
-  "root": "D:\\Analisis conflictos\\01_proyecto_universidad\\09_metodologia\\faro_model_research\\competition\\comparativa\\revision GPT\\hebra-fable5\\OCMO",
+  "root": "D:\\Analisis conflictos\\01_proyecto_universidad\\09_metodologia\\faro_model_research\\competition\\hebra-ocmo\\OCMO",
   "project_type": "research_instrument",
   "parent_project": "universidad_conflictos",
   "parent_root": "D:\\Analisis conflictos\\01_proyecto_universidad",
@@ -21,5 +21,8 @@
   "local_skill_proposals": "OCMO/_FARO/propuestas/skills",
   "migrated_physically": true,
   "migrated_at": "2026-07-25",
-  "notes": "Arquitectura de tercera generacion centrada en actos. Instrumento del mini-piloto sellado, NO ejecutado."
+  "notes": "Arquitectura de tercera generacion centrada en actos. Instrumento del mini-piloto sellado, NO ejecutado.",
+  "previous_root": "D:\\Analisis conflictos\\01_proyecto_universidad\\09_metodologia\\faro_model_research\\competition\\comparativa\\revision GPT\\hebra-fable5\\OCMO",
+  "moved_at": "2026-07-25",
+  "move_reason": "Consolidacion de dos clones del mismo repositorio. El clon profundo en \"comparativa/revision GPT/\" se elimino; este queda como unico, al mismo nivel que competition/FTD/."
 }

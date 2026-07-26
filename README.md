@@ -11,6 +11,21 @@ qué en cada línea.
 
 ---
 
+## Dónde está esto
+
+```
+09_metodologia/faro_model_research/competition/
+├── FTD/          otro sistema, repositorio propio sin remoto
+└── hebra-ocmo/   ← este repositorio (github.com/Linkhero10/hebra-fable5)
+    ├── HEBRA/
+    └── OCMO/
+```
+
+**Un solo clon.** Hasta el 2026-07-25 existían dos del mismo repositorio —uno en
+`competition/fable5/` y otro en `competition/comparativa/revision GPT/hebra-fable5/`—
+y eso hizo que un commit quedara invisible en la copia que se estaba mirando. Se
+consolidaron en este. Si aparece otro clon, bórralo o sincronízalo: no trabajes en dos.
+
 ## Los dos proyectos
 
 | | [`HEBRA/`](HEBRA/START_HERE.md) | [`OCMO/`](OCMO/START_HERE.md) |
