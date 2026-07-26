@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OCMO v1.3 annotation response",
+  "type": "object",
+  "required": ["adjudicator_id", "items"],
+  "properties": {
+    "adjudicator_id": {"type": "string"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["uid_documento", "mencion_id", "tipo_mencion", "span_inicio",
+                     "span_fin", "span_textual", "clase_de_acto", "correferencia_con",
+                     "evidencia_textual", "confianza"],
+        "properties": {
+          "tipo_mencion": {
+            "enum": ["acto_contencioso", "evento_del_mundo", "estado_o_consecuencia",
+                     "discurso_contexto", "INDECIDIBLE", "SIN_EVENTO"]
+          },
+          "correferencia_con": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

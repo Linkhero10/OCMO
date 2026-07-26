@@ -1,0 +1,11 @@
+{
+  "experiment_id": "ocmo_v1_3_rapid_pilot_2026_07_26",
+  "seed": 20260726,
+  "sample_size": 15,
+  "documents_per_case": 5,
+  "bootstrap_replicates": 2000,
+  "minimum_comparable_units": 10,
+  "reference_type": "provisional_multi_ai_reference",
+  "human_review_optional": true,
+  "max_revisions": 1
+}
