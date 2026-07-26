@@ -1,0 +1,25 @@
+{
+  "artifact_type": "ocmo_v1_3_sample_lock",
+  "seed": 20260726,
+  "corpus_path": "D:\\Analisis conflictos\\01_proyecto_universidad\\01_bases_de_datos\\03_refiltro_api_qwen_y_base_actual\\06_base_actual_fusionada_3742_incluidas.csv",
+  "corpus_sha256": "1caf340dfd44622df0998d7e94090a84c534587d1440d7002325f8e519e7ca2f",
+  "sample_size": 15,
+  "excluded_v1_2_ids": 30,
+  "excluded_v1_2_text_hashes": 35,
+  "rankings_observed_before_lock": false,
+  "adjudications_executed": false,
+  "artifacts": [
+    {
+      "path": "MUESTRA_V1_3_SIN_IDENTIFICADORES.csv",
+      "sha256": "6b8e5ff03996a908c6ef6c4a3dff12d37b34897582185bc3b278f76c342b5012"
+    },
+    {
+      "path": "paquetes/PAQUETE_AI_A_SIN_TEXTO.csv",
+      "sha256": "d09f873cc0cad979cd24e7620609ddd4c1aec66d23445b38d595c1b5cf2362d8"
+    },
+    {
+      "path": "paquetes/PAQUETE_AI_B_SIN_TEXTO.csv",
+      "sha256": "ec8b5d6f40954368267be11589e3d5bc296814875582226ebe5d7c3bc3ae3584"
+    }
+  ]
+}
