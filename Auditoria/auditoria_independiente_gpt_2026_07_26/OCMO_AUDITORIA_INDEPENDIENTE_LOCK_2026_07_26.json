@@ -1,0 +1,14 @@
+{
+  "artifact_type": "independent_ai_methodological_audit_lock",
+  "auditor": "GPT-Codex",
+  "audit_date": "2026-07-26",
+  "source_repository_commit": "1729e84",
+  "source_state": "designed_and_sealed_not_executed",
+  "report_path": "Auditoria/auditoria_independiente_gpt_2026_07_26/OCMO_AUDITORIA_INDEPENDIENTE_2026_07_26.md",
+  "report_sha256": "da4aad7dd5beacc3efb09991489c4e99f671d40681503fdd4a166e277f0f84c6",
+  "human_annotations_reviewed": false,
+  "model_experiments_executed": false,
+  "ocmo_empirically_validated": false,
+  "comparative_superiority_claimed": false,
+  "recommended_status": "revise_before_execution"
+}
