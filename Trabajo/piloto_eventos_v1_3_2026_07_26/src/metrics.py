@@ -18,6 +18,13 @@ GATES = {
 
 
 def classify_gate(metric: str, value: float, n: int, minimum_n: int = 10) -> str:
+    """OBSOLETA para decidir puertas. Usar `classify_gate_interval`.
+
+    Clasifica por estimacion puntual, que es justo lo que la correccion 2 de la
+    adenda v1.3.1 prohibe: con n = 15 un punto puede caer sobre el corte mientras
+    el intervalo cruza la frontera. Se conserva porque el punto sigue siendo
+    **descriptivo** y las pruebas lo cubren, pero no debe cablearse al scoring.
+    """
     if n < minimum_n or math.isnan(value):
         return "NOT_EVALUABLE"
     go, stop = GATES[metric]
@@ -163,13 +170,34 @@ def bootstrap_mean_ci(
                  (values.mean(), np.quantile(samples, 0.025), np.quantile(samples, 0.975)))
 
 
-def global_decision(gates: Mapping[str, str], baseline_beats_b0: bool) -> str:
+def global_decision(
+    gates: Mapping[str, str],
+    baseline_beats_b0: bool | str | None,
+) -> str:
+    """Decision global del piloto.
+
+    `baseline_beats_b0` es **trivalente**, no booleano:
+
+      * `True`  - se demostro que algun baseline automatico supera a los triviales.
+      * `False` - se demostro que ninguno lo supera. El diseno manda `STOP`.
+      * `"NOT_EVALUABLE"` o `None` - no se pudo determinar: baselines no ejecutados,
+        abstenidos por encima de lo tolerable o metrica indefinida.
+
+    El tercer caso existe porque tratarlo como `False` convertia una **ausencia de
+    medicion** en un veredicto terminal, y bajo la correccion 3 de la adenda v1.3.1
+    un segundo `STOP` archiva la operacionalizacion. Una puerta no evaluable nunca
+    sentencia: no puede dar `STOP` ni contribuir a `GO`, de modo que cae en
+    `REVISE_ONCE`, que es lo que el diseno prescribe para lo no evaluable.
+    """
+    baseline_evaluable = baseline_beats_b0 is True or baseline_beats_b0 is False
     if gates.get("detection_f1") == "STOP" or gates.get("type_alpha") == "STOP":
         return "STOP"
     if gates.get("coref_conll") == "STOP":
         return "STOP"
-    if not baseline_beats_b0:
+    if baseline_evaluable and not baseline_beats_b0:
         return "STOP"
+    if not baseline_evaluable:
+        return "REVISE_ONCE"
     if gates.get("detection_f1") == "GO" and gates.get("type_alpha") == "GO" and (
         gates.get("coref_conll") in {"GO", "INTERMEDIATE"}
     ) and (

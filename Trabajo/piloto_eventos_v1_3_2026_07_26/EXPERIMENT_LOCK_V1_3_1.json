@@ -3,7 +3,7 @@
   "parent_lock_path": "EXPERIMENT_LOCK.json",
   "parent_lock_sha256": "300fc16b55e941cf62665a6a7bf72597ac5f1509eb66fee7a2c2347d96cad420",
   "manifest_path": "MANIFEST_V1_3_1.json",
-  "manifest_sha256": "123d2085ea7fb3b9e0407420df2fbc16d15deb166b426e3654ff5aa29ddd3390",
+  "manifest_sha256": "ba3f3f5f7bc2bd129da176b152c2c1a87717df70484b6ec09f2c01095e749742",
   "addendum_path": "_FARO/designs/OCMO_V1_3_1_ADDENDUM_PRE_ADJUDICACION_2026_07_26.md",
   "addendum_sha256": "e55f1a4aced30b9e946814a677420c58dfa6c26730b674c03493d3bb5be427fc",
   "sample_lock_path": "SAMPLE_LOCK.json",

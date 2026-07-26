@@ -116,8 +116,8 @@
     },
     {
       "path": "scripts/freeze_revision_v1_3_1.py",
-      "bytes": 2500,
-      "sha256": "f8554ab64be200075dd6314b9fd57d347055eedc1ced7d1ec4dac5cf99506b3c"
+      "bytes": 3026,
+      "sha256": "54f56a9b8b06efdf87bf0422544e7486bdaca17889bfe6b49404ab5bf38d89c5"
     },
     {
       "path": "scripts/integrate_reference.py",
@@ -161,8 +161,8 @@
     },
     {
       "path": "src/metrics.py",
-      "bytes": 6399,
-      "sha256": "b2fe489870ef5f2ccf3364d67053c4668d961f3d5196d1127fa569764c305a76"
+      "bytes": 7801,
+      "sha256": "73820a4e4fc1d437e1ed3b2adb69e0490fa9d2d07dd85472c2e404bd4e5cc5fb"
     },
     {
       "path": "src/packets.py",
@@ -221,8 +221,8 @@
     },
     {
       "path": "tests/test_metrics_gates.py",
-      "bytes": 2968,
-      "sha256": "9933e307a32bff96fced1ea1c6c1ffbcf1e97788f80188c9db699c113b022a50"
+      "bytes": 4422,
+      "sha256": "3e8e4f6acba48686a7d30a008b158155b00ac0c206085e92c122ce6796a673d4"
     },
     {
       "path": "tests/test_prompts.py",

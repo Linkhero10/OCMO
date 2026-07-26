@@ -67,6 +67,37 @@ def test_bootstrap_is_deterministic_by_document():
         bootstrap_mean_ci(values, seed=20260726, replicates=200)
 
 
+def test_unevaluable_baseline_does_not_sentence():
+    """Un baseline que no se pudo medir no puede producir STOP.
+
+    Regresion: `baseline_beats_b0` era booleano, asi que «no evaluable» entraba
+    como False y devolvia STOP. Bajo la correccion 3 de la adenda v1.3.1 un
+    segundo STOP archiva la operacionalizacion, de modo que una ausencia de
+    medicion podia alimentar una decision de archivo.
+    """
+    gates = {"detection_f1": "GO", "type_alpha": "GO",
+             "class_alpha": "GO", "date_accuracy": "GO",
+             "coref_conll": "GO"}
+    assert global_decision(gates, baseline_beats_b0="NOT_EVALUABLE") == "REVISE_ONCE"
+    assert global_decision(gates, baseline_beats_b0=None) == "REVISE_ONCE"
+
+
+def test_unevaluable_baseline_still_yields_to_a_real_stop():
+    """No evaluable no blanquea: un STOP demostrado en una puerta manda igual."""
+    gates = {"detection_f1": "STOP", "type_alpha": "GO",
+             "class_alpha": "GO", "date_accuracy": "GO",
+             "coref_conll": "GO"}
+    assert global_decision(gates, baseline_beats_b0="NOT_EVALUABLE") == "STOP"
+
+
+def test_demonstrated_baseline_failure_still_stops():
+    """False sigue significando lo que el diseno dice: ninguno supera a los triviales."""
+    gates = {"detection_f1": "GO", "type_alpha": "GO",
+             "class_alpha": "GO", "date_accuracy": "GO",
+             "coref_conll": "GO"}
+    assert global_decision(gates, baseline_beats_b0=False) == "STOP"
+
+
 def test_global_stop_is_non_compensatory():
     gates = {"detection_f1": "STOP", "type_alpha": "GO",
              "class_alpha": "GO", "date_accuracy": "GO",
