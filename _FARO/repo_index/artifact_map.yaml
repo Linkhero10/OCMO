@@ -74,6 +74,22 @@ artifacts:
     path: Trabajo/minipiloto_actos_2026_07_25/scripts/auditoria_final.py
     status: current
     description: 134 comprobaciones. Devuelve 0 solo si todas pasan.
+  auditoria_independiente_gpt:
+    path: Auditoria/auditoria_independiente_gpt_2026_07_26/OCMO_AUDITORIA_INDEPENDIENTE_2026_07_26.md
+    status: current
+    description: Auditoria independiente que detecta contradiccion acto/no-acto y falta de alineacion end-to-end.
+  auditoria_literatura_eventos:
+    path: Auditoria/literatura_eventos_ocmo_2026_07_26/AUDITORIA_LITERATURA_EVENTOS_OCMO_2026_07_26.md
+    status: current
+    description: Fuentes primarias 2024-2025, claims permitidos, limitaciones y traduccion experimental.
+  diseno_v13_ia_first:
+    path: _FARO/designs/OCMO_V1_3_PILOTO_RAPIDO_DISENO_2026_07_26.md
+    status: approved_pending_implementation
+    description: Especificacion falsable de evento narrado, adjudicacion A-B-R y baselines.
+  lock_diseno_investigacion_v13:
+    path: Auditoria/literatura_eventos_ocmo_2026_07_26/OCMO_V1_3_DESIGN_RESEARCH_LOCK_2026_07_26.json
+    status: current
+    description: Hashes de la especificacion, auditoria bibliografica y auditoria independiente.
   respuestas_humanas:
     path: Trabajo/minipiloto_actos_2026_07_25/_local_no_versionar/
     status: not_versioned

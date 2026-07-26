@@ -6,8 +6,8 @@ desde prensa. Nace de una revisión adversarial que refutó las dos anteriores
 (HEBRA y FTD) y **cambia la unidad de análisis**: el átomo deja de ser el
 documento y pasa a ser el **acto contencioso**.
 
-**Estado: DISEÑADO Y SELLADO, NO EJECUTADO.** No existe ni una sola anotación
-humana. Antes de tocar nada, leer `ESTADO.md`.
+**Estado: v1.2 SELLADA E HISTÓRICA; v1.3 APROBADA, NO IMPLEMENTADA.** No existe
+ninguna anotación humana ni IA de v1.3. Antes de tocar nada, leer `ESTADO.md`.
 
 ## Apertura austera
 
@@ -30,7 +30,8 @@ siete informes largos. Están resumidos en el informe consolidado.
 ```
 
 **Regla de orden:** cada capa debe ser evaluable antes de que la siguiente dependa
-de ella. Hoy solo está en juego **L0**.
+de ella. Hoy solo está en juego **L0**, ampliada experimentalmente desde acto a
+`evento_narrado` en la especificación v1.3.
 
 ## Las cinco zonas
 
@@ -57,5 +58,5 @@ Rige todo el proyecto y evita volver a confundir teoría, arquitectura y evidenc
 
 ## Lo siguiente
 
-Seleccionar al segundo anotador y ejecutar la fase de entrenamiento. Nada más.
-Ver `ESTADO.md` §4.
+Revisar la especificación v1.3 y luego implementar el piloto IA-first con TDD.
+La validación humana se difiere hasta obtener señal de viabilidad. Ver `ESTADO.md`.

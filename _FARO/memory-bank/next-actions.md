@@ -1,21 +1,28 @@
-# Próximas acciones — OCMO
+# Próximas acciones - OCMO
 
 En orden. Cada una bloquea la siguiente.
 
 | # | Acción | Bloqueada por | Responsable |
 |---|---|---|---|
-| 1 | **Seleccionar al segundo anotador** | Decisión del usuario | Felipe |
-| 2 | Verificar que cumple el cegamiento de `MATERIALES_POR_DESTINO.md` §3 | (1) | Felipe |
-| 3 | Ejecutar la fase de entrenamiento: 5 documentos, anotación individual, discusión, acta firmada | (2) | Ambos anotadores |
-| 4 | Entregar los paquetes evaluados —solo con las dos firmas— | (3) | Felipe |
-| 5 | Anotar los 30 documentos en bloques de 90 minutos con registro de tiempo | (4) | Ambos |
-| 6 | Ejecutar validaciones, sellar hojas por hash **antes** de mirar la del otro | (5) | Felipe |
-| 7 | Calcular las seis puertas y los ocho estratos | (6) | — |
-| 8 | Reunión de reconciliación y clasificación de causas | (7) | Ambos |
-| 9 | Decidir nivel A / B / C según `CRITERIOS_GO_NO_GO.md` | (8) | Felipe |
+| 1 | Revisar formalmente la especificación v1.3 escrita | aprobación del archivo por Felipe | Felipe |
+| 2 | Escribir plan de implementación TDD | (1) | GPT/Codex |
+| 3 | Implementar esquema, guardas y pruebas v1.3 en carpeta nueva | (2) | GPT/Codex |
+| 4 | Seleccionar y sellar 15 documentos nuevos | (3) | GPT/Codex |
+| 5 | Generar paquetes y prompts ciegos A/B/R | (4) | GPT/Codex |
+| 6 | Ejecutar AI_A y AI_B en tareas nuevas sin contexto | (5) | GPT y Claude externos |
+| 7 | Integrar coincidencias y generar paquete de discrepancias | (6) | GPT/Codex |
+| 8 | Ejecutar AI_R y sellar `provisional_multi_ai_reference` | (7) | tercera IA |
+| 9 | Ejecutar B0/B1/B2 una sola vez | (8) | GPT/Codex |
+| 10 | Aplicar puertas GO / REVISE_ONCE / STOP | (9) | procedimiento automático |
+
+## Revisión opcional
+
+Felipe puede revisar casos intermedios o indeterminados después de (8). Si no puede,
+se conservan como indeterminados y el flujo continúa con análisis principal y sensibilidad.
 
 ## No hacer todavía
 
-- Etapa 2 (gold de 150): requiere nivel A.
-- Log centrado en objetos: requiere que el mini-piloto pase sus puertas.
-- L3 anclaje externo y L4 modelo de estados: requieren la etapa 2.
+- No modificar ni reusar la muestra v1.2.
+- No construir L1-L4 antes de las puertas v1.3.
+- No llamar gold humano a la referencia IA.
+- No afirmar superioridad frente a papers con métricas de otros corpus.

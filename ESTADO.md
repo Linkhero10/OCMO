@@ -1,14 +1,17 @@
 # Estado de OCMO
 
-**Fecha:** 2026-07-25. Responde: **qué está completo, qué falta, qué bloquea.**
+**Fecha:** 2026-07-26. Responde: **qué está completo, qué falta, qué bloquea.**
 
 ---
 
-## 1. Estado global: DISEÑADO Y SELLADO, NO EJECUTADO
+## 1. Estado global: v1.2 histórica; v1.3 aprobada, no implementada
 
-El instrumento del primer experimento humano está terminado, auditado y sellado
-por hash. **No se ha producido ni una sola anotación humana**, y ninguna se
-producirá hasta que el usuario autorice.
+El instrumento v1.2 permanece terminado, auditado y sellado por hash. Una auditoría
+independiente posterior detectó una contradicción acto/no-acto y una alineación de
+IDs no implementada de extremo a extremo. No debe ejecutarse sin revisión.
+
+Felipe aprobó v1.3: unidad `evento_narrado`, referencia IA-first y revisión humana
+posterior. **No se ha producido ninguna anotación v1.3 ni se ha implementado su código.**
 
 Verificable en cualquier momento:
 
@@ -36,30 +39,31 @@ prueba de integración.
 | Implementación del análisis (7 componentes) | `Confirmado` | `Trabajo/.../scripts/analisis_minipiloto.py` |
 | Prueba de integración de extremo a extremo | `Confirmado` — 59 comprobaciones, 0 fallos | `Trabajo/.../tests/` |
 | Auditoría determinista | `Confirmado` — 134 comprobaciones, 0 fallos | `Trabajo/.../scripts/auditoria_final.py` |
+| Auditoría independiente GPT | `Confirmado` | `Auditoria/auditoria_independiente_gpt_2026_07_26/` |
+| Auditoría bibliográfica 2024-2025 | `Confirmado` | `Auditoria/literatura_eventos_ocmo_2026_07_26/` |
+| Diseño v1.3 IA-first | `Aprobado`, pendiente de implementación | `_FARO/designs/OCMO_V1_3_PILOTO_RAPIDO_DISENO_2026_07_26.md` |
 
-## 3. Qué falta
+## 3. Qué falta para v1.3
 
 | Falta | Estado FARO | Depende de |
 |---|---|---|
-| **Segundo anotador** | `No evaluable` | Decisión del usuario. **Es el bloqueo real** |
-| Fase de entrenamiento ejecutada | `No evaluable` | El anotador |
-| Anotación de los 30 documentos | `No evaluable` | Entrenamiento firmado por ambos |
-| Cálculo de las seis puertas | `No evaluable` | Anotación |
+| Revisión formal del archivo de diseño | `Pendiente` | Felipe |
+| Implementación TDD v1.3 | `No iniciada` | Revisión del diseño |
+| Muestra nueva de 15 documentos | `No seleccionada` | Implementación de guardas |
+| Paquetes A/B/R y prompts ciegos | `No creados` | Muestra sellada |
+| Adjudicaciones IA A/B/R | `No ejecutadas` | Paquetes sellados |
+| Referencia provisional multi-IA | `No evaluable` | Adjudicaciones |
+| Baselines B0/B1/B2 | `No ejecutados` | Referencia sellada |
 | Log centrado en objetos (piloto representacional) | `No evaluable` | Que el mini-piloto pase sus puertas |
 | Etapa 2: gold de 150 documentos | `No evaluable` | Mini-piloto en nivel A |
 | L3 anclaje externo por record linkage | `Exploratorio` | Etapa 2. Puerta: si vincula <12 % del corpus, L4 no se construye |
 | L4 modelo de estados con canal mediático | `Exploratorio` | L3 |
 
-## 4. Bloqueo único
+## 4. Bloqueo actual
 
-**No hay segundo anotador.** Sin él no hay fiabilidad y el protocolo no puede
-ejecutarse. No es un problema de datos ni de código: los 30 documentos existen,
-los paquetes están generados y verificados, y el análisis está implementado y
-probado.
-
-Requisitos del segundo anotador, en `Trabajo/.../MATERIALES_POR_DESTINO.md` §3:
-ciego a hipótesis, a resultados de HEBRA y FTD, a la arquitectura OCMO y a las
-respuestas del otro; **no** ciego al tema general.
+La especificación escrita debe ser revisada y después convertida en un plan TDD.
+No hay bloqueo humano para el diagnóstico rápido. La falta de dos anotadores humanos
+impide claims de fiabilidad humana, pero no la referencia provisional IA-first.
 
 ## 5. Límites declarados, que ningún resultado futuro elimina
 

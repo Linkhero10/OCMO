@@ -1,13 +1,14 @@
 # Contexto activo — OCMO
 
-**Estado: instrumento sellado (codebook v1.2), NO ejecutado.** Última actividad:
-2026-07-25.
+**Estado: v1.2 sellada e histórica; v1.3 IA-first aprobada, aún no implementada.**
+Última actividad: 2026-07-26.
 
 ## En una pantalla
 
-El diseño está cerrado y auditado. El mini-piloto decide si la capa de actos (L0)
-es medible por dos humanos. **No hay ni una anotación**: los siete archivos de
-respuestas tienen cero filas.
+La auditoría independiente detectó una contradicción acto/no-acto y una alineación
+de IDs incompleta. Felipe aprobó ampliar L0 a `evento_narrado` y ejecutar primero
+un piloto rápido con dos IAs ciegas y una tercera resolución. **No hay anotaciones
+ni outputs v1.3.** La revisión humana queda para después de demostrar utilidad.
 
 ## Verificación de un vistazo
 
@@ -15,11 +16,11 @@ respuestas tienen cero filas.
 python Trabajo/minipiloto_actos_2026_07_25/scripts/auditoria_final.py    # 134 comprobaciones
 ```
 
-## El bloqueo
+## El bloqueo actual
 
-**No hay segundo anotador.** Es el único obstáculo. Todo lo demás está listo:
-30 documentos seleccionados, paquetes ciegos generados y verificados (30/30 texto
-idéntico entre A y B), análisis implementado y probado de extremo a extremo.
+La especificación v1.3 debe revisarse formalmente y luego implementarse con TDD.
+El segundo anotador humano dejó de bloquear el diagnóstico rápido, pero seguirá
+siendo necesario antes de cualquier claim de fiabilidad humana.
 
 ## Riesgo residual declarado
 
@@ -29,3 +30,11 @@ idéntico entre A y B), análisis implementado y probado de extremo a extremo.
    **puede quedar sin potencia**; si ocurre, la cláusula de G7 se declara *no
    evaluable*, nunca «superada».
 3. Todo depende de las columnas `llm_*` sin auditar.
+4. El acuerdo IA-IA será una referencia provisional y no valida el constructo.
+5. No se compararán métricas con papers sobre corpus diferentes.
+
+## Artefactos nuevos
+
+- Diseño: `_FARO/designs/OCMO_V1_3_PILOTO_RAPIDO_DISENO_2026_07_26.md`.
+- Literatura: `Auditoria/literatura_eventos_ocmo_2026_07_26/`.
+- Auditoría independiente: `Auditoria/auditoria_independiente_gpt_2026_07_26/`.
