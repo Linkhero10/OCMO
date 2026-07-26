@@ -1,6 +1,6 @@
 import pytest
 
-from src.alignment import translate_rows
+from src.alignment import build_mention_map, translate_rows
 
 
 def test_translate_b_to_a_rewrites_mentions_and_links():
@@ -36,3 +36,19 @@ def test_does_not_mutate_source_rows():
                "correferencia_con": []}]
     translate_rows(source, {"B1": "A1"}, {"B1-M01": "A1-M01"})
     assert source[0]["uid_documento"] == "B1"
+
+
+def test_build_mention_map_uses_offsets_after_document_alignment():
+    a = [{"uid_documento": "A1", "mencion_id": "A1-M03",
+          "span_inicio": 10, "span_fin": 20}]
+    b = [{"uid_documento": "B9", "mencion_id": "B9-M01",
+          "span_inicio": 12, "span_fin": 20}]
+    mapping = build_mention_map(a, b, {"B9": "A1"})
+    assert mapping == {"B9-M01": "A1-M03"}
+
+
+def test_unmatched_b_gets_explicit_bonly_id():
+    b = [{"uid_documento": "B9", "mencion_id": "B9-M01",
+          "span_inicio": 12, "span_fin": 20}]
+    mapping = build_mention_map([], b, {"B9": "A1"})
+    assert mapping == {"B9-M01": "A1-BONLY-M001"}
