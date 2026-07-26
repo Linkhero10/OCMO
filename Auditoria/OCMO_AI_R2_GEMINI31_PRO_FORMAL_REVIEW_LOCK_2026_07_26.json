@@ -1,0 +1,15 @@
+{
+  "artifact_type": "ocmo_ai_r2_formal_review_lock",
+  "report_path": "Auditoria/OCMO_AI_R2_GEMINI31_PRO_FORMAL_REVIEW_2026_07_26.md",
+  "report_sha256": "a0a2704dc1c0dbdab86fca9f9fc6164653abe4eb75e082ec8fc6c77cbebd3e6c",
+  "raw_response_sha256": "607f86cc08542019d8f97a7b88dfccf1f3353f583046caaaffa9dbcad777ed85",
+  "resolution_schema_sha256": "2e09636f373bc6f45fcad8c9471bfcb067be589affafc29ce1f4c9c792a35b75",
+  "resolution_schema_test_sha256": "51a0cc491e8c95abd4be50690dd8f65dac4a2c0ab3a88c2e76e4255235b1b49d",
+  "case_count": 189,
+  "third_responses_incomplete": 9,
+  "raw_response_preserved": true,
+  "reference_locked": false,
+  "baselines_executed": false,
+  "formal_correction_pending": true,
+  "recorded_at": "2026-07-26"
+}

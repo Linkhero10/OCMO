@@ -2,6 +2,22 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Event disagreement resolution",
   "type": "object",
+  "$defs": {
+    "mention": {
+      "type": "object",
+      "required": ["uid_documento", "mencion_id", "tipo_mencion", "span_inicio",
+                   "span_fin", "span_textual", "clase_de_acto", "correferencia_con",
+                   "evidencia_textual", "confianza"],
+      "properties": {
+        "tipo_mencion": {
+          "enum": ["acto_contencioso", "evento_del_mundo", "estado_o_consecuencia",
+                   "discurso_contexto", "INDECIDIBLE", "SIN_EVENTO"]
+        },
+        "correferencia_con": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    }
+  },
   "required": ["resolver_id", "resolutions"],
   "properties": {
     "resolver_id": {"type": "string"},
@@ -15,11 +31,20 @@
           "decision": {
             "enum": ["opcion_1", "opcion_2", "tercera_respuesta", "indeterminado"]
           },
-          "tercera_respuesta": {"type": ["object", "null"]},
+          "tercera_respuesta": {
+            "anyOf": [{"$ref": "#/$defs/mention"}, {"type": "null"}]
+          },
           "justificacion": {"type": "string", "minLength": 1},
           "confianza": {"enum": ["alta", "media", "baja"]}
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "allOf": [{
+          "if": {"properties": {"decision": {"const": "tercera_respuesta"}}},
+          "then": {
+            "required": ["tercera_respuesta"],
+            "properties": {"tercera_respuesta": {"$ref": "#/$defs/mention"}}
+          }
+        }]
       }
     }
   },

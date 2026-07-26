@@ -12,6 +12,7 @@ errores y correcciones visible.
 | `tercera_generacion_2026_07_24/scripts/` | Generadores de los descriptivos y del consolidado | Reproducible |
 | `OCMO_V1_3_1_INTEGRATION_PATCH_2026_07_26.md` | Correccion post-adjudicacion del validador de correferencias y de opciones ausentes, sin alterar respuestas A/B | `Confirmado` |
 | `OCMO_AI_R1_GEMINI_FLASH_REJECTION_2026_07_26.md` | Rechazo de una resolucion formalmente valida pero degenerada y preparacion contrabalanceada de R2 | `Confirmado` |
+| `OCMO_AI_R2_GEMINI31_PRO_FORMAL_REVIEW_2026_07_26.md` | Validacion sustantiva inicial de R2 y deteccion de nueve terceras respuestas formalmente incompletas | `Pendiente de correccion formal` |
 
 ## Por qué se conservan la versión histórica y la adenda
 
