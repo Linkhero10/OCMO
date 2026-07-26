@@ -1,7 +1,7 @@
 {
   "artifact_type": "ocmo_v1_3_1_post_adjudication_integration_patch_lock",
   "report_path": "Auditoria/OCMO_V1_3_1_INTEGRATION_PATCH_2026_07_26.md",
-  "report_sha256": "8b5f2b0141b3ced05965af531866b5553ed1f4891f566f6dbcac8459f4183e6b",
+  "report_sha256": "396252ee2c79b29697e3deaf70b922b166542d08ac51a1008359eac39c5c73b8",
   "input_response_sha256": {
     "AI_A": "501f2ade1991cd3824695f348dfcd2cc82b712e1a5f9a51090402bf5361f87d2",
     "AI_B": "140058a1c23db3757d43efa76c516bcf51c52340ea45ffc14e608114e45003c9"

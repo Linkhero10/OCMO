@@ -1,6 +1,6 @@
 # Correccion post-adjudicacion del integrador OCMO v1.3.1
 
-**Fecha:** 2026-07-26  
+**Fecha:** 2026-07-26
 **Alcance:** infraestructura de validacion e integracion; no modifica muestra,
 codebook, respuestas A/B, puertas, metricas ni baselines.
 
