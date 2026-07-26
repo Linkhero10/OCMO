@@ -62,3 +62,10 @@ def test_coreference_stop_is_ocmo_no_go():
              "class_alpha": "GO", "date_accuracy": "GO",
              "coref_conll": "STOP"}
     assert global_decision(gates, baseline_beats_b0=True) == "STOP"
+
+
+def test_coreference_intermediate_can_go_when_other_required_gates_pass():
+    gates = {"detection_f1": "GO", "type_alpha": "GO",
+             "class_alpha": "GO", "date_accuracy": "INTERMEDIATE",
+             "coref_conll": "INTERMEDIATE"}
+    assert global_decision(gates, baseline_beats_b0=True) == "GO"

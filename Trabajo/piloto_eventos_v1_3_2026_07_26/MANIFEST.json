@@ -9,6 +9,11 @@
       "sha256": "e525893d5cb07ba19af2c614325f1146aa36769ada56ac114e471a67ce97d7cb"
     },
     {
+      "path": "B1_FTD_ADAPTER_SPEC.md",
+      "bytes": 1404,
+      "sha256": "08d595f10323ba83c6a0ee84ba3a86b421d7a3f65d8902ad7d8873eeed42b7fc"
+    },
+    {
       "path": "CODEBOOK_EVENTOS_V1_3.md",
       "bytes": 4216,
       "sha256": "c5ed07fbd1e41d41cbc630ba720e40daefba15634379dcaffcee3ebf026d6535"
@@ -47,6 +52,11 @@
       "path": "prompts/PROMPT_AI_R.md",
       "bytes": 970,
       "sha256": "92d0c8e101a4652beedc625db8915ead41d200e47d4c1dc4293d9bc0380cfc38"
+    },
+    {
+      "path": "prompts/PROMPT_B2_EXTRACTION.md",
+      "bytes": 890,
+      "sha256": "aee6c0f6daec4c69a61165bd34a667eac9e3620f1c6e0967d17521c77e29d783"
     },
     {
       "path": "README.md",
@@ -120,8 +130,8 @@
     },
     {
       "path": "src/metrics.py",
-      "bytes": 5743,
-      "sha256": "c7ae9ab4ed593e2320075f31b7b32e2cba0e4343a4a1efb0723c1079e8c7308a"
+      "bytes": 5773,
+      "sha256": "d152e59981eb1f113018662ca5960d42b87fd31b787aea640c27a98dc5a31f2f"
     },
     {
       "path": "src/packets.py",
@@ -175,8 +185,8 @@
     },
     {
       "path": "tests/test_metrics_gates.py",
-      "bytes": 1923,
-      "sha256": "dda5cccffeae04d67e3fa9a737f205c290d0d5a883e5d87f6af860a7f584e16b"
+      "bytes": 2232,
+      "sha256": "345e3bc3a362c8a2980f37139a64d8f1a47f95eb3a5e03ac59874e48d0afb6ce"
     },
     {
       "path": "tests/test_prompts.py",

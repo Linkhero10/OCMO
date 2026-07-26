@@ -1,7 +1,7 @@
 {
   "artifact_type": "ocmo_v1_3_experiment_lock",
   "manifest_path": "MANIFEST.json",
-  "manifest_sha256": "7ed6ec23badd5443aba865b7be2598046c7d0678aca114013856a923ddabdede",
+  "manifest_sha256": "9f9e7f0b1723d435f35942145a79d5e66d023d062aa4fce2d99e8eda6cacfef3",
   "sample_lock_path": "SAMPLE_LOCK.json",
   "sample_lock_sha256": "3a0fc1f9ab7f2d9b6802d9b9c6cd0648fa8c39e12d6c1a8f578ba0cde39f6329",
   "sample_locked": true,

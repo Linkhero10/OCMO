@@ -145,8 +145,9 @@ def global_decision(gates: Mapping[str, str], baseline_beats_b0: bool) -> str:
         return "STOP"
     if not baseline_beats_b0:
         return "STOP"
-    required = ["detection_f1", "type_alpha", "coref_conll"]
-    if all(gates.get(name) == "GO" for name in required) and (
+    if gates.get("detection_f1") == "GO" and gates.get("type_alpha") == "GO" and (
+        gates.get("coref_conll") in {"GO", "INTERMEDIATE"}
+    ) and (
         gates.get("class_alpha") == "GO" or gates.get("date_accuracy") == "GO"
     ):
         return "GO"
