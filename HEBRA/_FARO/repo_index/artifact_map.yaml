@@ -1,0 +1,60 @@
+version: 1
+project: HEBRA
+status: suspendido
+artifacts:
+  startup:
+    path: START_HERE.md
+    status: current
+    description: Entrada del proyecto. Leer antes que nada.
+  estado:
+    path: ESTADO.md
+    status: current
+    description: Que esta completo, que esta refutado, que sobrevive y que falta.
+  protocolo:
+    path: FARO.md
+    status: current
+    description: Puertas FARO instanciadas para HEBRA.
+  codigo_v1:
+    path: Trabajo/src_v1/
+    status: frozen
+    description: Pipeline v1. Congelado por el lock del experimento H0000.
+  codigo_v2:
+    path: Trabajo/hebra_v2/
+    status: frozen
+    sealed_by: Trabajo/hebra_v2/FROZEN.json
+    description: Jerarquia macrohilo/subhilo con diccionario regex.
+  codigo_v3:
+    path: Trabajo/hebra_v3/
+    status: current
+    description: Extractor general sobre llm_project_name. Sin sello propio.
+  diagnostico_h0000:
+    path: Auditoria/diagnosticos_h0000/
+    status: sealed
+    sealed_by: Auditoria/diagnosticos_h0000/H0000_11_EXPERIMENT_LOCK.json
+    description: 12 artefactos + addenda del grafo H0000. No recalcular.
+  validacion_ciega:
+    path: Auditoria/validacion_ciega_h0000/
+    status: sealed
+    review_type: expert_review_provisional_ai
+    description: 104 pares adjudicados a ciegas por dos modelos.
+  cierre_metodologico:
+    path: Auditoria/cierre_metodologico_2026_07_23/INFORME_CIERRE_METODOLOGICO_2026_07_23.md
+    status: current
+    description: Informe conjunto HEBRA + FTD, con dos rondas de correccion externa.
+  benchmark_fuera_de_muestra:
+    path: Trabajo/hebra_v2/out_of_sample_benchmark/
+    status: current
+    description: Resultado 0 % en 18 macrohilos. Resultado negativo conservado.
+  entrega_revision:
+    path: Productos/entrega_para_revision/
+    status: delivered
+    description: Paquete entregado a revision externa.
+  sello_fable5:
+    path: Auditoria/sellos/FREEZE_MANIFEST.txt
+    status: sealed
+    description: Protege FABLE5_INDEPENDENT_PROPOSAL_2026_07_22.md por hash.
+  mapa_faro_anterior:
+    path: Auditoria/informes/README_faro_legacy.md
+    status: superseded
+    superseded_by: START_HERE.md
+    description: Mapa FARO del repositorio antes de la migracion V4.

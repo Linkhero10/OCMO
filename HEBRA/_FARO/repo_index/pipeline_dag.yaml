@@ -1,0 +1,45 @@
+version: 1
+project: HEBRA
+nodes:
+  corpus_3742:
+    zone: Fuentes
+    external: true
+    produces: [firmas_documentales]
+  src_v1:
+    zone: Trabajo
+    consumes: [corpus_3742]
+    produces: [grafo_h0000, diagnostico_h0000]
+  diagnostico_h0000:
+    zone: Auditoria
+    sealed: true
+    consumes: [src_v1]
+    produces: [muestra_ciega_104]
+  validacion_ciega_h0000:
+    zone: Auditoria
+    consumes: [muestra_ciega_104]
+    produces: [evidencia_intra_inter]
+  hebra_v2:
+    zone: Trabajo
+    consumes: [diagnostico_h0000, evidencia_intra_inter]
+    produces: [subhilos_h0000, benchmark_fuera_de_muestra]
+  benchmark_fuera_de_muestra:
+    zone: Trabajo
+    consumes: [hebra_v2]
+    result: 0_por_ciento_en_18_macrohilos
+    produces: [decision_v3]
+  hebra_v3:
+    zone: Trabajo
+    consumes: [decision_v3, corpus_3742]
+    produces: [subhilos_generales]
+  cierre_metodologico:
+    zone: Auditoria
+    consumes: [hebra_v3, validacion_ciega_h0000, ftd_externo]
+    produces: [diagnostico_ontologico]
+    note: >-
+      Nodo terminal de HEBRA. Su salida alimenta OCMO, no a HEBRA.
+edges_externos:
+  ftd_externo:
+    repo: Linkhero10/gpt5.6sol-ftd-core
+    note: Sistema rival. Solo la copia usada como evidencia vive aqui.
+  diagnostico_ontologico:
+    destino: OCMO/Auditoria/tercera_generacion_2026_07_24/

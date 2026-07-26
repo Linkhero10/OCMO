@@ -1,0 +1,46 @@
+version: 1
+project: OCMO
+nodes:
+  diagnostico_ontologico:
+    zone: Fuentes
+    external: true
+    origen: HEBRA/Auditoria/cierre_metodologico_2026_07_23/
+    produces: [comite_adversarial]
+  comite_adversarial:
+    zone: Auditoria
+    consumes: [diagnostico_ontologico, corpus_3742]
+    produces: [informe_tercera_generacion, descriptivos_corpus]
+  descriptivos_corpus:
+    zone: Auditoria
+    consumes: [corpus_3742]
+    produces: [limites_del_corpus]
+    note: Evidencia propia. Refuta dos afirmaciones previas del propio agente.
+  informe_tercera_generacion:
+    zone: Auditoria
+    consumes: [comite_adversarial, descriptivos_corpus]
+    produces: [arquitectura_ocmo, informe_consolidado]
+  informe_consolidado:
+    zone: Productos
+    generated_by: Auditoria/tercera_generacion_2026_07_24/scripts/consolidar.py
+    consumes: [informe_tercera_generacion, adenda_correcciones]
+  minipiloto_L0:
+    zone: Trabajo
+    consumes: [arquitectura_ocmo, corpus_3742]
+    produces: [puertas_P1_P6]
+    status: sellado_no_ejecutado
+    blocked_by: segundo_anotador
+  log_objetos_L1:
+    zone: Trabajo
+    consumes: [puertas_P1_P6]
+    status: no_evaluable
+    blocked_by: minipiloto_L0
+  vistas_L2:
+    consumes: [log_objetos_L1]
+    status: no_evaluable
+  anclaje_externo_L3:
+    consumes: [vistas_L2, registros_seia_sma_tribunales]
+    status: no_evaluable
+    gate: si_vincula_menos_de_12_por_ciento_del_corpus_L4_no_se_construye
+  modelo_estados_L4:
+    consumes: [anclaje_externo_L3]
+    status: no_evaluable

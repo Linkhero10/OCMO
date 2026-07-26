@@ -3,9 +3,10 @@
 de ADENDA_CORRECCIONES_2026_07_25.md. El original se conserva como version historica."""
 import io, sys, re
 
-BASE = r'D:\Analisis conflictos\01_proyecto_universidad\09_metodologia\faro_model_research\tercera_generacion_2026_07_24'
-src = BASE + r'\INFORME_TERCERA_GENERACION_2026_07_24.md'
-dst = BASE + r'\INFORME_CONSOLIDADO_TERCERA_GENERACION.md'
+from pathlib import Path as _P
+BASE = _P(__file__).resolve().parent.parent   # relativa: sobrevive a la migracion FARO V4
+src = str(BASE / 'INFORME_TERCERA_GENERACION_2026_07_24.md')
+dst = str(BASE.parent.parent / 'Productos' / 'informe_consolidado' / 'INFORME_CONSOLIDADO_TERCERA_GENERACION.md')
 
 t = io.open(src, encoding='utf-8').read()
 subs = []

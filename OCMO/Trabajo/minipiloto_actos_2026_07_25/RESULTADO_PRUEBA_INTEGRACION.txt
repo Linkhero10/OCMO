@@ -1,6 +1,6 @@
 
 === 0. INSUMOS ===
-[OK  ] Existe el paquete de entrenamiento -> D:\Analisis conflictos\01_proyecto_universidad\09_metodologia\faro_model_research\competition\comparativa\revision GPT\hebra-fable5\minipiloto_actos_2026_07_25\_local_no_versionar\PAQUETE_ENTRENAMIENTO.csv
+[OK  ] Existe el paquete de entrenamiento -> D:\Analisis conflictos\01_proyecto_universidad\09_metodologia\faro_model_research\competition\comparativa\revision GPT\hebra-fable5\OCMO\Trabajo\minipiloto_actos_2026_07_25\_local_no_versionar\PAQUETE_ENTRENAMIENTO.csv
 [OK  ] Se usan 2 documentos de entrenamiento como base tecnica -> 2
 [OK  ] Se localiza un span con acentos en ENT-01
 [OK  ] Se localiza una cadena repetida en ENT-01 -> ['organizaciones', 'rechazo', 'Ministros']
@@ -54,7 +54,7 @@
 [OK  ] Alfa < 0 con desacuerdo sistematico -> -0.7500
 
 === 8. (viii) CIERRE DE CADENAS DE CORREFERENCIA ===
-[OK  ] La correferencia simetrica produce una cadena de 2 -> [{'ENT-01-M04', 'ENT-01-M03'}]
+[OK  ] La correferencia simetrica produce una cadena de 2 -> [{'ENT-01-M03', 'ENT-01-M04'}]
 [OK  ] (xi) anuncio y ejecucion quedan en cadenas DISTINTAS
 [OK  ] Se contabilizan pares declarados -> {'cadenas': 5, 'singletons': 4, 'pares_declarados': 1, 'pares_por_transitividad': 0}
 [OK  ] Cierre transitivo une A-B-C en una cadena de 3
@@ -83,7 +83,7 @@
 [OK  ] RESPUESTAS_ANOTADOR_B.csv sigue con CERO filas
 [OK  ] RESPUESTAS_ENTRENAMIENTO_A.csv sigue con CERO filas
 [OK  ] RESPUESTAS_ENTRENAMIENTO_B.csv sigue con CERO filas
-[OK  ] Los fixtures viven en carpeta propia y aparte -> D:\Analisis conflictos\01_proyecto_universidad\09_metodologia\faro_model_research\competition\comparativa\revision GPT\hebra-fable5\minipiloto_actos_2026_07_25\_local_no_versionar\_fixtures_tecnicos
+[OK  ] Los fixtures viven en carpeta propia y aparte -> D:\Analisis conflictos\01_proyecto_universidad\09_metodologia\faro_model_research\competition\comparativa\revision GPT\hebra-fable5\OCMO\Trabajo\minipiloto_actos_2026_07_25\_local_no_versionar\_fixtures_tecnicos
 [OK  ] No se escriben fixtures en el arbol versionado
 
 === RESULTADO ===

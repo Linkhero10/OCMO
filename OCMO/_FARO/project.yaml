@@ -1,0 +1,25 @@
+{
+  "schema_version": 4,
+  "name": "OCMO",
+  "root": "D:\\Analisis conflictos\\01_proyecto_universidad\\09_metodologia\\faro_model_research\\competition\\comparativa\\revision GPT\\hebra-fable5\\OCMO",
+  "project_type": "research_instrument",
+  "parent_project": "universidad_conflictos",
+  "parent_root": "D:\\Analisis conflictos\\01_proyecto_universidad",
+  "repo": "https://github.com/Linkhero10/hebra-fable5",
+  "profiles": [
+    "academic_writing",
+    "human_review"
+  ],
+  "zones": [
+    "Fuentes",
+    "Trabajo",
+    "Productos",
+    "Auditoria",
+    "_FARO"
+  ],
+  "global_skills_root": "D:\\FARO_GLOBAL\\skills",
+  "local_skill_proposals": "OCMO/_FARO/propuestas/skills",
+  "migrated_physically": true,
+  "migrated_at": "2026-07-25",
+  "notes": "Arquitectura de tercera generacion centrada en actos. Instrumento del mini-piloto sellado, NO ejecutado."
+}

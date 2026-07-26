@@ -1,0 +1,29 @@
+# Auditoría — OCMO
+
+Contiene el estudio completo que produjo la arquitectura, con su historia de
+errores y correcciones visible.
+
+| Carpeta / archivo | Qué es | Estado |
+|---|---|---|
+| `tercera_generacion_2026_07_24/subagentes/` | Los siete informes especializados: fiscal adversarial, ontología, dos de arquitectura, diseño experimental y dos de literatura | `Exploratorio` a `Probable` según el informe |
+| `tercera_generacion_2026_07_24/DESCRIPTIVOS_CORPUS_3742.md` | Estadísticos descriptivos completos del corpus, reproducibles | `Confirmado` |
+| `tercera_generacion_2026_07_24/INFORME_TERCERA_GENERACION_2026_07_24.md` | Versión **histórica**, con sus errores originales | Histórico auditado |
+| `tercera_generacion_2026_07_24/ADENDA_CORRECCIONES_2026_07_25.md` | Qué se retiró, por qué, y respuesta a la auditoría externa | `Confirmado` |
+| `tercera_generacion_2026_07_24/scripts/` | Generadores de los descriptivos y del consolidado | Reproducible |
+
+## Por qué se conservan la versión histórica y la adenda
+
+FARO prohíbe borrar historia. El informe consolidado es la versión de uso; la
+histórica más la adenda son el **registro auditable** de qué se afirmó de más y
+cómo se corrigió. Dos afirmaciones factuales propias fueron retiradas —una
+supuesta pérdida irreversible de codificación y un recuento falso de duplicados—
+y están documentadas como tales.
+
+## Errores propios registrados, no ocultados
+
+1. Pérdida de codificación U+FFFD: **retirada**, era un artefacto del terminal.
+2. Duplicados de `content_hash`: **retirada**, el conteo sumaba nulos.
+3. «ARI/NMI no están definidos»: **corregido** a falta de validez de constructo.
+4. El argumento de las particiones presuponía dos particiones: **reparado como dilema**.
+5. La suite de integración no detectaba un sabotaje del validador: **corregida**
+   con el caso (ii-b), ventana desplazada con longitud correcta.

@@ -1,0 +1,80 @@
+version: 1
+project: OCMO
+status: disenado_no_ejecutado
+artifacts:
+  startup:
+    path: START_HERE.md
+    status: current
+    description: Entrada del proyecto. Leer antes que nada.
+  estado:
+    path: ESTADO.md
+    status: current
+    description: Completo / falta / bloqueo unico / limites declarados.
+  informe_consolidado:
+    path: Productos/informe_consolidado/INFORME_CONSOLIDADO_TERCERA_GENERACION.md
+    status: current
+    generated_by:
+      - Auditoria/tercera_generacion_2026_07_24/scripts/consolidar.py
+    description: Version de uso, con las correcciones integradas en el cuerpo.
+  informe_historico:
+    path: Auditoria/tercera_generacion_2026_07_24/INFORME_TERCERA_GENERACION_2026_07_24.md
+    status: superseded
+    superseded_by: Productos/informe_consolidado/INFORME_CONSOLIDADO_TERCERA_GENERACION.md
+    description: Version con los errores originales. Se conserva como registro auditable.
+  adenda_correcciones:
+    path: Auditoria/tercera_generacion_2026_07_24/ADENDA_CORRECCIONES_2026_07_25.md
+    status: current
+    description: Que se retiro, por que, y respuesta a la auditoria externa.
+  descriptivos_corpus:
+    path: Auditoria/tercera_generacion_2026_07_24/DESCRIPTIVOS_CORPUS_3742.md
+    status: current
+    generated_by:
+      - Auditoria/tercera_generacion_2026_07_24/scripts/descriptivos.py
+    description: Estadisticos completos del corpus. Reproducible.
+  comite_adversarial:
+    path: Auditoria/tercera_generacion_2026_07_24/subagentes/
+    status: current
+    review_type: expert_review_provisional_ai
+    description: Siete informes especializados. No leer completos.
+  codebook:
+    path: Trabajo/minipiloto_actos_2026_07_25/CODEBOOK_ACTOS_V1.md
+    status: sealed
+    version: v1.2
+    sealed_by: Trabajo/minipiloto_actos_2026_07_25/FREEZE_MANIFEST_MINIPILOTO.txt
+    description: Las reglas de anotacion. Congelado; cambiarlo obliga a muestra nueva.
+  glosario:
+    path: Trabajo/minipiloto_actos_2026_07_25/GLOSARIO_SIGLAS.md
+    status: sealed
+    description: Unica fuente de referencia autorizada durante la anotacion.
+  muestra:
+    path: Trabajo/minipiloto_actos_2026_07_25/MUESTRA_MINIPILOTO.csv
+    status: sealed
+    description: 30 documentos, 10 ejes de dificultad. Sin identificadores ni texto.
+  paquetes_ciegos:
+    path: Trabajo/minipiloto_actos_2026_07_25/paquetes/
+    status: sealed
+    description: Versiones SIN texto, para auditar el diseno. Los completos son locales.
+  plan_analisis:
+    path: Trabajo/minipiloto_actos_2026_07_25/PLAN_ANALISIS_FIABILIDAD.md
+    status: sealed
+    description: Metricas preinscritas, denominadores y estratos.
+  criterios:
+    path: Trabajo/minipiloto_actos_2026_07_25/CRITERIOS_GO_NO_GO.md
+    status: sealed
+    description: Puertas P1-P6, regla G7 y niveles A/B/C.
+  implementacion_analisis:
+    path: Trabajo/minipiloto_actos_2026_07_25/scripts/analisis_minipiloto.py
+    status: current
+    description: Validador, emparejamiento hungaro, F1, alfa nominal, cierre de cadenas, MUC/B3/CEAF/LEA/CoNLL.
+  prueba_integracion:
+    path: Trabajo/minipiloto_actos_2026_07_25/tests/test_integracion_minipiloto.py
+    status: current
+    description: 59 comprobaciones de extremo a extremo sobre fixtures sinteticos.
+  auditoria_determinista:
+    path: Trabajo/minipiloto_actos_2026_07_25/scripts/auditoria_final.py
+    status: current
+    description: 134 comprobaciones. Devuelve 0 solo si todas pasan.
+  respuestas_humanas:
+    path: Trabajo/minipiloto_actos_2026_07_25/_local_no_versionar/
+    status: not_versioned
+    description: Texto de prensa, sal, mapa de cegamiento y respuestas. CERO filas hoy.
