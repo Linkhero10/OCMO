@@ -1,8 +1,8 @@
 # Auditoria independiente de OCMO
 
-**Fecha:** 2026-07-26  
-**Autor:** GPT/Codex, independiente del diseno original de OPUS 5  
-**Alcance:** arquitectura, mini-piloto L0, contratos, analisis y relacion con FTD/HEBRA.  
+**Fecha:** 2026-07-26
+**Autor:** GPT/Codex, independiente del diseno original de OPUS 5
+**Alcance:** arquitectura, mini-piloto L0, contratos, analisis y relacion con FTD/HEBRA.
 **Estado auditado:** `DISEÑADO Y SELLADO, NO EJECUTADO`; no existen anotaciones humanas.
 
 ## 1. Veredicto ejecutivo
@@ -196,4 +196,3 @@ de analisis merece probarse.
 - `Trabajo/minipiloto_actos_2026_07_25/CRITERIOS_GO_NO_GO.md`: puertas y decisiones.
 - `Trabajo/minipiloto_actos_2026_07_25/scripts/analisis_minipiloto.py`: implementacion analitica.
 - `Trabajo/minipiloto_actos_2026_07_25/tests/test_integracion_minipiloto.py`: cobertura sintetica.
-
