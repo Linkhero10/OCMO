@@ -12,14 +12,19 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.baselines import extract_b0, score_baseline, validate_baseline_output  # noqa: E402
+from src.abstention import validate_automatic_decision  # noqa: E402
 
 
-def _load_rows(path: Path) -> list[dict[str, object]]:
+def _load_rows(path: Path, expected_baseline: str) -> list[dict[str, object]]:
     payload = json.loads(path.read_text(encoding="utf-8"))
+    if payload.get("baseline_id") != expected_baseline:
+        raise ValueError(f"baseline_id_invalido:{path.name}")
     rows = payload.get("items")
     if not isinstance(rows, list):
         raise ValueError(f"items_invalidos:{path.name}")
     errors = validate_baseline_output(rows)
+    for row in rows:
+        errors.extend(validate_automatic_decision(row))
     if errors:
         raise ValueError(f"output_invalido:{path.name}:" + ",".join(errors))
     return [dict(row) for row in rows]
@@ -42,7 +47,7 @@ def evaluate(local_dir: Path) -> dict[str, object]:
         output_path = local_dir / f"OUTPUT_{model}.json"
         if not output_path.exists():
             raise FileNotFoundError(output_path.name)
-        model_rows[model] = _load_rows(output_path)
+        model_rows[model] = _load_rows(output_path, model)
 
     results = {
         "artifact_type": "ocmo_v1_3_baseline_results",

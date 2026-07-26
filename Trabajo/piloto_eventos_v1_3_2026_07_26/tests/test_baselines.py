@@ -1,4 +1,5 @@
 import json
+import hashlib
 from pathlib import Path
 
 import pandas as pd
@@ -44,6 +45,31 @@ def test_reference_hash_is_verified(tmp_path):
     }), encoding="utf-8")
     with pytest.raises(RuntimeError, match="reference_hash_mismatch"):
         score_baseline([], lock)
+
+
+def test_reference_origin_is_diagnostic_not_causal(tmp_path):
+    reference = tmp_path / "reference.json"
+    reference.write_text(json.dumps({"items": [
+        {"uid_documento": "A1", "span_inicio": 0, "span_fin": 10,
+         "tipo_mencion": "acto_contencioso", "reference_status": "unanimous"},
+        {"uid_documento": "A2", "span_inicio": 0, "span_fin": 10,
+         "tipo_mencion": "evento_del_mundo", "reference_status": "resolved"},
+    ]}), encoding="utf-8")
+    lock = tmp_path / "lock.json"
+    lock.write_text(json.dumps({
+        "reference_locked": True,
+        "reference_path": reference.name,
+        "reference_sha256": hashlib.sha256(reference.read_bytes()).hexdigest(),
+    }), encoding="utf-8")
+    result = score_baseline([{
+        "uid_documento": "A1", "span_inicio": 0, "span_fin": 10,
+        "tipo_mencion": "acto_contencioso",
+    }], lock)
+    assert result["by_reference_origin"]["unanimous"]["detection_recall"] == 1.0
+    assert result["by_reference_origin"]["resolved"]["detection_recall"] == 0.0
+    assert {item["interpretation"] for item in result["by_reference_origin"].values()} == {
+        "diagnostico_de_dificultad_no_prueba_de_sesgo_compartido"
+    }
 
 
 def test_failure_funnel_assigns_first_lost_stage():

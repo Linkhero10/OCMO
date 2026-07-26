@@ -28,6 +28,31 @@ def classify_gate(metric: str, value: float, n: int, minimum_n: int = 10) -> str
     return "INTERMEDIATE"
 
 
+def classify_gate_interval(
+    metric: str,
+    *,
+    point: float,
+    lower: float,
+    upper: float,
+    n: int,
+    minimum_n: int = 10,
+) -> str:
+    """Classify only when the full interval supports GO or STOP.
+
+    Point estimates remain descriptive. Crossing either decision boundary is
+    intermediate uncertainty, not missing data.
+    """
+    values = (point, lower, upper)
+    if n < minimum_n or any(math.isnan(value) for value in values):
+        return "NOT_EVALUABLE"
+    go, stop = GATES[metric]
+    if lower >= go:
+        return "GO"
+    if upper < stop:
+        return "STOP"
+    return "INTERMEDIATE"
+
+
 def detection_f1(matched: int, total_a: int, total_b: int) -> dict[str, float]:
     precision = matched / total_b if total_b else 0.0
     recall = matched / total_a if total_a else 0.0

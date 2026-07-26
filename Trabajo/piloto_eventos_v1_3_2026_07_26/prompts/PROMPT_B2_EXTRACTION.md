@@ -7,13 +7,15 @@ Trabaja exclusivamente con:
 
 1. `PAQUETE_B2.csv`;
 2. `CODEBOOK_EVENTOS_V1_3.md`;
-3. `annotation.schema.json`.
+3. `annotation.schema.json`;
+4. `baseline_output.schema.json`.
 
 No uses internet ni abras respuestas A/B/R, claves, referencia, resultados,
 manifests o informes. Anota los 15 documentos conforme al codebook, con offsets
 literales y correferencia simétrica. Usa `adjudicator_id: "B2"`. Entrega solo JSON
 válido, sin Markdown. Registra fuera de la respuesta el proveedor, modelo exacto,
 temperatura, tokens, tiempo, reintentos y errores de esquema. Temperatura requerida:
-`0` o el mínimo determinista admitido por el proveedor.
+`0` o el mínimo determinista admitido por el proveedor. Usa `baseline_id: "B2"`
+y una razón tipificada cuando `decision_status` sea `abstained`.
 
 Esta es una condición automática de desarrollo, no una adjudicación ni validación.

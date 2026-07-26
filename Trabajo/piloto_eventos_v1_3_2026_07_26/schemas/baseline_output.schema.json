@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OCMO v1.3.1 automatic baseline output",
+  "type": "object",
+  "required": ["baseline_id", "items"],
+  "properties": {
+    "baseline_id": {"enum": ["B1", "B2"]},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["uid_documento", "mencion_id", "decision_status",
+                     "abstention_reason", "evidencia_textual"],
+        "properties": {
+          "decision_status": {"enum": ["assigned", "abstained"]},
+          "abstention_reason": {
+            "enum": ["", "no_event_detected", "indecidable_span",
+                     "invalid_offsets", "low_type_confidence",
+                     "no_coreference_candidate", "ambiguous_coreference",
+                     "insufficient_evidence", "schema_failure"]
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

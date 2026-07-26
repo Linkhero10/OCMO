@@ -70,6 +70,8 @@ def extract_b0(packet: pd.DataFrame) -> list[dict[str, object]]:
                 "evidencia_textual": span,
                 "confianza": "media",
                 "nota": "B0 regla transparente",
+                "decision_status": "assigned",
+                "abstention_reason": "",
             })
             counter += 1
         if counter == 1:
@@ -84,6 +86,8 @@ def extract_b0(packet: pd.DataFrame) -> list[dict[str, object]]:
                 "correferencia_con": [],
                 "evidencia_textual": "SIN_EVENTO",
                 "confianza": "baja",
+                "decision_status": "abstained",
+                "abstention_reason": "no_event_detected",
             })
     return rows
 
@@ -120,6 +124,10 @@ def score_baseline(rows: Sequence[Mapping[str, object]], lock_path: Path) -> dic
 
     matched = 0
     type_hits = 0
+    matched_reference_indices: set[int] = set()
+    type_hit_indices: set[int] = set()
+    for index, item in enumerate(reference):
+        item["_reference_index"] = index
     for uid in sorted({str(item["uid_documento"]) for item in reference}):
         key = [item for item in reference if str(item["uid_documento"]) == uid]
         response = [item for item in predicted if str(item["uid_documento"]) == uid]
@@ -130,14 +138,35 @@ def score_baseline(rows: Sequence[Mapping[str, object]], lock_path: Path) -> dic
         for i, j in zip(left, right):
             if matrix[i, j] >= 0.5:
                 matched += 1
-                type_hits += key[i].get("tipo_mencion") == response[j].get("tipo_mencion")
+                reference_index = int(key[i]["_reference_index"])
+                matched_reference_indices.add(reference_index)
+                if key[i].get("tipo_mencion") == response[j].get("tipo_mencion"):
+                    type_hits += 1
+                    type_hit_indices.add(reference_index)
     detection = detection_f1(matched, len(reference), len(predicted))
+    by_origin = {}
+    for origin in sorted({str(item.get("reference_status", "unknown")) for item in reference}):
+        indices = {
+            int(item["_reference_index"]) for item in reference
+            if str(item.get("reference_status", "unknown")) == origin
+        }
+        origin_matched = len(indices & matched_reference_indices)
+        by_origin[origin] = {
+            "reference_mentions": len(indices),
+            "matched_mentions": origin_matched,
+            "detection_recall": origin_matched / len(indices) if indices else 0.0,
+            "type_accuracy_on_matched": (
+                len(indices & type_hit_indices) / origin_matched if origin_matched else 0.0
+            ),
+            "interpretation": "diagnostico_de_dificultad_no_prueba_de_sesgo_compartido",
+        }
     return {
         "reference_mentions": len(reference),
         "predicted_mentions": len(predicted),
         "matched_mentions": matched,
         "detection": detection,
         "type_accuracy_on_matched": type_hits / matched if matched else 0.0,
+        "by_reference_origin": by_origin,
     }
 
 

@@ -6,6 +6,7 @@ from src.metrics import (
     alpha_nominal,
     bootstrap_mean_ci,
     classify_gate,
+    classify_gate_interval,
     coreference_metrics,
     detection_f1,
     global_decision,
@@ -24,6 +25,22 @@ def test_detection_gate_boundaries(value, expected):
 
 def test_small_n_is_not_evaluable():
     assert classify_gate("coref_conll", 0.90, n=9) == "NOT_EVALUABLE"
+
+
+def test_interval_gate_requires_strong_evidence_for_go_or_stop():
+    assert classify_gate_interval(
+        "detection_f1", point=0.80, lower=0.76, upper=0.90, n=15) == "GO"
+    assert classify_gate_interval(
+        "detection_f1", point=0.80, lower=0.58, upper=0.90, n=15) == "INTERMEDIATE"
+    assert classify_gate_interval(
+        "detection_f1", point=0.40, lower=0.20, upper=0.59, n=15) == "STOP"
+    assert classify_gate_interval(
+        "detection_f1", point=0.40, lower=0.20, upper=0.61, n=15) == "INTERMEDIATE"
+
+
+def test_interval_gate_reserves_not_evaluable_for_small_n():
+    assert classify_gate_interval(
+        "detection_f1", point=0.90, lower=0.80, upper=0.95, n=9) == "NOT_EVALUABLE"
 
 
 def test_detection_f1_is_symmetric():
