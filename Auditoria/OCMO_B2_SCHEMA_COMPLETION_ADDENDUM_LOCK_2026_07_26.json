@@ -1,0 +1,11 @@
+{
+  "artifact_type": "ocmo_b2_schema_completion_addendum_lock",
+  "report_path": "Auditoria/OCMO_B2_SCHEMA_COMPLETION_ADDENDUM_2026_07_26.md",
+  "report_sha256": "ba68f569b20f36cba455ccc3f06ba02a14cd11e6d7bcb4d9aff99b2f2a3fc319",
+  "baseline_schema_sha256": "a7985029c18b19b07224e7e073e7bf8d617dcb0197239ff31eb07b580f222e8a",
+  "schema_test_sha256": "7cc3beed23fe943cc09f229cffd6ba6ca8dbbceb6b1376aa7806f72c856e048e",
+  "reference_sha256": "3c50d5c52abc70ba9aadf7ce18ccd2e030c55089f07cc82d8f220315249b2cd2",
+  "b2_output_observed_before_change": false,
+  "b2_executed": false,
+  "recorded_at": "2026-07-26"
+}

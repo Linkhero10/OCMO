@@ -9,9 +9,17 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["uid_documento", "mencion_id", "decision_status",
-                     "abstention_reason", "evidencia_textual"],
+        "required": ["uid_documento", "mencion_id", "tipo_mencion",
+                     "span_inicio", "span_fin", "span_textual",
+                     "clase_de_acto", "correferencia_con", "evidencia_textual",
+                     "confianza", "decision_status", "abstention_reason"],
         "properties": {
+          "tipo_mencion": {
+            "enum": ["acto_contencioso", "evento_del_mundo", "estado_o_consecuencia",
+                     "discurso_contexto", "INDECIDIBLE", "SIN_EVENTO"]
+          },
+          "correferencia_con": {"type": "array", "items": {"type": "string"}},
+          "confianza": {"enum": ["alta", "media", "baja"]},
           "decision_status": {"enum": ["assigned", "abstained"]},
           "abstention_reason": {
             "enum": ["", "no_event_detected", "indecidable_span",

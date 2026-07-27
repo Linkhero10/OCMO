@@ -15,6 +15,7 @@ errores y correcciones visible.
 | `OCMO_AI_R2_GEMINI31_PRO_FORMAL_REVIEW_2026_07_26.md` | Validacion sustantiva inicial de R2 y deteccion de nueve terceras respuestas formalmente incompletas | `Pendiente de correccion formal` |
 | `OCMO_PROVISIONAL_REFERENCE_R2_CLOSURE_2026_07_26.md` | Correccion formal verificada y cierre de la referencia provisional R2, con sus limites de origen | `Confirmado provisional IA` |
 | `OCMO_BASELINE_DELIVERY_GATE_2026_07_26.md` | Puerta B0/B1/B2, declaracion B1 no ejecutable y correccion del contrato superior de B2 | `B2 listo` |
+| `OCMO_B2_SCHEMA_COMPLETION_ADDENDUM_2026_07_26.md` | Completa antes de ejecutar B2 los campos de mencion exigidos por su esquema unico | `B2 listo final` |
 
 ## Por qué se conservan la versión histórica y la adenda
 
