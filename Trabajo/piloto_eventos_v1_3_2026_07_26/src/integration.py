@@ -7,6 +7,16 @@ from collections.abc import Mapping, Sequence
 IGNORED_FOR_AGREEMENT = {"confianza", "nota"}
 
 
+def validate_resolver_coverage(
+    resolutions: Sequence[Mapping[str, object]], expected_case_ids: set[str]
+) -> None:
+    case_ids = [str(item.get("case_id", "")) for item in resolutions]
+    if len(case_ids) != len(set(case_ids)):
+        raise ValueError("resolver_case_id_duplicado")
+    if set(case_ids) != expected_case_ids:
+        raise ValueError("resolver_cobertura_invalida")
+
+
 def _resolver_stratum(case: Mapping[str, object]) -> str:
     if case.get("opcion_1") is None:
         return "option_1_absent"

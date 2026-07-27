@@ -1,0 +1,18 @@
+{
+  "artifact_type": "ocmo_provisional_reference_r2_closure_lock",
+  "report_path": "Auditoria/OCMO_PROVISIONAL_REFERENCE_R2_CLOSURE_2026_07_26.md",
+  "report_sha256": "2ea557b3184aa8c859abeec2f67d866fb591191f56bf0f1bdcbc0d90a5a979d1",
+  "corrected_resolver_sha256": "dd65d5996e20088d4a90d3dd10d1208f7290bbaa2237583c0f986c482adcc9af",
+  "reference_sha256": "3c50d5c52abc70ba9aadf7ce18ccd2e030c55089f07cc82d8f220315249b2cd2",
+  "private_reference_lock_sha256": "e6931916d94770eba5f43cfec3c39b33630b78387a797f6bf82dd281ad650c73",
+  "changed_code_sha256": {
+    "Trabajo/piloto_eventos_v1_3_2026_07_26/src/integration.py": "9ec875449526274aada1a10ad17ea89bd9a5c51675adc0a573c4b02d05f9b929",
+    "Trabajo/piloto_eventos_v1_3_2026_07_26/scripts/integrate_reference.py": "07f107249934c6d6a924b381594702f53a7cdc36264de35f3d5d2941b6b1087d",
+    "Trabajo/piloto_eventos_v1_3_2026_07_26/tests/test_integration.py": "37105cf2228d4e96b4cef5d083bf3b80f721f0a687098b1ff6d1574067d67429"
+  },
+  "reference_items": 188,
+  "human_validation_claimed": false,
+  "reference_locked": true,
+  "baselines_executed": false,
+  "recorded_at": "2026-07-26"
+}

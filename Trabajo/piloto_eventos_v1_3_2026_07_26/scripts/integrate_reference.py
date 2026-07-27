@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+from jsonschema import Draft202012Validator
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +23,8 @@ from src.integration import (  # noqa: E402
     build_counterbalanced_resolver_sheet,
     build_resolver_sheet,
     integrate_reference,
+    restore_resolver_order,
+    validate_resolver_coverage,
 )
 
 
@@ -155,16 +158,96 @@ def finalize() -> None:
     print(f"REFERENCE LOCKED: {len(reference)} mention records")
 
 
+def finalize_v2() -> None:
+    rows_a = json.loads((LOCAL / "ALIGNED_A.json").read_text(encoding="utf-8"))
+    rows_b = json.loads((LOCAL / "ALIGNED_B.json").read_text(encoding="utf-8"))
+    resolver_path = LOCAL / "RESPUESTA_AI_R2_CORREGIDA.json"
+    resolver = json.loads(resolver_path.read_text(encoding="utf-8"))
+    if resolver.get("resolver_id") != "AI_R2":
+        raise ValueError("resolver_id_invalido")
+
+    schema = json.loads(
+        (ROOT / "schemas" / "resolution.schema.json").read_text(encoding="utf-8")
+    )
+    schema_errors = list(Draft202012Validator(schema).iter_errors(resolver))
+    if schema_errors:
+        raise ValueError("resolver_schema_invalido")
+
+    sheet_path = LOCAL / "DISCREPANCIAS_AI_R2.json"
+    sheet = json.loads(sheet_path.read_text(encoding="utf-8"))
+    expected = {str(case["case_id"]) for case in sheet["cases"]}
+    resolutions = resolver.get("resolutions", [])
+    validate_resolver_coverage(resolutions, expected)
+
+    option_map_path = LOCAL / "AI_R2_OPTION_MAP.json"
+    option_map = json.loads(option_map_path.read_text(encoding="utf-8"))
+    restored = restore_resolver_order(resolutions, option_map)
+    reference = integrate_reference(rows_a, rows_b, restored)
+
+    row_errors = [error for row in reference for error in validate_row(row)]
+    coreference_errors = validate_correferences(reference)
+    texts: dict[str, str] = {}
+    for case in sheet["cases"]:
+        uid = str(case["uid_documento"])
+        text = str(case["texto_completo"])
+        if uid in texts and texts[uid] != text:
+            raise ValueError("texto_documental_inconsistente")
+        texts[uid] = text
+    document_errors = []
+    for uid, frame in pd.DataFrame(reference).groupby("uid_documento"):
+        document_errors.extend(validate_document(frame, texts[str(uid)]))
+    if row_errors or coreference_errors or document_errors:
+        raise ValueError("referencia_integrada_invalida")
+
+    reference_path = LOCAL / "PROVISIONAL_MULTI_AI_REFERENCE.json"
+    reference_path.write_text(
+        json.dumps(
+            {
+                "reference_type": "provisional_multi_ai_reference",
+                "resolver_version": "AI_R2_counterbalanced_corrected",
+                "items": reference,
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    lock = {
+        "artifact_type": "provisional_multi_ai_reference_lock",
+        "reference_path": reference_path.name,
+        "reference_sha256": sha(reference_path),
+        "response_ai_a_sha256": sha(LOCAL / "RESPUESTA_AI_A.json"),
+        "response_ai_b_sha256": sha(LOCAL / "RESPUESTA_AI_B.json"),
+        "rejected_resolver_r1_sha256": sha(LOCAL / "RESPUESTA_AI_R.json"),
+        "resolver_r2_raw_sha256": sha(LOCAL / "RESPUESTA_AI_R2_GEMINI31_PRO_RAW.json"),
+        "resolver_r2_corrected_sha256": sha(resolver_path),
+        "counterbalanced_sheet_sha256": sha(sheet_path),
+        "option_map_sha256": sha(option_map_path),
+        "reference_type": "provisional_multi_ai_reference",
+        "human_validation_claimed": False,
+        "reference_locked": True,
+        "baselines_executed": False,
+    }
+    (LOCAL / "REFERENCE_LOCK.json").write_text(
+        json.dumps(lock, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"REFERENCE R2 LOCKED: {len(reference)} mention records")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "mode", choices=["prepare-resolver", "prepare-resolver-v2", "finalize"]
+        "mode",
+        choices=["prepare-resolver", "prepare-resolver-v2", "finalize", "finalize-r2"],
     )
     args = parser.parse_args()
     if args.mode == "prepare-resolver":
         prepare()
     elif args.mode == "prepare-resolver-v2":
         prepare_v2()
+    elif args.mode == "finalize-r2":
+        finalize_v2()
     else:
         finalize()
     return 0

@@ -7,6 +7,7 @@ from src.integration import (
     build_resolver_sheet,
     integrate_reference,
     restore_resolver_order,
+    validate_resolver_coverage,
 )
 
 
@@ -122,3 +123,12 @@ def test_counterbalanced_sheet_balances_each_case_stratum_and_roundtrips():
     restored = restore_resolver_order(decisions, option_map)
     for item in restored:
         assert item["decision"] == option_map[item["case_id"]]["opcion_1"]
+
+
+def test_resolver_coverage_rejects_duplicates_and_missing_cases():
+    with pytest.raises(ValueError, match="resolver_case_id_duplicado"):
+        validate_resolver_coverage(
+            [{"case_id": "C1"}, {"case_id": "C1"}], {"C1"}
+        )
+    with pytest.raises(ValueError, match="resolver_cobertura_invalida"):
+        validate_resolver_coverage([{"case_id": "C1"}], {"C1", "C2"})
