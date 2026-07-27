@@ -1,6 +1,11 @@
 from pathlib import Path
 
-from scripts.prepare_deliveries import prepare_ab, prepare_resolver, prepare_resolver_v2
+from scripts.prepare_deliveries import (
+    prepare_ab,
+    prepare_b2,
+    prepare_resolver,
+    prepare_resolver_v2,
+)
 
 
 def _touch(path: Path, text: str = "x") -> None:
@@ -60,3 +65,22 @@ def test_resolver_v2_delivery_excludes_private_option_map(tmp_path: Path):
         "CODEBOOK_EVENTOS_V1_3.md",
         "resolution.schema.json",
     }
+
+
+def test_b2_delivery_uses_one_top_level_contract_and_renames_packet(tmp_path: Path):
+    root = tmp_path / "pilot"
+    _touch(root / "_local_no_versionar" / "PAQUETE_AI_A.csv", "uid,text\n1,x")
+    _touch(root / "_local_no_versionar" / "REFERENCE_LOCK.json", "{}")
+    _touch(root / "prompts" / "PROMPT_B2_EXTRACTION.md")
+    _touch(root / "CODEBOOK_EVENTOS_V1_3.md")
+    _touch(root / "schemas" / "baseline_output.schema.json", "{}")
+
+    destination = prepare_b2(root)
+
+    assert {path.name for path in destination.iterdir()} == {
+        "PAQUETE_B2.csv",
+        "PROMPT_B2_EXTRACTION.md",
+        "CODEBOOK_EVENTOS_V1_3.md",
+        "baseline_output.schema.json",
+    }
+    assert (destination / "PAQUETE_B2.csv").read_text() == "uid,text\n1,x"

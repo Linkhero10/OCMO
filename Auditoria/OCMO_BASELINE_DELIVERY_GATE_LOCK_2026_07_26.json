@@ -1,0 +1,17 @@
+{
+  "artifact_type": "ocmo_baseline_delivery_gate_lock",
+  "report_path": "Auditoria/OCMO_BASELINE_DELIVERY_GATE_2026_07_26.md",
+  "report_sha256": "2b5949483dbeda45db0b4c692d15aab169ec98c82bbc959d378e70c3e67c452d",
+  "reference_sha256": "3c50d5c52abc70ba9aadf7ce18ccd2e030c55089f07cc82d8f220315249b2cd2",
+  "b2_packet_sha256": "efe226e5725ac27b9b09bd4169fd66e638917ac6c620de4fb28e1c70d65aee53",
+  "b2_schema_sha256": "a5253237505c767dc38f77d1e225f39ec5333f4c210454cee7901f929233f551",
+  "changed_code_sha256": {
+    "Trabajo/piloto_eventos_v1_3_2026_07_26/scripts/prepare_deliveries.py": "2f70701da21d599df70f36f10e47fd494d91972c89d41eb2e1e519cdb7a8b3ca",
+    "Trabajo/piloto_eventos_v1_3_2026_07_26/prompts/PROMPT_B2_EXTRACTION.md": "8f4da8ca3d4f04c324d735f5814af15bbc40339c15de16f69d345fb5a91da39e",
+    "Trabajo/piloto_eventos_v1_3_2026_07_26/tests/test_deliveries.py": "e921b376b54a9ba81a0a8e72ab7b4e04a2c765d335524ca6f2f84f2e87371dae"
+  },
+  "b0_executed": false,
+  "b1_status": "NOT_EXECUTABLE",
+  "b2_executed": false,
+  "recorded_at": "2026-07-26"
+}
